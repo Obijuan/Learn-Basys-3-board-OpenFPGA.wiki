@@ -13,6 +13,26 @@ Hoy he recibido mi placa Basys-3. Al final me he comprado una, en vez de utiliza
 He encontrado este repositorio: https://github.com/openXC7/demo-projects/tree/main/blinky-digilent-basys-3
 En él hay un ejemplo para la placa Basys-3. Así que el primer paso es clonarlo y probarlo!
 
+La síntesis con yosys ha funcionado, la estoy haciendo así (a través de apio):
+
+```bash
+apio raw -- yosys -p "synth_xilinx -flatten -abc9  \
+              -arch xc7 -top blinky; write_json blinky.json" \
+              blinky.v
+```
+
+Para el siguiente comando necesito pypy3. Se puede instalar con: `sudo snap install pypy3 --classic`  
+
+Este es el error que sale:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$ make
+pypy3 /snap/openxc7/current/opt/nextpnr-xilinx/python/bbaexport.py --device xc7a35tcpg236-1 --bba xc7a35tcpg236.bba
+/snap/pypy3/136/bin/pypy3: can't open file /snap/openxc7/current/opt/nextpnr-xilinx/python/bbaexport.py: [Errno 2] No such file or directory
+make: *** [../openXC7.mk:41: ../chipdb//xc7a35tcpg236.bin] Error 2
+(apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$ 
+```
+
 # TODO
 
 * Clonar el proyecto
