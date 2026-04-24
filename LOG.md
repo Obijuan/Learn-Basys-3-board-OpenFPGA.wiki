@@ -35,8 +35,9 @@ make: *** [../openXC7.mk:41: ../chipdb//xc7a35tcpg236.bin] Error 2
 
 Parece que es un script python que viene con nextpnr-xilinx. Pero el nextpnr-xilinx NO está instalado en apio. Voy a ver si está en las oss-cad-suite... ups... no está... la trama se complica
 
+El proyecto es openXC7: https://github.com/openXC7
 
-
+Voy a buscar información ahí, a ver si tengo que compilarlo o ya hay algo empaquetado
 
 # TODO
 
