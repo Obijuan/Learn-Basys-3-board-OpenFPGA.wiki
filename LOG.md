@@ -62,6 +62,7 @@ make: *** [../openXC7.mk:42: ../chipdb//xc7a35tcpg236.bin] Error 127
 (apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$
 ```
 
+Lo que falta es el comando `bbasm`, que no se lo que es...
 
 
 # TODO
