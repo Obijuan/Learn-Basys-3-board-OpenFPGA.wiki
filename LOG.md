@@ -115,6 +115,6 @@ ir: 1 isc_done 1 isc_ena 0 init 1 done 1
 
 # TODO
 
-* Hacer la pruebas "hola mundo"
-* Si funciona, generar mi propio hola mundo con mis propios scritps
-* Walking led...
+* Crear ledon para encender un led, desde cero
+* Preparar un script de síntesis
+* switches-leds: Mostrar los switches en los leds
