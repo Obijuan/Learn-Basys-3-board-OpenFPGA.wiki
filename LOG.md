@@ -81,9 +81,19 @@ make: *** [../openXC7.mk:46: blinky.fasm] Error 127
 (apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$
 ```
 
+ya se ha generado el bitstream!!! Sólo he tenido que poner el prefijo openxc7 delante. Estos son los ficheros que aparecen tras ejecutar make:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$ ls
+blinky.bit   blinky.frames  blinky.v    Makefile
+blinky.fasm  blinky.json    blinky.xdc
+(apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$
+```
+
+Ahí está el flamante blinky.bit!!!
+
 # TODO
 
-* Clonar el proyecto
 * Hacer la pruebas "hola mundo"
 * Si funciona, generar mi propio hola mundo con mis propios scritps
 * Walking led...
