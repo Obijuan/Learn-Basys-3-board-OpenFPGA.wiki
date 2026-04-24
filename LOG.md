@@ -33,7 +33,8 @@ make: *** [../openXC7.mk:41: ../chipdb//xc7a35tcpg236.bin] Error 2
 (apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$ 
 ```
 
-Parece que es un script python que viene con nextpnr-xilinx. Pero el nextpnr-xilinx NO está instalado en apio. Voy a ver si está en las oss-cad-suite
+Parece que es un script python que viene con nextpnr-xilinx. Pero el nextpnr-xilinx NO está instalado en apio. Voy a ver si está en las oss-cad-suite... ups... no está... la trama se complica
+
 
 
 
