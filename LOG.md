@@ -48,6 +48,20 @@ openxc7 0.8.2 installed
 ```
 Se ha instalado en `/snap/openxc7/`
 
+El make ha avanzado un poco, hasta el siguiente error:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$ make
+pypy3 /snap/openxc7/current/opt/nextpnr-xilinx/python/bbaexport.py --device xc7a35tcpg236-1 --bba xc7a35tcpg236.bba
+Exporting tile and site type data...
+Exporting nodes...
+Exporting tile and site instances...
+bbasm -l xc7a35tcpg236.bba ../chipdb//xc7a35tcpg236.bin
+make: bbasm: No such file or directory
+make: *** [../openXC7.mk:42: ../chipdb//xc7a35tcpg236.bin] Error 127
+(apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$
+```
+
 
 
 # TODO
