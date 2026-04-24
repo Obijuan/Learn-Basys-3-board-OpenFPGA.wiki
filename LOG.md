@@ -92,6 +92,27 @@ blinky.fasm  blinky.json    blinky.xdc
 
 Ahí está el flamante blinky.bit!!!
 
+Para programarlo hay que ejecutar `make program`:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$ make program
+apio raw -- openFPGALoader --board basys3 --bitstream blinky.bit
+empty
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Open file DONE
+Parse file DONE
+load program
+Load SRAM: [==================================================] 100.00%
+Done
+Shift IR 35
+ir: 1 isc_done 1 isc_ena 0 init 1 done 1
+(apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$ 
+```
+
+¡¡FUNCIONA!! Ya está el led parpadeando! Sintetizado en una Xilinx sólo con herramientas libres!!!!!!! Brutal!!!!! Qué gran avance!!!
+
+
+
 # TODO
 
 * Hacer la pruebas "hola mundo"
