@@ -8,3 +8,5 @@ Mi intención es poner en marcha esta placa, así como el procesador HADES-V, ut
 
 Hoy he recibido mi placa Basys-3. Al final me he comprado una, en vez de utilizar las que hay disponibles en la Uni. Me gusta tener mis propias placas para poder disponer de ellas cuando quiera, sin tener que pedirlas ni dar explicaciones
 
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-24-img01-bays3.png)  
+
