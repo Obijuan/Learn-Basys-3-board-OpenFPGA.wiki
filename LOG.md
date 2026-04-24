@@ -46,7 +46,7 @@ De momento lo he instalado con
 obijuan@JANEL:~/Downloads$ sudo snap install --dangerous --classic openxc7_0.8.2_amd64.snap 
 openxc7 0.8.2 installed
 ```
-
+Se ha instalado en `/snap/openxc7/`
 
 
 
