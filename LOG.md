@@ -39,6 +39,17 @@ El proyecto es openXC7: https://github.com/openXC7
 
 Voy a buscar información ahí, a ver si tengo que compilarlo o ya hay algo empaquetado
 
+Parece que hay un paquete snap:  https://github.com/openXC7/openXC7-snap
+
+De momento lo he instalado con 
+```
+obijuan@JANEL:~/Downloads$ sudo snap install --dangerous --classic openxc7_0.8.2_amd64.snap 
+openxc7 0.8.2 installed
+```
+
+
+
+
 # TODO
 
 * Clonar el proyecto
