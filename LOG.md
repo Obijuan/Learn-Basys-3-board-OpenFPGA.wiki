@@ -10,9 +10,11 @@ Hoy he recibido mi placa Basys-3. Al final me he comprado una, en vez de utiliza
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-24-img01-bays3.png)  
 
+He encontrado este repositorio: https://github.com/openXC7/demo-projects/tree/main/blinky-digilent-basys-3
+En él hay un ejemplo para la placa Basys-3. Así que el primer paso es clonarlo y probarlo!
+
 # TODO
 
-* Localizar repositorio github con pruebas para la artix 7
 * Clonar el proyecto
 * Hacer la pruebas "hola mundo"
 * Si funciona, generar mi propio hola mundo con mis propios scritps
