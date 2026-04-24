@@ -63,7 +63,23 @@ make: *** [../openXC7.mk:42: ../chipdb//xc7a35tcpg236.bin] Error 127
 ```
 
 Lo que falta es el comando `bbasm`, que no se lo que es...
+¡Bien!. Está dentro de openxc7, y se ejecuta con openxc7.bbasm
 
+Así es como queda la salida del make:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$ make
+pypy3 /snap/openxc7/current/opt/nextpnr-xilinx/python/bbaexport.py --device xc7a35tcpg236-1 --bba xc7a35tcpg236.bba
+Exporting tile and site type data...
+Exporting nodes...
+Exporting tile and site instances...
+openxc7.bbasm -l xc7a35tcpg236.bba ../chipdb//xc7a35tcpg236.bin
+rm -f xc7a35tcpg236.bba
+nextpnr-xilinx --chipdb ../chipdb//xc7a35tcpg236.bin --xdc blinky.xdc --json blinky.json --fasm blinky.fasm  
+make: nextpnr-xilinx: No such file or directory
+make: *** [../openXC7.mk:46: blinky.fasm] Error 127
+(apio) obijuan@JANEL:~/Develop/demo-projects/blinky-digilent-basys-3$
+```
 
 # TODO
 
