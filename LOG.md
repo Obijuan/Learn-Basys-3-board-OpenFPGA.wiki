@@ -317,4 +317,28 @@ set_property -dict { PACKAGE_PIN V13   IOSTANDARD LVCMOS33 } [get_ports {leds[8]
 🚧 TODO 🚧
 
 # TODO
+* leds16
+* Blinky (pausa)
+* ledseq2: secuencia en los leds (2 estados)
+* ledseq4: Secuencia de 4 estados
+* led_walking: Desplazamiento del led hacia la izquierda
+* led_cylon: Secuencia del coche fantástico
+* led-button (1 boton)
+* leds-buttons (mapeo de todos los pulsadores)
+* toggle-led --> Encender/apagar un led con el pulsador (sync + antirrebotes)
+* toggle-leds --> Lo mismo pero con 5 leds
+* move-particle --> Mover un led de izquierda-derecha con los pulsadores (este-oeste)
+* switch-led --> Mapeo de un switch en el led
+* switches-leds --> Mapeo de todos los switches en los leds
 * switches-leds: Mostrar los switches en los leds
+* disp0-lamp-test: Encender todos los segmentos de un display
+* disp0-bcd: Mostrar un digito bcd en display 0
+* disp0-counter-manual: Contador manual en display 0 (de un digito)
+* disp2-lamp-test: Encender todos los segmentos de los displays 0 y 1
+* disp2-counter-manual: Contador manual de 2 digitos
+* disp2-chrono2: Cronometro de 2 digitos
+* disp4-lamp-test
+* disp4-chrono4: Cronometro de 4 digitos
+* disp4-seq: Secuencia de animación en los leds...
+* whisbone-leds: Probar el periférico wishbone en los leds
+
