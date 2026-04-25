@@ -330,6 +330,7 @@ Mostrar un número de 16 bits en los leds
 * leds-buttons (mapeo de todos los pulsadores)
 * toggle-led --> Encender/apagar un led con el pulsador (sync + antirrebotes)
 * toggle-leds --> Lo mismo pero con 5 leds
+* button_count --> Contador de pulsaciones (sin rebotes)
 * move-particle --> Mover un led de izquierda-derecha con los pulsadores (este-oeste)
 * switch-led --> Mapeo de un switch en el led
 * switches-leds --> Mapeo de todos los switches en los leds
