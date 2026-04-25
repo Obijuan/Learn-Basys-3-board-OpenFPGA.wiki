@@ -266,7 +266,9 @@ El nuevo fichero de restricciones es el siguiente:
 set_property -dict { PACKAGE_PIN U16  IOSTANDARD LVCMOS33 } [get_ports {leds[0]}]
 set_property -dict { PACKAGE_PIN E19  IOSTANDARD LVCMOS33 } [get_ports {leds[1]}]
 ```
+Este es el resultado. Se encienden los dos leds!!
 
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-25-img02-ledon2.png)  
 
 # TODO
 * switches-leds: Mostrar los switches en los leds
