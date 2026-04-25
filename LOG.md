@@ -237,6 +237,35 @@ Una vez grabado en la flash, cuando la placa se apaga y se vuelve a enceder, se 
 
 ## Ledon2: Encender 2 LEDs
 
+El objetivo es pasar de 1 bit a un bus (en este caso de 2 bits), para aprender cómo se ponen buses en los ficheros .xdc
+
+* **Fichero**: ledon2.s
+
+```verilog
+`default_nettype none   
+
+//-- Encender dos leds
+module ledon2 (
+    output wire [1:0] leds
+);
+
+    //-- Encender los dos leds
+    assign leds = 2'b11;
+
+endmodule
+```
+
+El nuevo fichero de restricciones es el siguiente:
+
+* **Fichero**: ledon2.xdc
+
+```xdc
+//-- Placa Basys3
+
+//-- LEDs
+set_property -dict { PACKAGE_PIN U16  IOSTANDARD LVCMOS33 } [get_ports {leds[0]}]
+set_property -dict { PACKAGE_PIN E19  IOSTANDARD LVCMOS33 } [get_ports {leds[1]}]
+```
 
 
 # TODO
