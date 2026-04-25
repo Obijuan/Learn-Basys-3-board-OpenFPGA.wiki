@@ -274,6 +274,45 @@ Este es el resultado. Se encienden los dos leds!!
 
 En este ejemplo se envía un valor de 8 bits a los LEDs (0xAA). La idea es tener controlador el fichero .xdc para que funcione con 8 leds, y poder así mostrar valores en binario (para depuración)
 
+* **Fichero**: led8_value.v
+
+```verilog
+`default_nettype none   
+
+//-- Mostrar un numero de 8 bits en los leds
+module led8_value (
+    output wire [7:0] leds
+);
+
+    localparam [7:0] VALUE = 8'hAA;
+
+    //-- Mostrar numero en los leds
+    assign leds = VALUE;
+
+endmodule
+```
+
+Fichero de restricciones:
+
+* **Fichero**: led8_value.xdc
+
+```xdc
+//-- Placa Basys3
+
+//-- LEDs
+set_property -dict { PACKAGE_PIN U16   IOSTANDARD LVCMOS33 } [get_ports {leds[0]}]
+set_property -dict { PACKAGE_PIN E19   IOSTANDARD LVCMOS33 } [get_ports {leds[1]}]
+set_property -dict { PACKAGE_PIN U19   IOSTANDARD LVCMOS33 } [get_ports {leds[2]}]
+set_property -dict { PACKAGE_PIN V19   IOSTANDARD LVCMOS33 } [get_ports {leds[3]}]
+set_property -dict { PACKAGE_PIN W18   IOSTANDARD LVCMOS33 } [get_ports {leds[4]}]
+set_property -dict { PACKAGE_PIN U15   IOSTANDARD LVCMOS33 } [get_ports {leds[5]}]
+set_property -dict { PACKAGE_PIN U14   IOSTANDARD LVCMOS33 } [get_ports {leds[6]}]
+set_property -dict { PACKAGE_PIN V14   IOSTANDARD LVCMOS33 } [get_ports {leds[7]}]
+set_property -dict { PACKAGE_PIN V13   IOSTANDARD LVCMOS33 } [get_ports {leds[8]}]
+```
+
+
+
 🚧 TODO 🚧
 
 # TODO
