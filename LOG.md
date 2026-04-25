@@ -228,6 +228,13 @@ ir: 1 isc_done 1 isc_ena 0 init 1 done 1
 
 Nos fijamos que se carga en la SRAM. ¿Cómo puedo hacer para que se guarde en la flash?
 
+Lo tengo!!! Vaaamos!!!!!!! Este es el comando:
+
+```bash
+apio raw -- openFPGALoader --board basys3 --write-flash ledon.bit
+```
+
+Una vez grabado en la flash, cuando la placa se apaga y se vuelve a enceder, se carga el bitstream desde la flash. PERO tarda unos segundos, por lo que da la sensación de que está muerto. Hay que esperar a que el led `DONE` se encienda y CHAAAAAAN!! se enciende el LED0
 
 # TODO
 
