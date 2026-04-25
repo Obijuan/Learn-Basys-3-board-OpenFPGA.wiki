@@ -111,6 +111,18 @@ ir: 1 isc_done 1 isc_ena 0 init 1 done 1
 
 ¡¡FUNCIONA!! Ya está el led parpadeando! Sintetizado en una Xilinx sólo con herramientas libres!!!!!!! Brutal!!!!! Qué gran avance!!!
 
+# Sábado, 25-Abril-2026
+
+Para evitar un warning en la generación del bitstream hay que instalar la versión 7 de la libffi (la que viene es la 8)
+
+```bash
+wget http://es.archive.ubuntu.com/ubuntu/pool/main/libf/libffi/libffi7_3.3-4_amd64.deb
+sudo dpkg -i libffi7_3.3-4_amd64.deb
+```
+
+Esta no reemplaza a la anterior, todo sigue funcionando, pero ahora sin warnings
+
+
 
 
 # TODO
