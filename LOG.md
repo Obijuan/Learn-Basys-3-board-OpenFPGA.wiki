@@ -313,6 +313,9 @@ set_property -dict { PACKAGE_PIN V13   IOSTANDARD LVCMOS33 } [get_ports {leds[8]
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-25-img03-led8_value.png)  
 
+## leds16
+
+Mostrar un número de 16 bits en los leds
 
 🚧 TODO 🚧
 
