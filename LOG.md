@@ -235,6 +235,9 @@ Una vez grabado en la flash, cuando la placa se apaga y se vuelve a enceder, se 
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-25-img01-ledon.png)  
 
-# TODO
+## Ledon2.s: Encender 2 LEDs
 
+
+
+# TODO
 * switches-leds: Mostrar los switches en los leds
