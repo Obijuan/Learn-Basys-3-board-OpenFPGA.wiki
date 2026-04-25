@@ -120,7 +120,27 @@ wget http://es.archive.ubuntu.com/ubuntu/pool/main/libf/libffi/libffi7_3.3-4_amd
 sudo dpkg -i libffi7_3.3-4_amd64.deb
 ```
 
-Esta no reemplaza a la anterior, todo sigue funcionando, pero ahora sin warnings
+Esta no reemplaza a la anterior, todo sigue funcionando, pero siguen saliendo otros warnings... no parecen importantes, así que en el script de construcción los voy a desviar a `/dev/null`
+
+## ledon
+
+Este es el ejemplo más sencillo posible, que solo enciende el LED0 de la Basys3
+
+* **Fichero**: ledon.v
+
+```verilog
+`default_nettype none   
+
+//-- Ejemplo basico para encender un led
+module ledon (
+    output wire led
+);
+
+    //-- Encender led!
+    assign led = 1'b1;
+
+endmodule
+```
 
 
 
