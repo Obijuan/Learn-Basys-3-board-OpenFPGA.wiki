@@ -236,8 +236,8 @@ apio raw -- openFPGALoader --board basys3 --write-flash ledon.bit
 
 Una vez grabado en la flash, cuando la placa se apaga y se vuelve a enceder, se carga el bitstream desde la flash. PERO tarda unos segundos, por lo que da la sensación de que está muerto. Hay que esperar a que el led `DONE` se encienda y CHAAAAAAN!! se enciende el LED0
 
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-25-img01-ledon.png)  
+
 # TODO
 
-* Crear ledon para encender un led, desde cero
-* Preparar un script de síntesis
 * switches-leds: Mostrar los switches en los leds
