@@ -142,7 +142,91 @@ module ledon (
 endmodule
 ```
 
+Este es el fichero de **restricciones**. Tiene la extensión .xdc (Xilinx design constraits)
 
+* **Fichero**: ledon.xdc
+
+```xdc
+set_property LOC W5 [get_ports clk]
+set_property IOSTANDARD LVCMOS33 [get_ports {clk}]
+
+set_property LOC U16 [get_ports led]
+set_property IOSTANDARD LVCMOS33 [get_ports {led}]
+```
+
+Para generar el bitstream he creado el script `buils.sh`. Esto es lo que sale al ejecutarlo:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/01-led-on$ ./build.sh 
+
+➡️  Sintetizando...
+➡️  Rutando...
+Warning: No clocks found in design
+Warning: No clocks found in design
+2 warnings, 0 errors
+➡️  Generando bitstream...
+/snap/openxc7/current/usr/lib/python3/dist-packages/fasm/parser/__init__.py:30: RuntimeWarning: Unable to import fast Antlr4 parser implementation.
+  ImportError: cannot import name 'antlr_to_tuple' from partially initialized module 'fasm.parser' (most likely due to a circular import) (/snap/openxc7/current/usr/lib/python3/dist-packages/fasm/parser/__init__.py)
+
+  Falling back to the much slower pure Python textX based parser
+  implementation.
+
+  Getting the faster antlr parser can normally be done by installing the
+  required dependencies and then reinstalling the fasm package with:
+    pip uninstall
+    pip install -v fasm
+
+  warn(
+➡️  Comprimiendo...
+✅ OK!
+
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/01-led-on$
+```
+
+En la generación del bitstream aparece un warning que no afecta a la generación del bitstream, sino a las herramientas para hacerlo. Como no encuentra una determinada biblioteca, usa otra más lenta, pero el bitstream se genera
+
+Para que no moleste el mensaje lo he desviado al `/dev/null`. Cuando todo va ok esto es lo que sale:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/01-led-on$ ./build.sh 
+
+➡️  Sintetizando...
+➡️  Rutando...
+Warning: No clocks found in design
+Warning: No clocks found in design
+2 warnings, 0 errors
+➡️  Generando bitstream...
+➡️  Comprimiendo...
+✅ OK!
+
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/01-led-on$
+```
+
+Para cargar el bitstream usamos este comando:
+
+```bash
+apio raw -- openFPGALoader --board basys3 --bitstream ledon.bit
+```
+
+Lo he metido en el script `upload.sh`
+
+Este es el resultado cuando se carga:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/01-led-on$ ./upload.sh 
+empty
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Open file DONE
+Parse file DONE
+load program
+Load SRAM: [==================================================] 100.00%
+Done
+Shift IR 35
+ir: 1 isc_done 1 isc_ena 0 init 1 done 1
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/01-led-on$
+```
+
+Nos fijamos que se carga en la SRAM. ¿Cómo puedo hacer para que se guarde en la flash?
 
 
 # TODO
