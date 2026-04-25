@@ -270,5 +270,11 @@ Este es el resultado. Se encienden los dos leds!!
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-25-img02-ledon2.png)  
 
+## led8_value
+
+En este ejemplo se envía un valor de 8 bits a los LEDs (0xAA). La idea es tener controlador el fichero .xdc para que funcione con 8 leds, y poder así mostrar valores en binario (para depuración)
+
+🚧 TODO 🚧
+
 # TODO
 * switches-leds: Mostrar los switches en los leds
