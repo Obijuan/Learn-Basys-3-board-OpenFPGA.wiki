@@ -618,6 +618,30 @@ Lo mismo. Scripts y fichero de restricciones actualizados
 
 Mostrar un número de 16 bits en los leds
 
+* **Fichero**: leds16.v
+
+```verilog
+`default_nettype none   
+
+//-- Mostrar un numero de 16 bits en los leds
+module leds16 (
+    output wire [15:0] leds
+);
+
+    localparam [15:0] VALUE = 16'hF355;
+
+    //-- Mostrar numero en los leds
+    assign leds = VALUE;
+
+endmodule
+```
+
+El número 0xF355 se ve en binario en los LEDs. Podemos mostrar números de 16 bits va a ser muy útil para depurar circuitos más adelante
+
+Este es el resultado:
+
+
+
 🚧 TODO 🚧
 
 # TODO
