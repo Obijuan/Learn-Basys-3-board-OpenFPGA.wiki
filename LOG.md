@@ -317,6 +317,295 @@ set_property -dict { PACKAGE_PIN V13   IOSTANDARD LVCMOS33 } [get_ports {leds[8]
 
 Este fin de semena he avanzado mucho con los diseños. He hecho circuitos para manejar los LEDs, los pulsadores, los switches, los displays de 7 segmentos y la VGA. Voy a re-hacer los ejemplos anteriores con los nuevos scripts de sintesis
 
+## Ledon
+
+Ahora estoy utilizando como fichero de restricciones `basys3.xdc`, que lo he creado con los ejemplos avanzados, y que está super probado. Incluye las restricciones para los LEDs, pulsadores, switches, Display de 7 segmentos y VGA. Todavía me faltan recursos que incluiré más adelante
+
+* **Fichero**: basys3.xdc
+
+```xdc
+#-- Placa Basys3
+
+#-- Reloj del sistema
+set_property -dict { PACKAGE_PIN W5    IOSTANDARD LVCMOS33 } [get_ports {clk}]
+
+#-- LEDs
+set_property -dict { PACKAGE_PIN U16   IOSTANDARD LVCMOS33 } [get_ports {leds[0]}]
+set_property -dict { PACKAGE_PIN E19   IOSTANDARD LVCMOS33 } [get_ports {leds[1]}]
+set_property -dict { PACKAGE_PIN U19   IOSTANDARD LVCMOS33 } [get_ports {leds[2]}]
+set_property -dict { PACKAGE_PIN V19   IOSTANDARD LVCMOS33 } [get_ports {leds[3]}]
+set_property -dict { PACKAGE_PIN W18   IOSTANDARD LVCMOS33 } [get_ports {leds[4]}]
+set_property -dict { PACKAGE_PIN U15   IOSTANDARD LVCMOS33 } [get_ports {leds[5]}]
+set_property -dict { PACKAGE_PIN U14   IOSTANDARD LVCMOS33 } [get_ports {leds[6]}]
+set_property -dict { PACKAGE_PIN V14   IOSTANDARD LVCMOS33 } [get_ports {leds[7]}]
+set_property -dict { PACKAGE_PIN V13   IOSTANDARD LVCMOS33 } [get_ports {leds[8]}]
+set_property -dict { PACKAGE_PIN V3    IOSTANDARD LVCMOS33 } [get_ports {leds[9]}]
+set_property -dict { PACKAGE_PIN W3    IOSTANDARD LVCMOS33 } [get_ports {leds[10]}]
+set_property -dict { PACKAGE_PIN U3    IOSTANDARD LVCMOS33 } [get_ports {leds[11]}]
+set_property -dict { PACKAGE_PIN P3    IOSTANDARD LVCMOS33 } [get_ports {leds[12]}]
+set_property -dict { PACKAGE_PIN N3    IOSTANDARD LVCMOS33 } [get_ports {leds[13]}]
+set_property -dict { PACKAGE_PIN P1    IOSTANDARD LVCMOS33 } [get_ports {leds[14]}]
+set_property -dict { PACKAGE_PIN L1    IOSTANDARD LVCMOS33 } [get_ports {leds[15]}]
+
+#------------- Botones
+#-- Centro
+set_property -dict { PACKAGE_PIN U18   IOSTANDARD LVCMOS33 } [get_ports {buttons[0]}]
+
+#-- Arriba
+set_property -dict { PACKAGE_PIN T18   IOSTANDARD LVCMOS33 } [get_ports {buttons[1]}]
+
+#-- Izquierda
+set_property -dict { PACKAGE_PIN W19   IOSTANDARD LVCMOS33 } [get_ports {buttons[2]}]
+
+#-- Derecha
+set_property -dict { PACKAGE_PIN T17   IOSTANDARD LVCMOS33 } [get_ports {buttons[3]}]
+
+#-- Abajo
+set_property -dict { PACKAGE_PIN U17   IOSTANDARD LVCMOS33 } [get_ports {buttons[4]}]
+
+#------------ Switches
+set_property -dict { PACKAGE_PIN V17   IOSTANDARD LVCMOS33 } [get_ports {switches[0]}]
+set_property -dict { PACKAGE_PIN V16   IOSTANDARD LVCMOS33 } [get_ports {switches[1]}]
+set_property -dict { PACKAGE_PIN W17   IOSTANDARD LVCMOS33 } [get_ports {switches[2]}]
+set_property -dict { PACKAGE_PIN W16   IOSTANDARD LVCMOS33 } [get_ports {switches[3]}]
+set_property -dict { PACKAGE_PIN W15   IOSTANDARD LVCMOS33 } [get_ports {switches[4]}]
+set_property -dict { PACKAGE_PIN V15   IOSTANDARD LVCMOS33 } [get_ports {switches[5]}]
+set_property -dict { PACKAGE_PIN W14   IOSTANDARD LVCMOS33 } [get_ports {switches[6]}]
+set_property -dict { PACKAGE_PIN W13   IOSTANDARD LVCMOS33 } [get_ports {switches[7]}]
+set_property -dict { PACKAGE_PIN V2    IOSTANDARD LVCMOS33 } [get_ports {switches[8]}]
+set_property -dict { PACKAGE_PIN T3    IOSTANDARD LVCMOS33 } [get_ports {switches[9]}]
+set_property -dict { PACKAGE_PIN T2    IOSTANDARD LVCMOS33 } [get_ports {switches[10]}]
+set_property -dict { PACKAGE_PIN R3    IOSTANDARD LVCMOS33 } [get_ports {switches[11]}]
+set_property -dict { PACKAGE_PIN W2    IOSTANDARD LVCMOS33 } [get_ports {switches[12]}]
+set_property -dict { PACKAGE_PIN U1    IOSTANDARD LVCMOS33 } [get_ports {switches[13]}]
+set_property -dict { PACKAGE_PIN T1    IOSTANDARD LVCMOS33 } [get_ports {switches[14]}]
+set_property -dict { PACKAGE_PIN R2    IOSTANDARD LVCMOS33 } [get_ports {switches[15]}]
+
+#------------ Displays de 7 segmentos
+
+#-- Seleccion del display donde mostrar los segmentos
+set_property -dict { PACKAGE_PIN U2   IOSTANDARD LVCMOS33 } [get_ports {display_sel[0]}]
+set_property -dict { PACKAGE_PIN U4   IOSTANDARD LVCMOS33 } [get_ports {display_sel[1]}]
+set_property -dict { PACKAGE_PIN V4   IOSTANDARD LVCMOS33 } [get_ports {display_sel[2]}]
+set_property -dict { PACKAGE_PIN W4   IOSTANDARD LVCMOS33 } [get_ports {display_sel[3]}]
+
+#-- Segmentos de los displays
+set_property -dict { PACKAGE_PIN W7   IOSTANDARD LVCMOS33 } [get_ports {segments[0]}]
+set_property -dict { PACKAGE_PIN W6   IOSTANDARD LVCMOS33 } [get_ports {segments[1]}]
+set_property -dict { PACKAGE_PIN U8   IOSTANDARD LVCMOS33 } [get_ports {segments[2]}]
+set_property -dict { PACKAGE_PIN V8   IOSTANDARD LVCMOS33 } [get_ports {segments[3]}]
+set_property -dict { PACKAGE_PIN U5   IOSTANDARD LVCMOS33 } [get_ports {segments[4]}]
+set_property -dict { PACKAGE_PIN V5   IOSTANDARD LVCMOS33 } [get_ports {segments[5]}]
+set_property -dict { PACKAGE_PIN U7   IOSTANDARD LVCMOS33 } [get_ports {segments[6]}]
+set_property -dict { PACKAGE_PIN V7   IOSTANDARD LVCMOS33 } [get_ports {segments[7]}]
+
+
+#--------- VGA
+set_property -dict { PACKAGE_PIN G19   IOSTANDARD LVCMOS33 } [get_ports {vga_red[0]}]
+set_property -dict { PACKAGE_PIN H19   IOSTANDARD LVCMOS33 } [get_ports {vga_red[1]}]
+set_property -dict { PACKAGE_PIN J19   IOSTANDARD LVCMOS33 } [get_ports {vga_red[2]}]
+set_property -dict { PACKAGE_PIN N19   IOSTANDARD LVCMOS33 } [get_ports {vga_red[3]}]
+set_property -dict { PACKAGE_PIN N18   IOSTANDARD LVCMOS33 } [get_ports {vga_blue[0]}]
+set_property -dict { PACKAGE_PIN L18   IOSTANDARD LVCMOS33 } [get_ports {vga_blue[1]}]
+set_property -dict { PACKAGE_PIN K18   IOSTANDARD LVCMOS33 } [get_ports {vga_blue[2]}]
+set_property -dict { PACKAGE_PIN J18   IOSTANDARD LVCMOS33 } [get_ports {vga_blue[3]}]
+set_property -dict { PACKAGE_PIN J17   IOSTANDARD LVCMOS33 } [get_ports {vga_green[0]}]
+set_property -dict { PACKAGE_PIN H17   IOSTANDARD LVCMOS33 } [get_ports {vga_green[1]}]
+set_property -dict { PACKAGE_PIN G17   IOSTANDARD LVCMOS33 } [get_ports {vga_green[2]}]
+set_property -dict { PACKAGE_PIN D17   IOSTANDARD LVCMOS33 } [get_ports {vga_green[3]}]
+set_property -dict { PACKAGE_PIN P19   IOSTANDARD LVCMOS33 } [get_ports {vga_hsync}]
+set_property -dict { PACKAGE_PIN R19   IOSTANDARD LVCMOS33 } [get_ports {vga_vsync}]
+```
+
+El nuevo ejemplo "hola mundo" incluye los 15 leds en la entidad `top`, sin embargo sólo se activa el LED 15
+
+* **Fichero**: ledon.v
+
+```verilog
+`default_nettype none   
+
+//-- Ejemplo basico para encender un led
+module ledon (
+
+    //-- LEDs de la BASYS3
+    output wire [15:0] leds
+);
+
+    //-- Encender led15!
+    assign leds[15] = 1'b1;
+
+endmodule
+```
+
+El script de construcción es un pelín más elaborado. Toma el nombre del ejemplo a partir del directorio actual, eliminado los 3 primeros caracteres. También se han eliminado las opciones para optimizar
+
+* **Fichero**: build.sh
+
+```bash
+#!/usr/bin/env bash
+
+#-- Colores
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+BLUE='\033[0;34m'
+YELLOW='\033[1;33m'
+RESET='\033[0m'  #-- Color por defecto
+
+#-- Obtener el nombre del directorio actual,
+#-- ${PWD##*/} elimina todo hasta la última barra diagonal
+CURRENT_DIR=${PWD##*/}
+
+#-- Obtener el nombre del ejemplo, eliminando los 3
+#-- primeros caracteres
+#-- La sintaxis ${variable:posicion} empieza a contar desde 0
+NAME=${CURRENT_DIR:3}
+
+#-- Dependencias
+DEPS=""
+
+#-- Path del nextpnr-xilinx
+NEXTPNR_XILINX_DIR="/snap/openxc7/current/opt/nextpnr-xilinx"
+
+#-- Path a la base de datos
+PRJXRAY_DB_DIR=${NEXTPNR_XILINX_DIR}"/external/prjxray-db/artix7"
+
+#-- Descripcion de la FPGA usada
+PART=xc7a35tcpg236
+PART1=$PART"-1"
+
+#-- Indicar el nombre del ejemplo actual (sin extension)
+echo -e "\n$YELLOW─────────────────────────────────"
+echo -e "🟡 $YELLOW$NAME$RESET"
+echo -e "$YELLOW─────────────────────────────────"$RESET
+
+#------------------------------
+#-- SINTESIS
+#------------------------------
+echo -e $BLUE"➡️  Sintetizando..."$RESET
+apio raw -- yosys -p "synth_xilinx  \
+              -arch xc7 -top $NAME; write_json $NAME.json" \
+              $NAME.v $DEPS -q
+
+if [ $? -ne 0 ]; then
+    echo -e $RED"> Abortando...\n"$RESET
+    exit 1
+fi
+
+
+#--------------------------------------
+#-- RUTADO
+#--------------------------------------
+echo -e $BLUE"➡️  Rutando..."$RESET
+openxc7.nextpnr-xilinx --chipdb ../chipdb/$PART.bin \
+       --xdc basys3.xdc --json $NAME.json --fasm $NAME.fasm #-q
+
+if [ $? -ne 0 ]; then
+    echo -e $RED"> Abortando...\n"$RESET
+    exit 1
+fi
+
+#--------------------------------------------
+#-- GENERACION DEL BITSTREAM
+#--------------------------------------------
+
+#-- Generacion del bitstream
+echo -e $BLUE"➡️  Generando bitstream..."$RESET
+openxc7.fasm2frames --part $PART1 \
+  --db-root $PRJXRAY_DB_DIR \
+  $NAME.fasm > $NAME.frames 2> /dev/null
+
+if [ $? -ne 0 ]; then
+    echo -e $RED"> Abortando...\n"$RESET
+    exit 1
+fi
+
+#------------------------------
+#-- Compresion del Bitstream
+#------------------------------
+echo -e $BLUE"➡️  Comprimiendo..."
+openxc7.xc7frames2bit --part_file $PRJXRAY_DB_DIR/$PART1/part.yaml \
+  --part_name $PART1 --frm_file $NAME.frames \
+  --output_file $NAME.bit
+
+if [ $? -ne 0 ]; then
+    echo -e $RED"> Abortando...\n"$RESET
+    exit 1
+fi
+
+echo -e "$GREEN─────────────────────────────────"
+echo -e $GREEN"✅ OK!"$RESET
+echo -e "$GREEN─────────────────────────────────\n"$RESET
+```
+
+Para probar este "hola mundo" hay que hacer los siguiente
+
+* Primero construimos el bitstream, ejecutando `./build.sh`:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/01-led-on$ ./build.sh 
+
+─────────────────────────────────
+🟡 ledon
+─────────────────────────────────
+➡️  Sintetizando...
+Warning: Wire ledon.\leds [14] is used but has no driver.
+Warning: Wire ledon.\leds [13] is used but has no driver.
+Warning: Wire ledon.\leds [12] is used but has no driver.
+Warning: Wire ledon.\leds [11] is used but has no driver.
+Warning: Wire ledon.\leds [10] is used but has no driver.
+Warning: Wire ledon.\leds [9] is used but has no driver.
+Warning: Wire ledon.\leds [8] is used but has no driver.
+Warning: Wire ledon.\leds [7] is used but has no driver.
+Warning: Wire ledon.\leds [6] is used but has no driver.
+Warning: Wire ledon.\leds [5] is used but has no driver.
+Warning: Wire ledon.\leds [4] is used but has no driver.
+Warning: Wire ledon.\leds [3] is used but has no driver.
+Warning: Wire ledon.\leds [2] is used but has no driver.
+Warning: Wire ledon.\leds [1] is used but has no driver.
+Warning: Wire ledon.\leds [0] is used but has no driver.
+➡️  Rutando...
+Info: Packing constants..
+Info: Inserting IO buffers..
+Info:     IO port 'leds[0]' driven by OBUF '$iopadmap$ledon.leds'
+Info:     IO port 'leds[1]' driven by OBUF '$iopadmap$ledon.leds_1'
+Info:     IO port 'leds[10]' driven by OBUF '$iopadmap$ledon.leds_10'
+
+[...]
+
+Info: Routing complete.
+Info: Router1 time 0.00s
+Info: Checksum: 0x561bb4f7
+Warning: No clocks found in design
+
+Info: Running post-routing legalisation...
+2 warnings, 0 errors
+➡️  Generando bitstream...
+➡️  Comprimiendo...
+─────────────────────────────────
+✅ OK!
+─────────────────────────────────
+
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/01-led-on$
+```
+
+Lo cargamos en la FPGA con `./upload.sh`:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/01-led-on$ ./upload.sh 
+empty
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Open file DONE
+Parse file DONE
+load program
+Load SRAM: [==================================================] 100.00%
+Done
+Shift IR 35
+ir: 1 isc_done 1 isc_ena 0 init 1 done 1
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/01-led-on$
+```
+
+
+
 ## leds16
 
 Mostrar un número de 16 bits en los leds
