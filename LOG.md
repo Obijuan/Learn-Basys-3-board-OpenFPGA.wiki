@@ -644,10 +644,16 @@ Este es el resultado:
 
 Se observa perfectamente el valor **0xF355** en los LEDs
 
+## Blinky
+
+El ejemplo clásico es hacer **parpadear un LED**. Para ello necesitamos la señal del reloj del sistema, clk,  que es de **100MHz**. Esta señal es muy rápida y si sea la aplicamos directamente al LED lo único que veremos es que está siempre encendido
+
+Para hacer que parpadee hay que generar una señal cuadrada mucho más lenta. Esto lo conseguimos definiendo un contador de N bits. Con cada ciclo de reloj el contador se incrementa en una unidad. Por los pines de este contador obtenemos señales cuadradas cuyas frecuencias son menores la original. Si usamos el bit de menor peso, C0, obtenemos una frecuencia de 50 Mhz (División entre 2). Si usamos C1, 25Mhz (División entre 4). En general, para la salida CN obtenemos una señal de frecuencia $$frac{100Mhz}{2^N}$$  
+
 🚧 TODO 🚧
 
 # TODO
-* Blinky (pausa)
+
 * ledseq2: secuencia en los leds (2 estados)
 * ledseq4: Secuencia de 4 estados
 * led_walking: Desplazamiento del led hacia la izquierda
