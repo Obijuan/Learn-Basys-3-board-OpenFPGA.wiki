@@ -648,7 +648,34 @@ Se observa perfectamente el valor **0xF355** en los LEDs
 
 El ejemplo clásico es hacer **parpadear un LED**. Para ello necesitamos la señal del reloj del sistema, clk,  que es de **100MHz**. Esta señal es muy rápida y si sea la aplicamos directamente al LED lo único que veremos es que está siempre encendido
 
-Para hacer que parpadee hay que generar una señal cuadrada mucho más lenta. Esto lo conseguimos definiendo un contador de N bits. Con cada ciclo de reloj el contador se incrementa en una unidad. Por los pines de este contador obtenemos señales cuadradas cuyas frecuencias son menores la original. Si usamos el bit de menor peso, C0, obtenemos una frecuencia de 50 Mhz (División entre 2). Si usamos C1, 25Mhz (División entre 4). En general, para la salida CN obtenemos una señal de frecuencia $$\frac{100Mhz}{2^N}$$  
+Para hacer que parpadee hay que generar una señal cuadrada mucho más lenta. Esto lo conseguimos definiendo un contador de N bits. Con cada ciclo de reloj el contador se incrementa en una unidad. Por los pines de este contador obtenemos señales cuadradas cuyas frecuencias son menores la original. Si usamos el bit de menor peso, C0, obtenemos una frecuencia de 50 Mhz (División entre 2). Si usamos C1, 25Mhz (División entre 4). En general, para la salida CN obtenemos una señal de frecuencia $$\frac{100Mhz}{2^N}$$. Si usamos un contador de **25 bits**, obtenemos una señal de casi 3Hz, con un periodo aproximado de unos 300ms. Es señal es lo suficientemente lenta, y veremos cómo parpadea el LED
+
+* **Fichero**: blinky.v
+
+```verilog
+`default_nettype none   
+
+//-- Led parpadeante
+module blinky (
+    input clk,
+    output wire [15:0] leds
+);
+
+    //-- Contador de 25 bits
+    reg [24:0] counter;
+    always @(posedge clk) begin
+        counter <= counter + 1;
+    end
+
+    //-- Mostrar en el LED0 el bit de mayor peso del contador
+    assign leds[0] = counter[24];
+
+endmodule
+```
+
+En este vídeo de youtube se muestra en funcionamiento:
+
+
 
 🚧 TODO 🚧
 
