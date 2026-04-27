@@ -313,6 +313,10 @@ set_property -dict { PACKAGE_PIN V13   IOSTANDARD LVCMOS33 } [get_ports {leds[8]
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-25-img03-led8_value.png)  
 
+# Lunes, 27-Abril-2026
+
+Este fin de semena he avanzado mucho con los diseños. He hecho circuitos para manejar los LEDs, los pulsadores, los switches, los displays de 7 segmentos y la VGA. Voy a re-hacer los ejemplos anteriores con los nuevos scripts de sintesis
+
 ## leds16
 
 Mostrar un número de 16 bits en los leds
