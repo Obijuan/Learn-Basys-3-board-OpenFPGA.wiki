@@ -610,8 +610,11 @@ Los warnings iniciales son debidos a que estamos usando LED15, pero NO el resto 
 
 Actualizado con los nuevos scripts y fichero de restricción
 
+## Led8
 
-## leds16
+Lo mismo. Scripts y fichero de restricciones actualizados
+
+## Leds16
 
 Mostrar un número de 16 bits en los leds
 
