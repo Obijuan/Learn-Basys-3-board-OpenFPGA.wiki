@@ -640,12 +640,13 @@ El número 0xF355 se ve en binario en los LEDs. Podemos mostrar números de 16 b
 
 Este es el resultado:
 
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-27-img01-leds16.png)  
 
+Se observa perfectamente el valor **0xF355** en los LEDs
 
 🚧 TODO 🚧
 
 # TODO
-* leds16
 * Blinky (pausa)
 * ledseq2: secuencia en los leds (2 estados)
 * ledseq4: Secuencia de 4 estados
