@@ -604,6 +604,11 @@ ir: 1 isc_done 1 isc_ena 0 init 1 done 1
 (apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/01-led-on$
 ```
 
+Los warnings iniciales son debidos a que estamos usando LED15, pero NO el resto (del 14 al 0) por lo que nos indica que no se están usando. Este warning se puede ignorar sin problemas
+
+## Ledon2
+
+Actualizado con los nuevos scripts y fichero de restricción
 
 
 ## leds16
