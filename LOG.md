@@ -678,6 +678,39 @@ En este vídeo de youtube se muestra en funcionamiento:
 
 [![Click to see the youtube video](http://img.youtube.com/vi/tv-U6Ah-16Q/0.jpg)](https://www.youtube.com/watch?v=tv-U6Ah-16Q)  
 
+# Martes, 28-Abril-2026
+
+## Led_seq1
+
+Reproducción de una secuencia en los LEDs. Se envían alternativamente los valores 0xAAAA y 0x5555
+
+* **Fichero**: 06-led_seq1/led_seq1.v
+
+```verilog
+`default_nettype none   
+
+//-- Secuencia en los leds
+
+module led_seq1 (
+    input clk,
+    output wire [15:0] leds
+);
+
+    //-- Contador de 25 bits
+    reg [25:0] counter;
+    always @(posedge clk) begin
+        counter <= counter + 1;
+    end
+
+    //-- Multiplexor para mostrar los
+    //-- estados de la secuencia
+    assign leds = (counter[25]) ? 16'hAAAA : 16'h5555;
+
+endmodule
+```
+
+[![Click to see the youtube video](http://img.youtube.com/vi/EiqBE5jNiFE/0.jpg)](https://www.youtube.com/watch?v=EiqBE5jNiFE)  
+
 
 
 
