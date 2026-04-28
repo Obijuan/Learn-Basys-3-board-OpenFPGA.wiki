@@ -933,5 +933,17 @@ endmodule
 * disp4-lamp-test
 * disp4-chrono4: Cronometro de 4 digitos
 * disp4-seq: Secuencia de animación en los leds...
-* whisbone-leds: Probar el periférico wishbone en los leds
+* VGA
+* tx-char -> Enviar un caracter al apretar un pulsador
+* tx-char-time -> Enviar un caracter cada poco tiempo
+* tx-str --> Envio de un mensaje
+* rx-char -> Recibir un caracter y mostrarlo por los leds
+* rx-leds -> encender los leds 0 - 7 al recibir las teclas '0'-'7'
+* echo --> Ejemplo de eco
+* whisbone-leds: Probar el periférico wishbone en los leds, en verilog
+* whisbone-leds: Probar el periferico wishbone en system verilog
+* Probar memoria en verilog. Comprobar que se rellena con los valores indicados
+* Probar memoria en system verilog. Comprobar que se rellena con los valores indicados
+* whisbone-ram. Comprobar el componente en sistem verilog
+* Etapa de fech!!
 
