@@ -945,7 +945,7 @@ endmodule
 
 * Demostración. Vídeo en Youtube:
 
-[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]()  
+[![Click to see the youtube video](http://img.youtube.com/vi/xyEEOnc4oNY/0.jpg)](https://www.youtube.com/watch?v=xyEEOnc4oNY)  
 
 > [!WARNING]
 > ¡He encontrado un BUG! Si se asignan valores a los leds del 10 al 0, se produce un ERROR en el rutado
