@@ -1388,6 +1388,96 @@ localparam BTN_RIGHT = 3;
 
 [![Click to see the youtube video](http://img.youtube.com/vi/PY1Ac-eIcgk/0.jpg)](https://www.youtube.com/watch?v=PY1Ac-eIcgk) 
 
+## Toggle_button2
+
+Este es el mismo ejemplo que el anterior: un botón de cambio que se muestra en el LED15. PERO se ha encapsulado todo en el módulo **toggle_button**. Así es más fácil de utilizar. Procesa el pulsador (como un botón normal) y le añade el biestable T
+
+El modulo se encuentra en el fichero `buttons.v`:
+
+```verilog
+//──────────────────────────────────────────────────────────────────────
+//──  BOTON DE CAMBIO
+//──────────────────────────────────────────────────────────────────────
+//── Convertir un pulsador en un botón de CAMBIO
+//── Su estado interno cambia cada vez que se aprieta el botón
+//── Por la salida se obtiene:
+//──   * Estado actual del boton
+//──   * Señal de cambio: El pulsador ha cambiado de estado
+//──────────────────────────────────────────────────────────────────────
+module toggle_button (
+    input wire clk,
+    input wire btn_pin,  //-- Pin del boton
+
+    output wire btn_state,   //-- Estado del pulsador
+    output wire tic_change,  //-- Evento: Cambio de estado
+);
+
+//-- Pulsador apretado
+wire btn_press;
+
+//──────── PROCESAR PULSADOR
+normal_button u_btn0(
+    .clk(clk),
+    .btn_pin(btn_pin),  
+    .btn_state(),  //-- No usado  
+    .tic_press(btn_press),         //-- Pulsador normal apretado
+    .tic_release(),  //-- No usado
+);
+
+//-- Conectar el pulsador a un biestable T
+reg state;
+always @(posedge clk) begin
+    if (btn_press)
+        state <= ~state; 
+end
+
+//──────── DETECTOR DE FLANCOS
+//-- Para detectar los cambios
+edge_detector u_edge (
+    .clk(clk),
+    .value(state),
+    .tic(tic_change)
+);
+
+//-- Devolver el estado del boton
+assign btn_state = state;
+
+endmodule
+``` 
+
+Este es el ejemplo. Queda más limpio
+
+* **Fichero**: toggle_button2.v
+
+```verilog
+`default_nettype none
+`include "buttons.vh"   
+
+//-- Cambiar de estado el LED 15 cuando
+//-- se aprieta el boton central
+module toggle_button2 (
+    input wire clk, 
+    input wire [4:0] buttons, 
+    output wire [15:0] leds
+);
+
+//-- Señales del pulsador
+wire btn_toggle;
+
+toggle_button u_toggle0 (
+    .clk(clk),
+    .btn_pin(buttons[BTN_CENTER]),
+    .btn_state(btn_toggle),
+    .tic_change(),  //-- No usado
+);
+
+//-- Mostrar el pulsador de cambio
+assign leds[15] = btn_toggle;
+
+endmodule
+```
+El funcionamiento es exactamente igual que el vídeo del ejemplo anterior
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
