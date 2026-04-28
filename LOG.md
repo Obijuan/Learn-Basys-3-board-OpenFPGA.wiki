@@ -749,7 +749,7 @@ endmodule
 
 Este es el resultado. Vídeo de youtube:
 
-[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]()  
+[![Click to see the youtube video](http://img.youtube.com/vi/Ex7clW95Lis/0.jpg)](https://www.youtube.com/watch?v=Ex7clW95Lis)  
 
 
 🚧 TODO 🚧
