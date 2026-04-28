@@ -1223,6 +1223,14 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/t_Alc1MHCUY/0.jpg)](https://www.youtube.com/watch?v=t_Alc1MHCUY) 
 
+## Toggle_button
+
+Vamos a implementar un **botón de cambio**. Cada vez que se apriete el pulsador central, el LED15 cambia de estado. Para ello necesitamos tener un un bloque **Antirrebotes** en cuya salida tenemos un valor estable del pulsador
+
+Aprovechamos para crear el **bloque button** que encapsula todo lo necesario para leer un pulsador: el sincronizador más el antirrebotes. Además, este bloque devuelve el estado actual de pulsador, el tic de botón apretado y el tic de botón liberado. En nuestros diseños podemos usar lo que necesitemos: el estado o sus tics de eventos
+
+
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
