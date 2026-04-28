@@ -718,7 +718,6 @@ endmodule
 
 # TODO
 
-* ledseq2: secuencia en los leds (2 estados)
 * ledseq4: Secuencia de 4 estados
 * led_walking: Desplazamiento del led hacia la izquierda
 * led_cylon: Secuencia del coche fantástico
