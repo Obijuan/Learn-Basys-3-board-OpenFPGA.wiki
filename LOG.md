@@ -1386,7 +1386,7 @@ localparam BTN_RIGHT = 3;
 
 * Demostración. Vídeo en Youtube:
 
-[![Click to see the youtube video](http://img.youtube.com/vi/v=PY1Ac-eIcgk/0.jpg)](https://www.youtube.com/watch?v=PY1Ac-eIcgk) 
+[![Click to see the youtube video](http://img.youtube.com/vi/PY1Ac-eIcgk/0.jpg)](https://www.youtube.com/watch?v=PY1Ac-eIcgk) 
 
 🚧 TODO 🚧
 
