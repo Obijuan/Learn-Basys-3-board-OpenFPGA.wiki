@@ -1221,7 +1221,7 @@ endmodule
 
 * Demostración. Vídeo en Youtube:
 
-[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
+[![Click to see the youtube video](http://img.youtube.com/vi/t_Alc1MHCUY/0.jpg)](https://www.youtube.com/watch?v=t_Alc1MHCUY) 
 
 🚧 TODO 🚧
 
