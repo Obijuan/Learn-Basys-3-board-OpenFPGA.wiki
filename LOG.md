@@ -711,14 +711,50 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/EiqBE5jNiFE/0.jpg)](https://www.youtube.com/watch?v=EiqBE5jNiFE)  
 
+## led_seq2
 
+Segunda secuencia en los leds. En este caso es una secuencia de 4 estados: 0x000F, 0x00F0, 0x0F00, 0xF000
+
+* **Fichero**: led_seq2.v
+
+```verilog
+`default_nettype none   
+
+//-- Secuencia en los leds
+
+module led_seq2 (
+    input clk,
+    output wire [15:0] leds
+);
+
+    //-- Contador
+    reg [26:0] counter;
+    always @(posedge clk) begin
+        counter <= counter + 1;
+    end
+
+    //-- Numero de secuencia
+    wire [1:0] seq_num;
+    assign seq_num = counter[26:25];
+
+    //-- Secuencia de 4 estados
+    assign leds = 
+        (seq_num == 2'b00) ? 16'h000F :
+        (seq_num == 2'b01) ? 16'h00F0 :
+        (seq_num == 2'b10) ? 16'h0F00 :
+                             16'hF000;
+
+endmodule
+```
+
+Este es el resultado. Vídeo de youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]()  
 
 
 🚧 TODO 🚧
 
 # TODO
-
-* ledseq4: Secuencia de 4 estados
 * led_walking: Desplazamiento del led hacia la izquierda
 * led_cylon: Secuencia del coche fantástico
 * led-button (1 boton)
