@@ -1104,8 +1104,130 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/8TiQrPsz_ag/0.jpg)](https://www.youtube.com/watch?v=8TiQrPsz_ag) 
 
+## Button_edges
+
+Vamos a añadir más módulos a la biblioteca **signals.v**: un detector de **flancos de bajada** y uno de **flancos** (que detecta tanto subida como bajada)
+
+Estos son los nuevo módulos en la biblioteca `signals.v`:
+
+```verilog
+//──────────────────────────────────────────────────────────────────────
+//──  DETECTOR DE FLANCOS DE BAJADA ↓
+//──────────────────────────────────────────────────────────────────────
+//── Detectar un flanco de bajada en la señal de entrada
+//── Se devuelve un 'tic' por cada flanco de bajada detectado
+//──────────────────────────────────────────────────────────────────────
+module negedge_detector (
+    input wire clk,
+
+    //-- Valor de entrad
+    input wire value,
+
+    //-- Flanco detectado
+    output wire tic
+);
+
+//-- Valor en el siguiente ciclo
+reg value_r;
+always @( posedge clk ) begin
+    value_r <= value;
+end
+
+//-- Hay flanco de bajada cuando el valor actual es 0 
+//-- y el del ciclo anterior era 1
+assign tic = value_r & ~value;
+
+endmodule
+
+
+
+//──────────────────────────────────────────────────────────────────────
+//──  DETECTOR DE FLANCOS DE SUBIDA Y BAJADA ↑↓
+//──────────────────────────────────────────────────────────────────────
+//── Detectar un flanco, tanto de subida como bajada, en la 
+//── señal de entrada. Se devuelve un 'tic' por cada flanco de detectado
+//──────────────────────────────────────────────────────────────────────
+module edge_detector(
+    input wire clk,
+
+    //-- Valor de entrad
+    input wire value,
+
+    //-- Flanco detectado
+    output wire tic
+);
+
+//-- Valor en el siguiente ciclo
+reg value_r;
+always @( posedge clk ) begin
+    value_r <= value;
+end
+
+//-- Hay flanco (de subida o bajada) cuando el valor
+//-- actual es diferente al del ciclo anterior
+assign tic = value ^ value_r;
+
+endmodule
+```
+
+En este ejemplo se cuentan las veces que un botón se **pulsa** y también las que **se libera**. Es decir, se cuentan TODOs los flancos que produce, incluidos los de los rebotes
+
+* **Fichero**: button_edges.v
+
+```verilog
+`default_nettype none   
+
+//-- Contar los flancos de subida en un pulsador
+//-- (Incluidos los que llegan por rebotes)
+module button_edges (
+    input wire clk, 
+    input wire [4:0] buttons, 
+    output wire [15:0] leds
+);
+
+//-- Poscion del boton central
+localparam BTN_CENTER = 0;
+
+//──────── Sincronizador para el pulsador
+//── Pulsador sincronizado
+wire button_sync;
+synchronizer u_sync (
+    .clk(clk),
+    .async_in(buttons[BTN_CENTER]),
+    .sync_out(button_sync)
+);
+
+//──────── Detectar flancos en el pulsador
+wire button_action;
+edge_detector u_edge (
+    .clk(clk),
+    .value(button_sync),
+    .tic(button_action)
+);
+
+//-- Contador de pulsaciones y liberaciones
+//-- (Cuenta también los rebotes)
+reg [15:0] cont;
+always @(posedge clk) begin
+    if (button_action)
+      cont <= cont + 1; 
+end
+
+//-- Mostrar el contador en los leds
+assign leds = cont;
+
+endmodule
+```
+
+* Demostración. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 🚧 TODO 🚧
+
+* Demostración. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
 * toggle-led --> Encender/apagar un led con el pulsador (sync + antirrebotes)
