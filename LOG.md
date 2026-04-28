@@ -711,11 +711,11 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/EiqBE5jNiFE/0.jpg)](https://www.youtube.com/watch?v=EiqBE5jNiFE)  
 
-## led_seq2
+## Led_seq2
 
 Segunda secuencia en los leds. En este caso es una secuencia de 4 estados: 0x000F, 0x00F0, 0x0F00, 0xF000
 
-* **Fichero**: led_seq2.v
+* **Fichero**:lLed_seq2.v
 
 ```verilog
 `default_nettype none   
