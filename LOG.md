@@ -980,6 +980,129 @@ ERROR: Invalid global constant node 'INT_L_X0Y3/GND_WIRE'
 
 No es un problema grave. Seguramente se arregle separando en el fichero .xdc los leds, dejando un puerto para los leds conectados a los pulsadores y el resto de leds en otro puerto. En cualquier caso hay que tenerlo en cuenta por si ocurre en los ejemplos futuros
 
+## Button_posedge
+
+Para trabajar con los pulsadores hay que hacer un procesado previo. Lo primero a realizar es sincronizar la salida del pulsador, para evitar problemas de metaestabilidad
+
+Otro de los problemas son **los rebotes** del pulsador
+
+En este ejemplo se sincroniza el pulsador y se pasa por una etapa **detectora de flancos de subida** para producir un 'tic' cada vez que se aprieta el pulsador. Mediante un contador realizamos el conteo de estos tics para determinar cuántas veces se ha apretado el pulsador
+
+LOS REBOTES NO SE ELIMINAN, por lo que en los LEDs veremos todas las pulsaciones además de las producidas por los rebotes
+
+* **Fichero**: button_posedge.v
+
+```verilog
+`default_nettype none   
+
+//-- Contar los flancos de subida en un pulsador CENTRAL
+//-- (Incluidos los que llegan por rebotes)
+
+module button_posedge (
+    input wire clk, 
+    input wire [4:0] buttons, 
+    output wire [15:0] leds
+);
+
+//-- Poscion del boton central
+localparam BTN_CENTER = 0;
+
+//──────── Sincronizador para el pulsador
+//── Pulsador sincronizado
+wire button_sync;
+synchronizer u_sync (
+    .clk(clk),
+    .async_in(buttons[BTN_CENTER]),
+    .sync_out(button_sync)
+);
+
+//──────── Detectar flanco de subida en el pulsador
+wire button_press;
+posedge_detector u_posedge (
+    .clk(clk),
+    .value(button_sync),
+    .tic(button_press)
+);
+
+//-- Contador de pulsaciones
+//-- (Cuenta también los rebotes)
+reg [15:0] cont;
+always @(posedge clk) begin
+    if (button_press)
+      cont <= cont + 1; 
+end
+
+//-- Mostrar el contador en los leds
+assign leds = cont;
+
+endmodule
+```
+
+Los bloques para el **procesado** de señales los voy a meter dentro del fichero `signals.v`. En este ejemplo se ha metido el sincronizador y el detector de flancos de subida
+
+* **Fichero**: signals.v
+
+```verilog
+//══════════════════════════════════════════════════════════
+//─ Bibloteca de modulos para procesado basico de señales
+//══════════════════════════════════════════════════════════
+
+
+//──────────────────────────────────────────────────────────────────────
+//──  SINCRONIZADOR
+//──────────────────────────────────────────────────────────────────────
+//── Estabilizar las señales de entrada, para evitar problemas
+//── de metaestabilidad
+//──────────────────────────────────────────────────────────────────────
+module synchronizer(
+    input wire clk,
+    input wire async_in,  //-- Entrada asíncrona
+    output wire sync_out  //-- Salida sincronizada
+);
+
+    //-- La señal se pasa por dos biestables en serie
+    reg [1:0] stages;
+    always @(posedge clk) begin
+        stages <= { stages[0], async_in };
+    end
+
+    //-- Salida estabilizada
+    assign sync_out = stages[1];
+endmodule
+
+
+//──────────────────────────────────────────────────────────────────────
+//──  DETECTOR DE FLANCOS DE SUBIDA ↑
+//──────────────────────────────────────────────────────────────────────
+//── Detectar un flanco de subida en la señal de entrada
+//── Se devuelve un 'tic' por cada flanco de subida detectado
+//──────────────────────────────────────────────────────────────────────
+module posedge_detector (
+    input wire clk,
+
+    //-- Valor de entrada
+    input wire value,
+
+    //-- Flanco de subida detectado
+    output wire tic
+);
+
+//-- Valor en el siguiente ciclo
+reg value_r;
+always @( posedge clk ) begin
+    value_r <= value;
+end
+
+//-- Hay flanco de subida si el valor actual es 1
+//-- y el del ciclo anterior era 0
+assign tic = ~value_r & value;
+
+endmodule
+```
+
+
+
+
 🚧 TODO 🚧
 
 # TODO
