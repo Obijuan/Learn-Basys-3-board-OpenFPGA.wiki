@@ -1229,7 +1229,164 @@ Vamos a implementar un **botón de cambio**. Cada vez que se apriete el pulsador
 
 Aprovechamos para crear el **bloque button** que encapsula todo lo necesario para leer un pulsador: el sincronizador más el antirrebotes. Además, este bloque devuelve el estado actual de pulsador, el tic de botón apretado y el tic de botón liberado. En nuestros diseños podemos usar lo que necesitemos: el estado o sus tics de eventos
 
+En el `buttons.v` metemos el modulo **normal_button** que contiene todo lo necesario para realizar el procesamiento del botón: sincronizador + antirrebotes. Saca las señales de estado y eventos necesarias
 
+* **Fichero**: buttons.v
+
+```verilog
+//══════════════════════════════════════════════════════════
+//─ Bibloteca de modulos para acceder a los PULSADORES
+//══════════════════════════════════════════════════════════
+
+//──────────────────────────────────────────────────────────────────────
+//──  BOTON NORMAL
+//──────────────────────────────────────────────────────────────────────
+//── Lectura de un pulsador normal
+//── A la salida se obtiene la señal de estado y los eventos:
+//──   * Botón apretado
+//──   * Botón liberado
+//──────────────────────────────────────────────────────────────────────
+module normal_button (
+    input wire clk,
+    input wire btn_pin,  //-- Pin del boton
+
+    output wire btn_state,   //-- Estado del pulsador
+    output wire tic_press,   //-- Evento: Buton apretado
+    output wire tic_release, //-- Evento: Botón liberado
+);
+
+
+//──────────── Sincronizador para el pulsador
+//── Pulsador sincronizado
+wire btn_sync;
+synchronizer u_sync (
+    .clk(clk),
+    .async_in(btn_pin),  //-- Entrada asíncrona
+    .sync_out(btn_sync)  //-- Salida sincronizada
+);
+
+//-- Tamaño del contador
+parameter SIZE = 18;
+
+//-------------------------------------------------------------
+//-- Tiempo que tarda el contador en alcanzar su valor maximo
+//-- t (seg) = (2**SIZE) / F
+//--
+//-- Para la Basys3, F=100Mhz = 100_000_000
+//--
+//-- Para SIZE=18 --> t = 2.6ms
+//--------------------------------------------------------------
+
+
+//-- NOTA: Código adaptado de fpga4fun.com
+
+//-- Estado del pulsador
+reg state = 0;  //-- Inicialmente 0
+
+//-- Detectar estado de reposo: no hay cambios entre el 
+//-- estado actual y el siguiente
+wire idle;
+assign idle = (state == btn_sync);
+
+//-- Contador de SIZE bits para medir la estabilidad
+reg [15:0] cnt;
+
+//-- El contador empieza a contar cuando hay cambio en 
+//-- la señal. De lo contrario se lleva a 0, absorbiendo
+//-- todos los pulsos espúreos
+always @(posedge clk) begin
+    if (idle)
+        cnt <= 0;
+
+    //-- Hay cambio. Contar!
+    else begin
+        cnt <= cnt + 16'd1;
+
+        //-- Calcular el valor del estado actual
+        //-- Si el contador llega al valor maximo, el cambio
+        //-- es estable: cambiar el estado!
+        if (cnt_max)
+            state <= ~state;
+    end
+end
+
+//-- Calcular cuando el contador llega al valor maximo
+wire cnt_max;
+assign cnt_max = &cnt;
+
+//--------------- SALIDAS
+assign btn_state = state;
+
+//-- Eventos
+assign tic_press   = ~idle & cnt_max & (state==0);
+assign tic_release = ~idle & cnt_max & (state==1);
+
+endmodule
+```
+
+La idea es que cuando se produce un cambio en la entrada, ese cambio NO surte efecto hasta que se haya estabilizado, para lo que debe transcurrir un tiempo sin que se produzcan cambios. Esto se hace utilizando un contador de N bits. La fórmula para saber cuánto tiempo tarda un contador de N bits en llegar a su valor máximo es:  $$t = \frac{2^N}{F}$$, donde F es la frecuencia del reloj del sistema en Hz. Para el caso de la Basys3 es de 100_000_000Hz
+
+Si usamos un tamaño del contador de **18 bits**, entonces el tiempo es de **2.6ms** aprox. Cualquier señal del pulsador que permanezca ese tiempo sin cambios, se considera estable, y se convierte en el nuevo valor del pulsador
+
+En este ejemplo se conecta la salida del pulsador a un biestable T, para que cambie de estado cada vez que se aprieta
+
+* **Fichero**: toggle_button.v
+
+```verilog
+`default_nettype none   
+`include "buttons.vh"
+
+
+//-- Cambiar de estado el LED 15 cuando
+//-- se aprieta el boton central
+module toggle_button (
+    input wire clk, 
+    input wire [4:0] buttons, 
+    output wire [15:0] leds
+);
+
+//── Señales para el pulsador
+wire btn_state;
+wire btn_press;
+
+//──────── PROCESAR PULSADOR
+normal_button u_btn0(
+    .clk(clk),
+    .btn_pin(buttons[BTN_CENTER]),  
+    .btn_state(btn_state),   
+    .tic_press(btn_press),
+    .tic_release(),  //-- No usado
+);
+
+//-- Conectar el pulsador a un biestable T
+reg state;
+always @(posedge clk) begin
+    if (btn_press)
+        state <= ~state; 
+end
+
+//-- Mostrar el biestable T en el LED
+assign leds[15] = state;
+
+endmodule
+```
+
+En el fichero `buttons.vh` están definidas las constantes para el acceso a los 5 botones de la basys3:
+
+* **Fichero**: buttons.vh
+
+```verilog
+//-- Constantes para pulsadores
+localparam BTN_CENTER = 0;
+localparam BTN_UP = 1;
+localparam BTN_DOWN = 4;
+localparam BTN_LEFT = 2;
+localparam BTN_RIGHT = 3;
+```
+
+* Demostración. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 🚧 TODO 🚧
 
@@ -1238,7 +1395,6 @@ Aprovechamos para crear el **bloque button** que encapsula todo lo necesario par
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* toggle-led --> Encender/apagar un led con el pulsador (sync + antirrebotes)
 * toggle-leds --> Lo mismo pero con 5 leds
 * button_count --> Contador de pulsaciones (sin rebotes)
 * move-particle --> Mover un led de izquierda-derecha con los pulsadores (este-oeste)
