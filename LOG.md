@@ -885,10 +885,37 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/m0v1srof1w4/0.jpg)](https://www.youtube.com/watch?v=m0v1srof1w4)  
 
+## Led_button
+
+Vamos a poner en marcha los botones. La placa Basys3 tiene en total 5 pulsadores, colocados en forma de estrella. En este ejemplo se prueba el botón central: su estado se envía al LED15
+
+El circuito es un simple cable que une el botón con el LED. No hay sincronizadores ni antirrebotes. Sólo un cable
+
+* **Fichero**: led_button.v
+
+```verilog
+`default_nettype none   
+
+//-- Mostrar el estado de un pulsador en un led
+//-- El boton central se muestra en el LED 15
+
+module led_button (
+    input wire [4:0] buttons,
+    output wire [15:0] leds,
+);
+
+assign leds[15] = buttons[0];
+
+endmodule
+```
+
+* Demostración. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]()  
+
 🚧 TODO 🚧
 
 # TODO
-* led-button (1 boton)
 * leds-buttons (mapeo de todos los pulsadores)
 * toggle-led --> Encender/apagar un led con el pulsador (sync + antirrebotes)
 * toggle-leds --> Lo mismo pero con 5 leds
