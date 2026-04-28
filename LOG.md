@@ -805,7 +805,7 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/DCwu1OM1TJ0/0.jpg)](https://www.youtube.com/watch?v=DCwu1OM1TJ0)  
 
-## Led_cylon.v
+## Led_cylon
 
 La última secuencia, como no podía ser de otra manera, es la de los ojos de los Cylones, que también es la del coche fantástico (Knight rider). Se utiliza un registro de desplazamiento de izquierda-derecha
 
