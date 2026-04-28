@@ -913,10 +913,76 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/cicsKDq2Wz8/0.jpg)](https://www.youtube.com/watch?v=cicsKDq2Wz8)  
 
+## Leds_buttons
+
+En este ejemplo se muestran en los 5 leds de mayor peso el estado de los 5 botones
+
+* **Fichero**: leds_buttons.v
+
+```verilog
+`default_nettype none   
+
+//-- Mostrar el estado los 5 pulsadores en
+//-- 5 LEDs de mayor peso
+
+module leds_buttons (
+    input wire [4:0] buttons, 
+    output wire [15:0] leds
+);
+
+//-- Sacar los botones por los leds
+assign leds[15:11] = buttons;
+
+
+//-- BUG!
+//-- Si se asignan valores a los leds restantes
+//-- se obtiene este error
+//-- ERROR: Invalid global constant node 'INT_L_X0Y3/GND_WIRE'
+//assign leds[10:0] = 11'h0;
+
+endmodule
+```
+
+* Demostración. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]()  
+
+> [!WARNING]
+> ¡He encontrado un BUG! Si se asignan valores a los leds del 10 al 0, se produce un ERROR en el rutado
+
+Esto es lo que se obtiene cuando se descomenta la línea que provoca el error:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/11-leds_buttons$ ./build.sh 
+
+─────────────────────────────────
+🟡 leds_buttons
+─────────────────────────────────
+➡️  Sintetizando...
+➡️  Rutando...
+Info: Packing constants..
+Info: Inserting IO buffers..
+
+[...]
+
+Info: Checksum: 0x4db4fa15
+Info: Running post-placement legalisation...
+Info: Routing global clocks...
+Info: Running router2...
+Info: Setting up routing resources...
+Info: Running main router loop...
+ERROR: Invalid global constant node 'INT_L_X0Y3/GND_WIRE'
+1 warning, 1 error
+> Abortando...
+
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/11-leds_buttons$ 
+```
+
+No es un problema grave. Seguramente se arregle separando en el fichero .xdc los leds, dejando un puerto para los leds conectados a los pulsadores y el resto de leds en otro puerto. En cualquier caso hay que tenerlo en cuenta por si ocurre en los ejemplos futuros
+
 🚧 TODO 🚧
 
 # TODO
-* leds-buttons (mapeo de todos los pulsadores)
 * toggle-led --> Encender/apagar un led con el pulsador (sync + antirrebotes)
 * toggle-leds --> Lo mismo pero con 5 leds
 * button_count --> Contador de pulsaciones (sin rebotes)
