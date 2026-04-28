@@ -684,7 +684,7 @@ En este vídeo de youtube se muestra en funcionamiento:
 
 Reproducción de una secuencia en los LEDs. Se envían alternativamente los valores 0xAAAA y 0x5555
 
-* **Fichero**: 06-led_seq1/led_seq1.v
+* **Fichero**: led_seq1.v
 
 ```verilog
 `default_nettype none   
