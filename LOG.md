@@ -1478,6 +1478,77 @@ endmodule
 ```
 El funcionamiento es exactamente igual que el vídeo del ejemplo anterior
 
+## Toggle_buttons
+
+Vamos a convertir los 5 botones de la Basys3 en botones de cambio. Basta con instanciar 5 módulos **toggle_button** y conectarlos a los leds, uno por uno. Así podemos probar todos los pulsadores a la vez, y comprobar que ya no hay rebotes
+
+* **Fichero**: toggle_buttons.v
+
+```verilog
+`default_nettype none 
+`include "buttons.vh"   
+
+//-- Convertir todos los botones en botones de cambio
+//-- Mostrar su estado en los leds
+module toggle_buttons (
+    input wire clk, 
+    input wire [4:0] buttons, 
+    output wire [15:0] leds
+);
+
+//-- Pulsadores de cambio
+wire [4:0] btn_toggle;
+
+toggle_button u_toggle0 (
+    .clk(clk),
+    .btn_pin(buttons[BTN_CENTER]),
+    .btn_state(btn_toggle[BTN_CENTER]),
+    .tic_change(),  //-- No usado
+);
+
+toggle_button u_toggle1 (
+    .clk(clk),
+    .btn_pin(buttons[BTN_UP]),
+    .btn_state(btn_toggle[BTN_UP]),
+    .tic_change(),  //-- No usado
+);
+
+toggle_button u_toggle2 (
+    .clk(clk),
+    .btn_pin(buttons[BTN_DOWN]),
+    .btn_state(btn_toggle[BTN_DOWN]),
+    .tic_change(),  //-- No usado
+);
+
+toggle_button u_toggle3 (
+    .clk(clk),
+    .btn_pin(buttons[BTN_LEFT]),
+    .btn_state(btn_toggle[BTN_LEFT]),
+    .tic_change(),  //-- No usado
+);
+
+
+toggle_button u_toggle4 (
+    .clk(clk),
+    .btn_pin(buttons[BTN_RIGHT]),
+    .btn_state(btn_toggle[BTN_RIGHT]),
+    .tic_change(),  //-- No usado
+);
+
+//---- SALIDAS
+assign leds[15] = btn_toggle[BTN_CENTER];
+assign leds[14] = btn_toggle[BTN_UP];
+assign leds[13] = btn_toggle[BTN_LEFT];
+assign leds[12] = btn_toggle[BTN_RIGHT];
+assign leds[11] = btn_toggle[BTN_DOWN];
+
+endmodule
+```
+
+* Demostración del funcionamiento. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi/h85bwIPX_s0/0.jpg)](https://www.youtube.com/watch?v=h85bwIPX_s0) 
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
@@ -1485,7 +1556,6 @@ El funcionamiento es exactamente igual que el vídeo del ejemplo anterior
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* toggle-leds --> Lo mismo pero con 5 leds
 * button_count --> Contador de pulsaciones (sin rebotes)
 * move-particle --> Mover un led de izquierda-derecha con los pulsadores (este-oeste)
 * switch-led --> Mapeo de un switch en el led
