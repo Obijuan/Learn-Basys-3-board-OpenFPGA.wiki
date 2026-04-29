@@ -1608,7 +1608,7 @@ endmodule
 
 El resultado es el mismo que el del ejemplo anterior, pero se usa mucho menos código
 
-## Cursor_buttons.v
+## Cursor_buttons
 
 Vamos a utilizar los botones izquierdo y derecho para mover un LED por los 16 leds. Es como si tuviésemos una pantalla de 1x16 píxeles. Cada pixel es un LED. Sólo hay un LED encendido, que representa el cursor. Con los pulsadores lo movemos hacia ambos lados
 
