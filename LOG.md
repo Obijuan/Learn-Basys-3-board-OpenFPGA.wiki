@@ -2583,9 +2583,9 @@ endmodule
 
 Cada letra tiene un **código** único. La 'A' tiene el código 0, la 'B' el 1, etc... Para que sea más fácil su uso, nos guataría usar el código ASCII. Para pasar del código ASCII al nuestro, se usa la función **letra**
 
-Al cargarlo vemos el mensaje:
+Al cargarlo vemos el mensaje en el display:
 
-(imagen)  
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-29-img04-disp-HOLA.png)  
 
 🚧 TODO 🚧
 
