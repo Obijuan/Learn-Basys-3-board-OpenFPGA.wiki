@@ -2441,7 +2441,7 @@ En esta foto se muestra el display con los números **1234**
 
 * Demostración. Vídeo en Youtube:
 
-[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
+[![Click to see the youtube video](http://img.youtube.com/vi/OqZRU9mx_0U/0.jpg)](https://www.youtube.com/watch?v=OqZRU9mx_0U) 
 
 🚧 TODO 🚧
 
