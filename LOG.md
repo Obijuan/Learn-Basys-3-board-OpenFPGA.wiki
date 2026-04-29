@@ -2587,6 +2587,8 @@ Al cargarlo vemos el mensaje en el display:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-29-img04-disp-HOLA.png)  
 
+## Ejemplo 28: msg_anim_buttons.v
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
