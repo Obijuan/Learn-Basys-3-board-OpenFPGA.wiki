@@ -2331,6 +2331,8 @@ En esta foto se muestran los dígitos '7' y '3' en los displays:
 
 [![Click to see the youtube video](http://img.youtube.com/vi/qoIK4O6vTEs/0.jpg)](https://www.youtube.com/watch?v=qoIK4O6vTEs) 
 
+## Ejemplo 26: display_hex4.v
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
