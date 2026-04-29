@@ -1817,7 +1817,32 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/-swsmb3VIdQ/0.jpg)](https://www.youtube.com/shorts/-swsmb3VIdQ) 
 
+## Switch_led
 
+Vamos a poner en marcha los switches! Empezamos primero por un único switch. El estado del switch0 se muestra en el LED15
+
+* **Fichero**: switch_led.v
+
+```verilog
+`default_nettype none   
+
+
+module switch_led (
+    input wire clk, 
+    input wire [4:0] buttons,
+    input wire [15:0] switches, 
+    output wire [15:0] leds
+);
+
+//-- Mostrar el siwtch 0 en el led 15
+assign leds[15] = switches[0];
+
+endmodule
+```
+
+* Demostración. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 🚧 TODO 🚧
 
@@ -1826,7 +1851,6 @@ endmodule
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* switch-led --> Mapeo de un switch en el led
 * switches-leds --> Mapeo de todos los switches en los leds
 * switches-leds: Mostrar los switches en los leds
 * disp0-lamp-test: Encender todos los segmentos de un display
