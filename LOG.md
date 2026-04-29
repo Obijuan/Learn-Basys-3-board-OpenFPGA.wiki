@@ -1844,6 +1844,34 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/ivo_TW4tZc8/0.jpg)](https://www.youtube.com/watch?v=ivo_TW4tZc8) 
 
+## Switches_leds
+
+Probamos TODOS los switches, mostrándolos en sus LEDs correspondientes
+
+* **Fichero**: switches_leds.v
+
+```verilog
+`default_nettype none   
+
+
+module switches_leds (
+    input wire clk, 
+    input wire [4:0] buttons,
+    input wire [15:0] switches, 
+    output wire [15:0] leds
+);
+
+//-- Mostrar los switches en los leds
+assign leds = switches;
+
+endmodule
+```
+
+* Demostración. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
+
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
