@@ -2435,6 +2435,10 @@ assign num = gen==2'b00 ? switches[3:0] :
 endmodule
 ```
 
+En esta foto se muestra el display con los números **1234**
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-29-img03-disp-bcd4.png)  
+
 * Demostración. Vídeo en Youtube:
 
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
