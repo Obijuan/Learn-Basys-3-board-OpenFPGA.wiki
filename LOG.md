@@ -1685,8 +1685,6 @@ endmodule
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* button_count --> Contador de pulsaciones (sin rebotes)
-* move-particle --> Mover un led de izquierda-derecha con los pulsadores (este-oeste)
 * switch-led --> Mapeo de un switch en el led
 * switches-leds --> Mapeo de todos los switches en los leds
 * switches-leds: Mostrar los switches en los leds
