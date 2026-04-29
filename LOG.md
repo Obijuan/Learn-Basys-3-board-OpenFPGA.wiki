@@ -2045,6 +2045,10 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/4XicbRqeOF8/0.jpg)](https://www.youtube.com/watch?v=4XicbRqeOF8) 
 
+## Ejemplo 24: disp0_bcd
+
+* disp0_bcd.v
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
