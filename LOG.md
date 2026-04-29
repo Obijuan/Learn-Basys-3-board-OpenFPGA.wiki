@@ -1925,7 +1925,9 @@ endmodule
 
 Este es el resultado:
 
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-29-img01-disp0.png)  
 
+¡¡Ya tenemos el display 0 funcionando!!
 
 
 🚧 TODO 🚧
@@ -1935,7 +1937,6 @@ Este es el resultado:
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* disp0-lamp-test: Encender todos los segmentos de un display
 * disp0-bcd: Mostrar un digito bcd en display 0
 * disp0-counter-manual: Contador manual en display 0 (de un digito)
 * disp2-lamp-test: Encender todos los segmentos de los displays 0 y 1
