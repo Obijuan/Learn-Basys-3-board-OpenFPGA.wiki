@@ -1871,6 +1871,62 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/t--UiAQZsSY/0.jpg)](https://www.youtube.com/watch?v=t--UiAQZsSY) 
 
+## Display0_lamp_test
+
+Vamos a poner en marcha los displays de 7 segmentos. Lo primero es encender TODOS los segmentos del display 0, para comprobar que todo está OK y que entendemos todas las señales
+
+Para seleccionar cada display hay 4 cables, y se hace mediante lógica negativa. Así, el número 1110 selecciona el display 0, el de menor peso (situado más a la derecha). Los segmentos también se indican en lógica negativa, por ello, para encender todos los segmentos habría que enviar el valor 00000000. 
+
+Siempre resulta más sencillo trabajar con lógica positiva. También es más cómodo trabajar con el número del dipslay (0-3) en vez de con sus señales de selección. Así es como trabajamos desde el circuito princpal (MAIN). Luego realizamos las modificaciones oportunas para convertirlo a lógica negativa y decodificar la señal de selección
+
+Este ejemplo enciende TODOS los segmentos (y el punto) del display 0, situado a la derecha
+
+* **Fcihero**: display0_lamp_test.v
+
+```verilog
+`default_nettype none   
+
+module display0_lamp_test (
+    input wire clk, 
+    input wire [4:0] buttons,
+    input wire [15:0] switches, 
+    output wire [15:0] leds,
+    output wire [7:0] segments,
+    output wire [3:0] display_sel
+);
+
+//─────────────────────────────────
+//──   DISPLAY DE 7 SEGMENTOS
+//─────────────────────────────────
+//-- Señales para el usuario, con logica positiva
+wire [1:0] disp_sel; //-- Seleccion del display (0-3)
+wire [7:0] seg;      //-- Segmentos a encender
+
+//-- Mapear las señales del usuario a las reales
+//-- Conexion con el display
+assign segments = ~seg;
+
+//-- Decodificador de 2 a 4, negado
+assign display_sel = ~(1 << disp_sel);
+
+
+//─────────────────────────────────
+//──       MAIN
+//─────────────────────────────────
+
+//-- Encender todos los segmentos
+assign seg = 8'hFF;
+
+//-- Seleccionar display 0 (menor peso)
+assign disp_sel = 0;
+
+endmodule
+```
+
+Este es el resultado:
+
+
+
 
 🚧 TODO 🚧
 
