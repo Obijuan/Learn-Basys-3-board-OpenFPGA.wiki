@@ -1869,7 +1869,7 @@ endmodule
 
 * Demostración. Vídeo en Youtube:
 
-[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
+[![Click to see the youtube video](http://img.youtube.com/vi/t--UiAQZsSY/0.jpg)](https://www.youtube.com/watch?v=t--UiAQZsSY) 
 
 
 🚧 TODO 🚧
@@ -1879,8 +1879,6 @@ endmodule
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* switches-leds --> Mapeo de todos los switches en los leds
-* switches-leds: Mostrar los switches en los leds
 * disp0-lamp-test: Encender todos los segmentos de un display
 * disp0-bcd: Mostrar un digito bcd en display 0
 * disp0-counter-manual: Contador manual en display 0 (de un digito)
