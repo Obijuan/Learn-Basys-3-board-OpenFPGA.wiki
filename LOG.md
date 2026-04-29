@@ -2443,6 +2443,150 @@ En esta foto se muestra el display con los números **1234**
 
 [![Click to see the youtube video](http://img.youtube.com/vi/OqZRU9mx_0U/0.jpg)](https://www.youtube.com/watch?v=OqZRU9mx_0U) 
 
+## Ejemplo 27: display_letters.v
+
+En los displays de 7 segmentos también podemos mostrar **letras**, lo que nos permite mostrar **mensajes**. Para ello necesitamos un codificador nuevo. He creado el módulo **disp_letter** dentro del fichero `disp7seg.v`
+
+```verilog
+//─────────────────────────────────────────────
+//──  GENERADOR DE LETRAS PARA DISPLAY DE 7 SEG
+//─────────────────────────────────────────────
+module disp_letter (
+    input wire [4:0] code_in,
+    output wire [7:0] letter_out
+);
+  
+reg [7:0] letter;   //-- Letra a enviar al display
+always @* begin
+    case (code_in)
+        0: letter <= 8'h77;  //-- 'A'
+        1: letter <= 8'h7C;  //-- 'B'
+        2: letter <= 8'h39;  //-- 'C'
+        3: letter <= 8'h5E;  //-- 'D'
+        4: letter <= 8'h79;  //-- 'E'
+        5: letter <= 8'h71;  //-- 'F'
+        6: letter <= 8'h7B;  //-- 'G'
+        7: letter <= 8'h76;  //-- 'H'
+        8: letter <= 8'h30;  //-- 'I'
+        9: letter <= 8'h1E;  //-- 'J'
+        10: letter <= 8'h70;  //-- 'K'
+        11: letter <= 8'h38;  //-- 'L'
+        12: letter <= 8'h55;  //-- 'M'
+        13: letter <= 8'h54;  //-- 'N'
+        14: letter <= 8'h3F;  //-- 'O'
+        15: letter <= 8'h73;  //-- 'P'
+        16: letter <= 8'h67;  //-- 'Q'
+        17: letter <= 8'h50;  //-- 'R'
+        18: letter <= 8'h6D;  //-- 'S'
+        19: letter <= 8'h78;  //-- 'T'
+        20: letter <= 8'h3E;  //-- 'U'
+        21: letter <= 8'h3E;  //-- 'V'
+        22: letter <= 8'h4F;  //-- 'W'
+        23: letter <= 8'h76;  //-- 'X'
+        24: letter <= 8'h6E;  //-- 'Y'
+        25: letter <= 8'h5B;  //-- 'Z'
+        default: letter <= 8'hFF;
+    endcase;
+end
+
+//-- Devolver resultado
+assign letter_out = letter;
+
+endmodule
+```
+
+En este ejemplo escribimos el mensaje "HOLA" en el display:
+
+* **Fichero**: display_letters.v
+
+```verilog
+`default_nettype none   
+
+//-- Mosrar el mensaje "HOLA" en los displays
+
+module display_letters (
+    input wire clk, 
+    input wire [4:0] buttons,
+    input wire [15:0] switches, 
+    output wire [15:0] leds,
+    output wire [7:0] segments,
+    output wire [3:0] display_sel
+);
+
+//─────────────────────────────────
+//──   DISPLAY DE 7 SEGMENTOS
+//─────────────────────────────────
+//-- Señales para el usuario, con logica positiva
+wire [7:0] seg;      //-- Segmentos a encender
+wire [1:0] disp_sel; //-- Seleccion del display (0-3)
+
+display7seg u_disp7 (
+    .seg_in(seg),
+    .sel_in(disp_sel),
+
+    //-- Conexion al display físico
+    .segments_out(segments),
+    .display_sel_out(display_sel)
+);
+
+//─────────────────────────────
+//──  GENERADOR DE LETRAS
+//─────────────────────────────
+wire [7:0] letter;
+wire [4:0] code;
+disp_letter u_disp_letter0 (
+    .code_in(code),
+    .letter_out(letter)
+);
+
+
+//──────────────────────
+//──  PRESCALER 
+//──────────────────────
+wire [1:0] gen;
+
+prescaler2 #(.N(20)
+) u_press0 (
+    .clk(clk),
+    .signal(gen),  
+);
+
+
+//-- Funcion de ayuda para obtener el codigo de cada
+//-- letra, a partir de su codigo ASCII
+function [7:0] letra (
+    input [7:0] car
+);
+
+    letra = car-65;
+endfunction
+
+//─────────────────────────
+//──       MAIN
+//─────────────────────────
+//-- Seleccionar display
+assign disp_sel = gen;
+
+//-- Mostrar las letras en el display
+assign seg = letter;
+
+//-- Letras a sacar en el display
+assign code = gen==2'b11 ? letra("H") :
+              gen==2'b10 ? letra("O") :
+              gen==2'b01 ? letra("L") :
+              gen==2'b00 ? letra("A") :
+              8'h0;
+
+
+endmodule
+```
+
+Cada letra tiene un **código** único. La 'A' tiene el código 0, la 'B' el 1, etc... Para que sea más fácil su uso, nos guataría usar el código ASCII. Para pasar del código ASCII al nuestro, se usa la función **letra**
+
+Al cargarlo vemos el mensaje:
+
+(imagen)  
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
