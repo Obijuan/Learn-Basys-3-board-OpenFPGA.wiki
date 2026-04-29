@@ -1549,6 +1549,8 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/h85bwIPX_s0/0.jpg)](https://www.youtube.com/watch?v=h85bwIPX_s0) 
 
+# Miércoles, 29-Abril-2029
+
 ## Toggle_buttons_gen
 
 En el ejemplo anterior las instanciaciones de los bloques **toggle_button** y las conexiones a sus respectivos LEDs se hacen **manualmente**. Esto está bien cuando son pocos, pero si hay que conectar muchos, es mejor que sea el propio verilog el que realice estas conexiones por tí. Para eso están los **genéricos**. La idea de este ejemplo es comprobar si los genéricos se sintetizan correctamente en la basys3
@@ -1589,7 +1591,6 @@ generate
             .btn_state(btn_toggle[i]),
             .tic_change(),  //-- No usado
         );
-
 
         //-- SALIDA
         //-- Conectar salidas biestable T a LEDs
