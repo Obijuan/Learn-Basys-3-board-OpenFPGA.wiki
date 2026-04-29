@@ -2333,6 +2333,112 @@ En esta foto se muestran los dígitos '7' y '3' en los displays:
 
 ## Ejemplo 26: display_hex4.v
 
+Ponemos en marcha los 4 dígitos. Para multiplexarlos necesitamos una señal de temporización de 2 bits. Utilizamos el módulo **prescaler2**, situado en el fichero `timming.v`
+
+```verilog
+//─────────────────────────────────────
+//──  PRESCALER DE N BITS
+//──  Salida de 2 bits
+//─────────────────────────────────────
+module prescaler2 (
+    input wire clk,
+    output wire [1:0] signal,  //-- Señal cuadrada de salida
+);
+
+//-- Parametro: Numero de bits del prescaler
+parameter N = 20;
+
+//-- Registro del prescaler
+reg [N-1:0] value = 0;
+always @(posedge clk) begin
+    value <= value + 1;
+end
+
+//-- Asignar la salida
+assign signal = value[N-1:N-2];
+
+endmodule
+```
+
+En este ejemplo se envían los switches a los displays. Cada grupo de 4 switches se muestra en un display
+
+* **Fichero**: display_hex4.v
+
+```verilog
+`default_nettype none   
+
+
+//-- Mostrar un numero hexadecimal de 4 digitos
+//-- en los 4 displays de menor peso
+//-- El numero se obtiene de los switches
+module display_hex4 (
+    input wire clk, 
+    input wire [4:0] buttons,
+    input wire [15:0] switches, 
+    output wire [15:0] leds,
+    output wire [7:0] segments,
+    output wire [3:0] display_sel
+);
+
+//─────────────────────────────────
+//──   DISPLAY DE 7 SEGMENTOS
+//─────────────────────────────────
+//-- Señales para el usuario, con logica positiva
+wire [7:0] seg;      //-- Segmentos a encender
+wire [1:0] disp_sel; //-- Seleccion del display (0-3)
+
+display7seg u_disp7 (
+    .seg_in(seg),
+    .sel_in(disp_sel),
+
+    //-- Conexion al display físico
+    .segments_out(segments),
+    .display_sel_out(display_sel)
+);
+
+//──────────────────────────────────
+//── CONVERSORES BCD-7SEG
+//──────────────────────────────────
+wire [3:0] num;
+bcd_to_7seg u_conv_bcd2seg (
+    .bcd_in(num),
+    .disp_out(seg)
+);
+
+//──────────────────────
+//──  PRESCALER 
+//──────────────────────
+wire [1:0] gen;
+
+prescaler2 #(.N(20)
+) u_press0 (
+    .clk(clk),
+    .signal(gen),  
+);
+
+
+//─────────────────────────
+//──       MAIN
+//─────────────────────────
+
+//-- Seleccionar display
+assign disp_sel = gen;
+
+//-- Multiplexar los digitos BCD que vienen
+//-- de los switches
+assign num = gen==2'b00 ? switches[3:0] : 
+             gen==2'b01 ? switches[7:4] : 
+             gen==2'b10 ? switches[11:8] :
+             gen==2'b11 ? switches[15:12] : 
+             8'h0;
+
+endmodule
+```
+
+* Demostración. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
