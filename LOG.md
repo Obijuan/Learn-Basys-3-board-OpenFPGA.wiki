@@ -2047,7 +2047,129 @@ endmodule
 
 ## Ejemplo 24: disp0_bcd
 
-* disp0_bcd.v
+Vamos a sacar números en el display0. Para ello necesitamos un conversor de BCD a 7segmentos,  que está en el fichero `dis7seg.v`
+
+```verilog
+//─────────────────────────────────────────────
+//──  CONVESOR DE BCD A 7 SEGMENTOS
+//─────────────────────────────────────────────
+module bcd_to_7seg (
+    input wire [3:0] bcd_in,
+    output wire [7:0] disp_out
+);
+
+//-- Resultado intermedio
+reg [7:0] d7seg;
+always @* begin
+    case (bcd_in)
+        4'h0: d7seg <= 8'h3F;
+        4'h1: d7seg <= 8'h06;
+        4'h2: d7seg <= 8'h5B;
+        4'h3: d7seg <= 8'h4F;
+        4'h4: d7seg <= 8'h66;
+        4'h5: d7seg <= 8'h6D;
+        4'h6: d7seg <= 8'h7D;
+        4'h7: d7seg <= 8'h07;
+        4'h8: d7seg <= 8'h7F; 
+        4'h9: d7seg <= 8'h6F;
+        4'hA: d7seg <= 8'h77;
+        4'hB: d7seg <= 8'h7C;
+        4'hC: d7seg <= 8'h39;
+        4'hD: d7seg <= 8'h5E;
+        4'hE: d7seg <= 8'h79;
+        4'hF: d7seg <= 8'h71; 
+        default: d7seg <= 8'h00; 
+    endcase
+end
+
+//-- Devolver resultado
+assign disp_out = d7seg;
+
+endmodule
+```
+
+En este ejemplo se muestra en el display 0 el dígito bcd hexadecimal indicado por un contador. Mediante el pulsador superio se incrementa este contador y se muestra el siguiente dígito en el display. El resultado es que se muestran los dígitos de 0 al 9 y de la A a la F
+
+* **Fichero**: disp0_bcd.v
+
+```verilog
+`default_nettype none   
+`include "buttons.vh"   
+
+
+//-- Mostrar un digito BCD en el display 7 segmentos
+//-- Con el botón de UP se incrementa el numero que se muestra
+//-- en el display 0
+module disp0_bcd (
+    input wire clk, 
+    input wire [4:0] buttons,
+    input wire [15:0] switches, 
+    output wire [15:0] leds,
+    output wire [7:0] segments,
+    output wire [3:0] display_sel
+);
+
+//─────────────────────────────────
+//──   DISPLAY DE 7 SEGMENTOS
+//─────────────────────────────────
+//-- Señales para el usuario, con logica positiva
+wire [7:0] seg;      //-- Segmentos a encender
+wire [1:0] disp_sel; //-- Seleccion del display (0-3)
+
+display7seg u_disp7 (
+    .seg_in(seg),
+    .sel_in(disp_sel),
+
+    //-- Conexion al display físico
+    .segments_out(segments),
+    .display_sel_out(display_sel)
+);
+
+//──────────────────────────────────
+//── CONVERSOR BCD-7SEG
+//──────────────────────────────────
+bcd_to_7seg u_conv_bcd2seg (
+    .bcd_in(num),
+    .disp_out(seg)
+);
+
+//────────────────────────────────────────────
+//── PULSADORES
+//────────────────────────────────────────────
+wire btn_up;
+wire btn_up_press;
+
+normal_button u_btn_up(
+    .clk(clk),
+    .btn_pin(buttons[BTN_UP]),  
+    .btn_state(btn_up),
+    .tic_press(btn_up_press),
+    .tic_release(), 
+);
+
+
+//─────────────────────────────────
+//──   MAIN
+//─────────────────────────────────
+
+//-- Contador BCD
+reg [3:0] num = 0;
+always @(posedge clk) begin
+    if (btn_up_press)
+        num <= num + 1; 
+end
+
+//-- Seleccionar display
+assign disp_sel = 0;
+
+
+endmodule
+```
+
+* Demostración. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
+
 
 🚧 TODO 🚧
 
@@ -2056,7 +2178,6 @@ endmodule
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* disp0-bcd: Mostrar un digito bcd en display 0
 * disp0-counter-manual: Contador manual en display 0 (de un digito)
 * disp2-lamp-test: Encender todos los segmentos de los displays 0 y 1
 * disp2-counter-manual: Contador manual de 2 digitos
