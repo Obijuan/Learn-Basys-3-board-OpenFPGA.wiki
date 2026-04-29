@@ -2170,6 +2170,9 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/asa_pZtyQEw/0.jpg)](https://www.youtube.com/watch?v=asa_pZtyQEw) 
 
+## Ejemplo 25: display_hex2.v
+
+* display_hex2.v
 
 🚧 TODO 🚧
 
