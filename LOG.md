@@ -2322,6 +2322,11 @@ assign num = gen ? num1 : num0;
 endmodule
 ```
 
+En esta foto se muestran los dígitos '7' y '3' en los displays:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-29-img02-disp-bcd2.png)  
+
+
 * Demostración. Vídeo en Youtube:
 
 [![Click to see the youtube video](http://img.youtube.com/vi/qoIK4O6vTEs/0.jpg)](https://www.youtube.com/watch?v=qoIK4O6vTEs) 
@@ -2333,7 +2338,6 @@ endmodule
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* disp2-counter-manual: Contador manual de 2 digitos
 * disp2-chrono2: Cronometro de 2 digitos
 * disp4-lamp-test
 * disp4-chrono4: Cronometro de 4 digitos
