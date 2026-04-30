@@ -3167,9 +3167,9 @@ assign leds[13] = draw;
 endmodule
 ```
 
-El resultado es que la pantalla se ve VERDE. ¡Funciona!
+El resultado es que la pantalla se pone VERDE. ¡Funciona!
 
-
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-30-img01-vga-gree.png)  
 
 🚧 TODO 🚧
 
