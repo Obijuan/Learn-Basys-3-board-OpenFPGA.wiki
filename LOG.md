@@ -2726,6 +2726,8 @@ endmodule
 
 [![Click to see the youtube video](http://img.youtube.com/vi/PE4dTvWkmPs/0.jpg)](https://www.youtube.com/watch?v=PE4dTvWkmPs) 
 
+# Jueves, 30-Abril-2026
+
 ## Ejemplo 29: msg_anim2_auto.v
 
 En este ejemplo se muestra el mensaje "HOLA" desplazándose de izquierda a derecha, sin apretar pulsadores
@@ -2854,6 +2856,8 @@ endmodule
 * Demostración. Vídeo en Youtube:
 
 [![Click to see the youtube video](http://img.youtube.com/vi/CnNrqblMb9k/0.jpg)](https://www.youtube.com/watch?v=CnNrqblMb9k)  
+
+## Ejemplo 30: chrono.v
 
 🚧 TODO 🚧
 
