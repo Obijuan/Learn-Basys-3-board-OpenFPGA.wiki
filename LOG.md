@@ -3171,7 +3171,7 @@ El resultado es que la pantalla se pone VERDE. ¡Funciona!
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-04-30-img01-vga-gree.png)  
 
-## 32 vga_led_btn.v
+## Ejemplo 32: vga_led_btn.v
 
 🚧 TODO 🚧
 
