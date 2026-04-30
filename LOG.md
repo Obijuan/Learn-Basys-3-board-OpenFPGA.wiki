@@ -2853,7 +2853,7 @@ endmodule
 
 * Demostración. Vídeo en Youtube:
 
-[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
+[![Click to see the youtube video](http://img.youtube.com/vi/CnNrqblMb9k/0.jpg)](https://www.youtube.com/watch?v=CnNrqblMb9k)  
 
 🚧 TODO 🚧
 
@@ -2862,8 +2862,6 @@ endmodule
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* disp2-chrono2: Cronometro de 2 digitos
-* disp4-lamp-test
 * disp4-chrono4: Cronometro de 4 digitos
 * disp4-seq: Secuencia de animación en los leds...
 * VGA
