@@ -3700,6 +3700,11 @@ Al apretar el pulsador se obtiene esto:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-01-img03-vga-2x2-2.png)  
 
+* Demostración. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi/S7QF6dLWnjQ/0.jpg)](https://www.youtube.com/shorts/S7QF6dLWnjQ) 
+
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
