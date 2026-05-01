@@ -3846,6 +3846,10 @@ Este es el aspecto que tiene la barra:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-01-img04-vga-2x2-2.png)  
 
+* Demostración. Vídeo en Youtube:
+
+[![Click to see the youtube video](http://img.youtube.com/vi/RA4g6fxZ24o/0.jpg)](https://www.youtube.com/shorts/RA4g6fxZ24o) 
+
 
 
 🚧 TODO 🚧
