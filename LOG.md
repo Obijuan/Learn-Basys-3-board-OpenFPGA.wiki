@@ -3850,7 +3850,7 @@ Este es el aspecto que tiene la barra:
 
 [![Click to see the youtube video](http://img.youtube.com/vi/RA4g6fxZ24o/0.jpg)](https://www.youtube.com/shorts/RA4g6fxZ24o) 
 
-## Ejemplo 16: vga_obj_mov2.v
+## Ejemplo 36: vga_obj_mov2.v
 
 Movimiento de un cuadrado con los pulsadores
 
@@ -4033,7 +4033,7 @@ endmodule
 
 * Demostración. Vídeo en Youtube:
 
-[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
+[![Click to see the youtube video](http://img.youtube.com/vi/JGkfBaNd318/0.jpg)](https://www.youtube.com/shorts/JGkfBaNd318) 
 
 
 🚧 TODO 🚧
