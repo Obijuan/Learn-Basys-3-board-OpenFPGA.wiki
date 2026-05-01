@@ -4208,7 +4208,7 @@ La bola está en un recinto en la parte superior izquierda. El resto de la panta
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* VGA
+
 * tx-char -> Enviar un caracter al apretar un pulsador
 * tx-char-time -> Enviar un caracter cada poco tiempo
 * tx-str --> Envio de un mensaje
