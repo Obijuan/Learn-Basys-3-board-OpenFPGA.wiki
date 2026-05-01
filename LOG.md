@@ -4194,7 +4194,7 @@ endmodule
 
 La bola está en un recinto en la parte superior izquierda. El resto de la pantalla está pintado de verde:
 
-
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-01-img05-vga-bola-rebotando.png)  
 
 
 * Demostración. Vídeo en Youtube:
