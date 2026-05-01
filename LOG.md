@@ -3454,6 +3454,10 @@ Todo está encapsulado en el módulo **vga-sync** salvo la parte de generar el v
 
 [![Click to see the youtube video](http://img.youtube.com/vi/rDzGDnWXQag/0.jpg)](https://www.youtube.com/shorts/rDzGDnWXQag) 
 
+# Viernes, 1-Mayo-2026
+
+## Ejemplo 33: vga_2x1.v
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
