@@ -3704,6 +3704,9 @@ Al apretar el pulsador se obtiene esto:
 
 [![Click to see the youtube video](http://img.youtube.com/vi/S7QF6dLWnjQ/0.jpg)](https://www.youtube.com/shorts/S7QF6dLWnjQ) 
 
+## Ejemplo 35: vga_obj_mov.v
+
+Movimiento de una barra vertical de izquierda a derecha con los pulsadores
 
 🚧 TODO 🚧
 
