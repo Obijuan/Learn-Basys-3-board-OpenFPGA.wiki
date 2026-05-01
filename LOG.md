@@ -3580,7 +3580,7 @@ Y al apretar el pulsador UP se enciende la mitad derecha y se apaga la izquierda
 
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)](https://www.youtube.com/shorts/zaMjOmC3aHo)  
 
-# Ejemplo 34: vga_2x2.v
+## Ejemplo 34: vga_2x2.v
 
 Este ejemplo es similar al anterior pero ahora la pantalla se divide en 4 regiones. Los rectágulos superior izquierdo e inferior derecha están en verde. Al apretar el pulsador se apagan y se activan el superior derecho y el inferior izquierda
 
