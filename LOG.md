@@ -4199,7 +4199,7 @@ La bola está en un recinto en la parte superior izquierda. El resto de la panta
 
 * Demostración. Vídeo en Youtube:
 
-[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
+[![Click to see the youtube video](http://img.youtube.com/vi/65Op4PXLtGo/0.jpg)](https://www.youtube.com/shorts/65Op4PXLtGo) 
 
 🚧 TODO 🚧
 
