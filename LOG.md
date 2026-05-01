@@ -4408,6 +4408,7 @@ endmodule
 ```
 ¡¡Funciona!! Este es el resultado tras apretar varias veces el pulsador:
 
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-01-img06-tx_char.png)  
 
 
 
@@ -4418,8 +4419,6 @@ endmodule
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-
-* tx-char -> Enviar un caracter al apretar un pulsador
 * tx-char-time -> Enviar un caracter cada poco tiempo
 * tx-str --> Envio de un mensaje
 * rx-char -> Recibir un caracter y mostrarlo por los leds
