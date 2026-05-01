@@ -3578,7 +3578,7 @@ Y al apretar el pulsador UP se enciende la mitad derecha y se apaga la izquierda
 
 * Demostración. Vídeo en Youtube:
 
-[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
+[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)](https://www.youtube.com/shorts/zaMjOmC3aHo)  
 
 🚧 TODO 🚧
 
