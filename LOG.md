@@ -3698,7 +3698,7 @@ Al cargar el circuito esto es lo que se ve en el monitor:
 
 Al apretar el pulsador se obtiene esto:
 
-
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-01-img03-vga-2x2-2.png)  
 
 🚧 TODO 🚧
 
