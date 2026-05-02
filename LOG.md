@@ -4685,7 +4685,234 @@ Este es el resultado:
 
 ## Ejemplo 41: rx_char.v
 
-Vamos a construir el receptor UART
+Vamos a construir el receptor UART. Es el módulo **uart_rx_module** que está en el fichero **uart.v**
+
+```verilog
+//──────────────────────────────
+//──  RECEPTOR SERIE
+//──────────────────────────────
+module uart_rx_module (
+    input wire clk,
+    input wire rx_pin_in,       //-- Pin RX
+    output wire [7:0] data_out, //-- Caracter recibido
+    output wire done_out,       //-- Tic de caracter recibido
+);
+
+//-- Tiempo de bit, en ciclos
+localparam CLK_PER_BIT = 868; //-- 115200 Baudios
+localparam CLK_PER_BIT_DIV2 = CLK_PER_BIT >> 1;
+
+//────────────  Sincronizador
+wire rx_sync;
+synchronizer u_sync0 (
+    .clk(clk),
+    .async_in(rx_pin_in),  //-- Entrada asíncrona
+    .sync_out(rx_sync)     //-- Salida sincronizada
+);
+
+//────────────  Detectar llegada caracter nuevo
+//-- Sabes que llega un caracter nuevo cuando llega un flanco
+//-- de bajada por rx. Esto activa la señal start!
+wire start;
+negedge_detector u_neg_edge0 (
+    .clk(clk),
+    .value(rx_sync),
+    .tic(start)
+);
+
+//──────────── Temporizador de recepcion serie
+reg [9:0] cnt;
+wire bit;
+always @(posedge clk) begin
+    if (E_IDLE)
+        cnt <= CLK_PER_BIT_DIV2;  //-- Valor inicial: medio periodo de bit
+    else if (bit)
+        cnt <= CLK_PER_BIT;  //-- Reiniciar. Siguiente bit
+    else
+        cnt <= cnt - 1;  //-- Un ciclo menos 
+end
+
+//-- La cuenta ha finalizado!
+assign bit = (cnt == 10'h0);
+
+//-- Bits de START y STOP
+localparam START = 1'b0;
+localparam STOP = 1'b1;
+
+////────────────  Registro de recepcion
+//-- Contiene bit de start, 8 bits de datos y uno de stop
+//-- Una vez recibido el caracter, contiene:
+//--   9  | 8 7 6 5 4 3 2 1 | 0
+//-- STOP |    DATA         | START
+reg [9:0] data_reg = 10'b0;
+always @(posedge clk) begin
+    //-- Leer el bit recibido
+    //-- Se reciben de izquierda a derecha. Con cada bit
+    //-- el receptor se desplaza hacia la derecha y el bit
+    //-- recibido se mete como el de mayor peso
+    if (bit)
+        data_reg = {rx_sync, data_reg[9:1]};
+end
+
+
+//────────────────────────────────
+//──    AUTOMATA
+//────────────────────────────────
+//-- Se usa una máquina de estados con codificacion 1-HOT
+
+//--       transmit         bit        bit     bit        bit        bit
+//--  E_IDLE ──────> E_START ─> E_BIT0 ──> ... ──> E_BIT7 ──> E_STOP ───> +
+//--     ^                                                                |
+//--     |                                                                |
+//--     +-──────────────────────────────<────────────────────────────────+
+
+//-- Estados
+reg E_IDLE  = 1;  //-- Reposo. Esperando
+reg E_START = 0;  //-- Recepcion bit de start
+reg E_BIT0  = 0;  //-- Recepcion bit0
+reg E_BIT1  = 0;  //-- Recepcion bit1
+reg E_BIT2  = 0;  //-- Recepcion bit2
+reg E_BIT3  = 0;  //-- Recepcion bit3
+reg E_BIT4  = 0;  //-- Recepcion bit4
+reg E_BIT5  = 0;  //-- Recepcion bit5
+reg E_BIT6  = 0;  //-- Recepcion bit6
+reg E_BIT7  = 0;  //-- Recepcion bit7
+reg E_STOP  = 0;  //-- Recepcion del bit de stop
+
+
+//-- Cambio de estado
+wire next;
+always @(posedge clk) begin
+    if (next) begin
+        E_START <= E_IDLE;
+        E_BIT0 <= E_START;
+        E_BIT1 <= E_BIT0;
+        E_BIT2 <= E_BIT1; 
+        E_BIT3 <= E_BIT2;
+        E_BIT4 <= E_BIT3;
+        E_BIT5 <= E_BIT4;
+        E_BIT6 <= E_BIT5;
+        E_BIT7 <= E_BIT6;
+        E_STOP <= E_BIT7;
+        E_IDLE <= E_STOP;
+    end 
+end
+
+//----- Transiciones
+wire Tstart;  //-- E_IDLE --> E_START
+assign Tstart = E_IDLE & start;
+
+//-- Transiciones de bit
+wire Tbit;
+assign Tbit = (E_START || E_BIT0 || E_BIT1 || E_BIT2 ||
+               E_BIT3  || E_BIT4 || E_BIT5 || E_BIT6 ||
+               E_BIT7  || E_STOP) & bit;
+
+//-- Siguiente estado
+assign next = Tstart || Tbit;
+
+//-- Señal de done
+assign done_out = E_STOP & bit;
+
+//-- Datos recibidos
+assign data_out = data_reg[8:1];
+
+
+endmodule
+```
+
+El ejemplo captura en un registro el dato recibido y lo saca por los LEDs para comprobar lo recibido:
+
+* **Fichero**: rx_char.v
+
+```verilog
+`default_nettype none
+`include "buttons.vh" 
+
+
+//-- Recibir un caracter por el puerto serie y 
+//-- mostrarlo en los LEDs
+module rx_char (
+    input wire clk, 
+
+    //-- BOTONES
+    input wire [4:0] buttons,
+
+    //-- SWITCHES
+    input wire [15:0] switches,
+
+    //-- LEDS 
+    output wire [15:0] leds,
+
+    //-- DIPLAY 7 SEGMENTOS
+    output wire [7:0] segments,
+    output wire [3:0] display_sel,
+
+    //-- VGA
+    output wire [3:0] vga_red,
+    output wire [3:0] vga_blue,
+    output wire [3:0] vga_green,
+    output wire       vga_hsync,
+    output wire       vga_vsync,
+
+    //-- UART
+    input wire uart_rx_async,
+    output wire uart_tx
+);
+    
+
+//────────────────────────────────────────────
+//── UART: RECEPTOR
+//────────────────────────────────────────────
+wire [7:0] car;
+wire done;
+uart_rx_module u_uart_rx0 (
+    .clk(clk),
+    
+    .rx_pin_in(uart_rx_async),
+    .data_out(car), 
+    .done_out(done)
+);
+
+
+//────────────────────────────────────────────
+//──  MAIN
+//────────────────────────────────────────────
+
+//-- Capturar dato recibido
+reg [7:0] data = 0;
+always @(posedge clk) begin
+   if (done)
+     data <= car;  
+end
+
+//-- Conectar la salida del receptor a los LEDs
+assign leds[7:0] = data;
+
+//────────────────────────────────────────────
+//──  ELIMINAR WARNINGS
+//────────────────────────────────────────────
+//-- Conexion de las señales de salida NO USADAS
+//-- para eliminar los warnings
+
+//-- Puerto serie
+assign uart_tx = 1;
+
+//-- VGA
+assign vga_red = 4'h0;
+assign vga_blue = 4'h0;
+assign vga_green = 4'h0;
+assign vga_hsync = 0;
+assign vga_vsync = 0;
+
+//-- DISPLAY 7seg
+assign segments = 8'hF;
+assign display_sel = 4'hF;
+
+endmodule
+```
+
+El ejemplo funciona perfectamente. Todo lo enviado se ve en los LEDs
 
 
 🚧 TODO 🚧
