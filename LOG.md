@@ -5805,7 +5805,18 @@ assign leds[0] = 1;
 
 endmodule
 ```
+Esta es la parte que hay que modificar del script `build.sh`, para leer system verilog en vez de verilog normal. En la parte de rutado no hay que modificar nada:
 
+```bash
+apio raw -- yosys -m slang \
+    -p "read_slang --ignore-unknown-modules \
+       -I../lib $NAME.sv" \
+    -p "synth_xilinx -arch xc7 -top $NAME; \
+        write_json $NAME.json" \
+    -q
+```
+
+El circuito ha sintetizado perfectamente, y al cargarse se enciende el LED. ¡Esto es un gran paso!. Vamos a ir poco a poco probando ejemplos de system verilog, hasta lograr tener sintetizado el procesador HADES-V
 
 
 🚧 TODO 🚧
@@ -5815,7 +5826,6 @@ endmodule
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* 50 --> ledon.sv (del log learning system verilog)
 * 51 --> leds_port.sv
 * 52 --> simple-bus4
 * 53 --> wishbone-led 
