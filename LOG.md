@@ -5779,7 +5779,13 @@ CAFECAC0 CAFECAC1 CAFECAC2 CAFECAC3
 
 Al cargarlo esto es lo que se ve:
 
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-02-img04-mem2.png)  
 
+Al apretar el pulsador izquierdo se ve esto:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-02-img03-mem1.png)  
+
+Es decir, el valor 8000CAF0!!
 
 🚧 TODO 🚧
 
