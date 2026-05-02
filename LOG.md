@@ -5787,6 +5787,27 @@ Al apretar el pulsador izquierdo se ve esto:
 
 Es decir, el valor 8000CAF0!!
 
+## Ejemplo 50: ledon.sv
+
+Empezamos ahora a hacer pruebas con **System Verilog**. Comenzamos por el ejemplo más sencillo: encender un LED
+
+* **Fichero**: ledon.sv
+
+```systemverilog
+//-- Encender un LED
+//-- Ejemplo en system verilog
+
+module ledon(
+    output logic [15:0] leds
+);
+
+assign leds[0] = 1;
+
+endmodule
+```
+
+
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
