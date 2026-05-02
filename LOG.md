@@ -5130,6 +5130,228 @@ Este es el resultado
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-02-img02-echo.png)  
 
+## Ejemplo 44: mem_leds.v
+
+Vamos a empezar a sintetizar memorias, a ver qué pasa. En este primer ejemplo se usa una memoria de 32-bits, con 10 bits para las direcciones. Se inicializa con unos valores concretos, que se muestran en los LEDs
+
+Esta es la **memoria 1**, situada en el fichero `memory.v`. Cada ejemplo utilizará una memoria diferente, inicializada con distintos valores
+
+* **Fichero**: memory.v
+
+```verilog
+module memory1 (
+    input wire clk,
+    input wire [9:0] addr,
+    input wire [31:0] data_in,
+    input wire wr,
+    output wire [31:0] data_out
+);
+
+//-- Address with
+localparam ADDR_WIDTH = 10;
+//-- Data with
+localparam DATA_WIDTH = 32;
+
+//-- Size of the memory
+localparam SIZE = 1 << ADDR_WIDTH;
+
+//-- Memory itself
+reg [DATA_WIDTH-1:0] mem[0:SIZE-1];
+
+//-- The data_out is a registered output (not a wire)
+reg [31:0] data_out_i;
+assign data_out = data_out_i;
+
+//-- Reading port: Synchronous
+always @(posedge clk)
+begin
+  data_out_i <= mem[addr];
+end
+
+//-- Writing port: Synchronous
+always @(posedge clk)
+begin
+    if (wr) mem[addr] <= data_in;
+end
+
+
+//-- Init the memory
+initial begin
+
+    //-- Valores iniciales para pruebas
+    mem[0] = 32'h0000_00AA;
+    mem[1] = 32'h0000_0055;
+    mem[2] = 32'h0000_00F0;
+    mem[3] = 32'h0000_000F;
+    mem[4] = 32'h0000_00FF;
+    
+    //$readmemh(ROMF, mem, 0, SIZE-1);
+  
+end
+
+endmodule
+```
+
+En el ejemplo se muestra el contenido de la memoria en los LEDs. Cada vez que se aprieta el pulsador UP se pasa a la siguiente posicion de memoria
+
+* **Fichero**: mem_leds.v
+```verilog
+`default_nettype none
+`include "buttons.vh" 
+
+
+//-- Mostrar contenido de la memoria en los leds
+module mem_leds (
+    input wire clk, 
+
+    //-- BOTONES
+    input wire [4:0] buttons,
+
+    //-- SWITCHES
+    input wire [15:0] switches,
+
+    //-- LEDS 
+    output wire [15:0] leds,
+
+    //-- DIPLAY 7 SEGMENTOS
+    output wire [7:0] segments,
+    output wire [3:0] display_sel,
+
+    //-- VGA
+    output wire [3:0] vga_red,
+    output wire [3:0] vga_blue,
+    output wire [3:0] vga_green,
+    output wire       vga_hsync,
+    output wire       vga_vsync,
+
+    //-- UART
+    input wire uart_rx_async,
+    output wire uart_tx
+);
+    
+//────────────────────────────────────────────
+//── PULSADORES
+//────────────────────────────────────────────
+wire btn_up;
+wire btn_up_press;
+normal_button u_btn0 (
+    .clk(clk),
+    .btn_pin(buttons[BTN_UP]),  
+    .btn_state(btn_up),
+    .tic_press(btn_up_press),
+    .tic_release(),
+);
+
+
+//---- Memoria
+reg [9:0] addr = 0;
+wire [31:0] data;
+memory1 u_mem0 (
+    .clk(clk),
+    .addr(addr),
+    .data_in(31'h0),
+    .wr(1'b0),
+    .data_out(data)
+);
+
+//-- Acceso a la memoria
+//-- Con el pulsador se incrementa la direccion
+always @(posedge clk) begin
+    if (btn_up_press)
+        addr <= addr + 1;    
+end
+
+
+//-- Ver el contenido actual en los LEDs
+assign leds = data[15:0];
+
+
+
+//────────────────────────────────────────────
+//──  ELIMINAR WARNINGS
+//────────────────────────────────────────────
+//-- Conexion de las señales de salida NO USADAS
+//-- para eliminar los warnings
+assign uart_tx = 1'b1;
+
+//-- VGA
+assign vga_red = 4'h0;
+assign vga_blue = 4'h0;
+assign vga_green = 4'h0;
+assign vga_hsync = 0;
+assign vga_vsync = 0;
+
+//-- DISPLAY 7seg
+assign segments = 8'hF;
+assign display_sel = 4'hF;
+
+endmodule
+```
+
+Al realizar el rutado esto es lo que se obtiene:
+
+```bash
+Info: Device utilisation:
+Info:             SLICE_LUTX:    67/65200     0%
+Info:              SLICE_FFX:    29/65200     0%
+Info:                 CARRY4:     7/ 8150     0%
+Info:             PSEUDO_GND:     1/18055     0%
+Info:             PSEUDO_VCC:     1/18055     0%
+Info:                  HARD0:     0/ 1980     0%
+Info:               RAMB18E1:     0/  150     0%
+Info:               FIFO18E1:     0/   75     0%
+Info:           RAMBFIFO36E1:     0/   75     0%
+Info:               RAMB36E1:     1/   75     1%
+Info:                DSP48E1:     0/  120     0%
+Info:                    PAD:    66/  512    12%
+Info:          IOB33M_OUTBUF:     0/  120     0%
+Info:          IOB33S_OUTBUF:     0/  120     0%
+Info:           IOB33_OUTBUF:    43/  250    17%
+Info:        IOB33M_INBUF_EN:     0/  120     0%
+Info:        IOB33S_INBUF_EN:     0/  120     0%
+Info:         IOB33_INBUF_EN:    23/  250     9%
+Info:   IOB33M_TERM_OVERRIDE:     0/  120     0%
+Info:   IOB33S_TERM_OVERRIDE:     0/  120     0%
+Info:    IOB33_TERM_OVERRIDE:     0/  250     0%
+Info:          PULL_OR_KEEP1:     0/  490     0%
+Info:               IDELAYE2:     0/  250     0%
+Info:           OLOGICE3_TFF:     0/  250     0%
+Info:         OLOGICE3_OUTFF:     0/  250     0%
+Info:          OLOGICE3_MISR:     0/  250     0%
+Info:              OSERDESE2:     0/  250     0%
+Info:           ILOGICE3_IFF:     0/  250     0%
+Info:   ILOGICE3_ZHOLD_DELAY:     0/  250     0%
+Info:              ISERDESE2:     0/  250     0%
+Info:                  BUFIO:     0/   20     0%
+Info:             IDELAYCTRL:     0/    5     0%
+Info:               BUFGCTRL:     1/   32     3%
+Info:                  BSCAN:     0/    4     0%
+Info:                   BUFG:     0/   32     0%
+Info:                 BUFHCE:     0/   72     0%
+Info:               DCIRESET:     0/    1     0%
+Info:               DNA_PORT:     0/    1     0%
+Info:              EFUSE_USR:     0/    1     0%
+Info:              FRAME_ECC:     0/    1     0%
+Info:          GTPE2_CHANNEL:     0/    4     0%
+Info:           GTPE2_COMMON:     0/    1     0%
+Info:            IBUFDS_GTE2:     0/    2     0%
+Info:                   ICAP:     0/    2     0%
+Info:               INVERTER:     0/  120     0%
+Info:             MMCME2_ADV:     0/    5     0%
+Info:           OLOGICE2_TFF:     0/  250     0%
+Info:         OLOGICE2_OUTFF:     0/  250     0%
+Info:              PLLE2_ADV:     0/    5     0%
+Info:              SELMUX2_1:     3/25450     0%
+Info:                STARTUP:     0/    1     0%
+Info:             USR_ACCESS:     0/    1     0%
+Info:                 BUFFER:     0/   22     0%
+Info:           ILOGICE2_IFF:     0/  250     0%
+Info:          OLOGICE2_MISR:     0/  250     0%
+```
+
+De todos los recursos nos fijamos que hay 1 unidad de **RAMB36E1**. Así que parece que lo ha detectado
+
+El programa funciona perfectamente
 
 🚧 TODO 🚧
 
