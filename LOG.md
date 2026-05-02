@@ -4922,7 +4922,6 @@ El ejemplo funciona perfectamente. Todo lo enviado se ve en los LEDs
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* rx-char -> Recibir un caracter y mostrarlo por los leds
 * rx-leds -> encender los leds 0 - 7 al recibir las teclas '0'-'7'
 * echo --> Ejemplo de eco
 * whisbone-leds: Probar el periférico wishbone en los leds, en verilog
