@@ -4683,7 +4683,9 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-02-img01-tx_str.png)  
 
+## Ejemplo 41: rx_char.v
 
+Vamos a construir el receptor UART
 
 
 🚧 TODO 🚧
@@ -4693,7 +4695,6 @@ Este es el resultado:
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* tx-str --> Envio de un mensaje
 * rx-char -> Recibir un caracter y mostrarlo por los leds
 * rx-leds -> encender los leds 0 - 7 al recibir las teclas '0'-'7'
 * echo --> Ejemplo de eco
