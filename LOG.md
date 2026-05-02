@@ -5794,7 +5794,6 @@ Es decir, el valor 8000CAF0!!
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* 49 --> Cargar la memoria con un fichero externo
 * 50 --> ledon.sv (del log learning system verilog)
 * 51 --> leds_port.sv
 * 52 --> simple-bus4
