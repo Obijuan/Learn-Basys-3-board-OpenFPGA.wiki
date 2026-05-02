@@ -5818,6 +5818,84 @@ apio raw -- yosys -m slang \
 
 El circuito ha sintetizado perfectamente, y al cargarse se enciende el LED. ¡Esto es un gran paso!. Vamos a ir poco a poco probando ejemplos de system verilog, hasta lograr tener sintetizado el procesador HADES-V
 
+## Ejemplo 51: leds_ports.sv
+
+Implementación de un puerto de 16 bits. Se instancia en el modulo top. Cualquier valor que se envíe lo registra y lo vuelve a sacar. La entidad top lo saca por los leds. Es un ejemplo más complejo que el ledon, porque se usa el reloj y un registro
+
+* **Fichero**: leds_ports.sv
+
+```verilog
+//-- Modulo leds_port.sv
+//-- Puerto de salida de 16 leds
+
+module leds_port(
+    input logic clk,
+    input logic rst,
+
+    input logic [15:0] data_in,
+    input logic wen,
+
+    output logic [15:0] data_out
+);
+
+    //-- Registro para almacenar el valor de los leds
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            data_out <= 16'b0;
+        end else if (wen) begin
+            data_out <= data_in;
+        end
+    end
+
+endmodule
+```
+
+Esta es la entidad **top**:
+
+```verilog
+module top(
+    input logic clk,
+
+    //-- BOTONES
+    input wire [4:0] buttons,
+
+    //-- LEDs
+    output logic [15:0] leds
+);
+
+//-- Conexion a los leds
+logic [15:0] led_o;
+
+//-- Instanciar modulo
+//-- Sacar un valor por el puerto
+leds_port u1(
+    .clk(clk),
+    .rst(buttons[0]),
+
+    .data_in(16'hAAAA),
+    .wen(1'b1),
+
+    .data_out(led_o)
+);
+
+//-- Sacar por los leds...
+//-- Salida registrada
+always_ff @( posedge clk ) begin : test
+    leds <= led_o;
+end
+
+endmodule
+```
+
+La salida en los LEDs es registrada. Si no se registra, se genera este mensaje de error:
+
+```
+[...]
+Info: Running main router loop...
+ERROR: Invalid global constant node 'INT_L_X0Y23/VCC_WIRE'
+1 warning, 1 error
+> Abortando...
+```
 
 🚧 TODO 🚧
 
@@ -5826,7 +5904,6 @@ El circuito ha sintetizado perfectamente, y al cargarse se enciende el LED. ¡Es
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* 51 --> leds_port.sv
 * 52 --> simple-bus4
 * 53 --> wishbone-led 
 * Probar memoria en system verilog. Comprobar que se rellena con los valores indicados
