@@ -5490,6 +5490,12 @@ Funciona muy bien....
 Este ejemplo es también similar, pero ahora se muestra la información a la vez en los displays de 7 segmentos y en los LEDs.
 Funciona muy muy bien!!!!
 
+## Ejemplo 48: mem_disp7_2.v
+
+En este ejemplo ya tengo completo el **Memory monitor** inicial. Con los switches se puede establecer la dirección a leer, que se captura con el botón central. Los botones arriba y abajo incrementan/decrementan la dirección actual, y los pulsadores izquierda/derecha permiten ver en el display/led los valores altos bajos
+
+He hecho una modificación muy interesante: En el display se muestra inicialmente el dato bajo, y en los LEDs el alto. Así se puede ver el dato completo, una parte como número hexadecimal y la otra como binario. Si se aprieta el pulsador izquierdo, en los displays se ve el dato de mayor peso, y en los leds el de menor (a la inversa). Esto va a resultar muy muy util para hacer depuraciones y comprobar la memoria
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
@@ -5497,12 +5503,11 @@ Funciona muy muy bien!!!!
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* 47 --> Mostrar la información también en los displays de 7 segmentos, en hexadecimal
-* 48 --> Cargar la memoria con un fichero externo
-* 49 --> ledon.sv (del log learning system verilog)
-* 50 --> leds_port.sv
-* 51 --> simple-bus4
-* 52 --> wishbone-led 
+* 49 --> Cargar la memoria con un fichero externo
+* 50 --> ledon.sv (del log learning system verilog)
+* 51 --> leds_port.sv
+* 52 --> simple-bus4
+* 53 --> wishbone-led 
 * Probar memoria en system verilog. Comprobar que se rellena con los valores indicados
 * whisbone-ram. Comprobar el componente en sistem verilog
 * Etapa de fech!!
