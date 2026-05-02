@@ -5353,6 +5353,132 @@ De todos los recursos nos fijamos que hay 1 unidad de **RAMB36E1**. Así que par
 
 El programa funciona perfectamente
 
+## Ejemplo 45-mem_leds2.v
+
+Este ejemplo es similar, pero ahora se usan otros datos para la memoria. También se usa el botón DOWN para ver la posicion de memoria anterior. La nueva memoria es la **memory2**, que es igual a **memory1**, pero con estos valores de inicializacion:
+
+```verilog
+//-- Init the memory
+initial begin
+
+    //-- Valores iniciales para pruebas
+    mem[0] = 32'h0000_F000;
+    mem[1] = 32'h0000_0F00;
+    mem[2] = 32'h0000_00F0;
+    mem[3] = 32'h0000_000F;
+    mem[4] = 32'h0000_FFFF;
+ 
+end
+```
+
+Este es el programa de ejemplo. Con los pulsadores UP y DOWN nos movemos por la memoria, observando todo su contenido...
+
+```verilog
+`default_nettype none
+`include "buttons.vh" 
+
+
+//-- Mostrar contenido de la memoria en los leds
+module mem_leds2 (
+    input wire clk, 
+
+    //-- BOTONES
+    input wire [4:0] buttons,
+
+    //-- SWITCHES
+    input wire [15:0] switches,
+
+    //-- LEDS 
+    output wire [15:0] leds,
+
+    //-- DIPLAY 7 SEGMENTOS
+    output wire [7:0] segments,
+    output wire [3:0] display_sel,
+
+    //-- VGA
+    output wire [3:0] vga_red,
+    output wire [3:0] vga_blue,
+    output wire [3:0] vga_green,
+    output wire       vga_hsync,
+    output wire       vga_vsync,
+
+    //-- UART
+    input wire uart_rx_async,
+    output wire uart_tx
+);
+    
+//────────────────────────────────────────────
+//── PULSADORES
+//────────────────────────────────────────────
+wire btn_up;
+wire btn_up_press;
+normal_button u_btn0 (
+    .clk(clk),
+    .btn_pin(buttons[BTN_UP]),  
+    .btn_state(btn_up),
+    .tic_press(btn_up_press),
+    .tic_release(),
+);
+
+wire btn_down;
+wire btn_down_press;
+normal_button u_btn1 (
+    .clk(clk),
+    .btn_pin(buttons[BTN_DOWN]),  
+    .btn_state(btn_down),
+    .tic_press(btn_down_press),
+    .tic_release(),
+);
+
+//---- Memoria
+reg [9:0] addr = 0;
+wire [31:0] data;
+memory2 u_mem0 (
+    .clk(clk),
+    .addr(addr),
+    .data_in(31'h0),
+    .wr(1'b0),
+    .data_out(data)
+);
+
+//-- Acceso a la memoria
+//-- Con el pulsador se incrementa la direccion
+always @(posedge clk) begin
+    if (btn_up_press)
+        addr <= addr + 1;  
+    else if (btn_down_press)
+        addr <= addr - 1;  
+end
+
+
+//-- Ver el contenido actual en los LEDs
+assign leds = data[15:0];
+
+
+
+//────────────────────────────────────────────
+//──  ELIMINAR WARNINGS
+//────────────────────────────────────────────
+//-- Conexion de las señales de salida NO USADAS
+//-- para eliminar los warnings
+assign uart_tx = 1'b1;
+
+//-- VGA
+assign vga_red = 4'h0;
+assign vga_blue = 4'h0;
+assign vga_green = 4'h0;
+assign vga_hsync = 0;
+assign vga_vsync = 0;
+
+//-- DISPLAY 7seg
+assign segments = 8'hF;
+assign display_sel = 4'hF;
+
+endmodule
+```
+
+Funciona perfectamente! Las posiciones en las que no hemos puesto información, todos los LEDs permanecen a 0
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
