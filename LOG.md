@@ -5138,10 +5138,9 @@ Este es el resultado
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* echo --> Ejemplo de eco
+* Probar memoria en verilog. Comprobar que se rellena con los valores indicados
 * whisbone-leds: Probar el periférico wishbone en los leds, en verilog
 * whisbone-leds: Probar el periferico wishbone en system verilog
-* Probar memoria en verilog. Comprobar que se rellena con los valores indicados
 * Probar memoria en system verilog. Comprobar que se rellena con los valores indicados
 * whisbone-ram. Comprobar el componente en sistem verilog
 * Etapa de fech!!
