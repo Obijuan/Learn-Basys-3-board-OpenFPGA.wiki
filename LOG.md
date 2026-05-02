@@ -5496,6 +5496,8 @@ En este ejemplo ya tengo completo el **Memory monitor** inicial. Con los switche
 
 He hecho una modificación muy interesante: En el display se muestra inicialmente el dato bajo, y en los LEDs el alto. Así se puede ver el dato completo, una parte como número hexadecimal y la otra como binario. Si se aprieta el pulsador izquierdo, en los displays se ve el dato de mayor peso, y en los leds el de menor (a la inversa). Esto va a resultar muy muy util para hacer depuraciones y comprobar la memoria
 
+## Ejemplo 49: mem_monitor.v
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
