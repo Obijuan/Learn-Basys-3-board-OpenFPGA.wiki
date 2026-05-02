@@ -5485,7 +5485,10 @@ Este ejemplo es similar, pero ahora con las teclas izquierda y derecha se pueden
 
 Funciona muy bien....
 
+## Ejemplo 47: mem_disp7.v
 
+Este ejemplo es también similar, pero ahora se muestra la información a la vez en los displays de 7 segmentos y en los LEDs.
+Funciona muy muy bien!!!!
 
 🚧 TODO 🚧
 
