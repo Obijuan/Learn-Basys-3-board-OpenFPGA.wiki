@@ -4683,6 +4683,8 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-02-img01-tx_str.png)  
 
+# Sábado, 2-mayo-2026
+
 ## Ejemplo 41: rx_char.v
 
 Vamos a construir el receptor UART. Es el módulo **uart_rx_module** que está en el fichero **uart.v**
@@ -4913,6 +4915,9 @@ endmodule
 ```
 
 El ejemplo funciona perfectamente. Todo lo enviado se ve en los LEDs
+
+## Ejemplo 42: rx_leds.v
+
 
 
 🚧 TODO 🚧
