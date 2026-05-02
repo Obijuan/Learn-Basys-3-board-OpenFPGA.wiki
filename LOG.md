@@ -5494,9 +5494,12 @@ Funciona muy bien....
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* Probar memoria en verilog. Comprobar que se rellena con los valores indicados
-* whisbone-leds: Probar el periférico wishbone en los leds, en verilog
-* whisbone-leds: Probar el periferico wishbone en system verilog
+* 47 --> Mostrar la información también en los displays de 7 segmentos, en hexadecimal
+* 48 --> Cargar la memoria con un fichero externo
+* 49 --> ledon.sv (del log learning system verilog)
+* 50 --> leds_port.sv
+* 51 --> simple-bus4
+* 52 --> wishbone-led 
 * Probar memoria en system verilog. Comprobar que se rellena con los valores indicados
 * whisbone-ram. Comprobar el componente en sistem verilog
 * Etapa de fech!!
