@@ -5479,6 +5479,14 @@ endmodule
 
 Funciona perfectamente! Las posiciones en las que no hemos puesto información, todos los LEDs permanecen a 0
 
+## Ejemplo 46: mem_leds3.v
+
+Este ejemplo es similar, pero ahora con las teclas izquierda y derecha se pueden ver los 16 bits de mayor o menor peso. Así es posible comprobar que el valor completo de 32 bits es correcto
+
+Funciona muy bien....
+
+
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
