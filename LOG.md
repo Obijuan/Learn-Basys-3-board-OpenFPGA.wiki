@@ -5906,6 +5906,8 @@ ERROR: Invalid global constant node 'INT_L_X0Y23/VCC_WIRE'
 > Abortando...
 ```
 
+# Domingo, 3-Mayo-2026
+
 ## Ejemplo 52: simple_bus.sv
 
 Probamos con más sintaxis de system verilog: las interfaces. Vamos a definir un bus muy simple, con un maestro y un esclavo. Por el bus circulan las señales `data` y `valid`. En el caso del maestro son señales de salida, pero para el esclavo son de entrada
