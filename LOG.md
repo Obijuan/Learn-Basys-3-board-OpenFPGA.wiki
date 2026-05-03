@@ -6232,6 +6232,272 @@ Info:              SELMUX2_1:     4/25450     0%
 
 ## Ejemplo 55: wishbone_switches.sv
 
+Ponemos en marcha los switches. En este programa de pruebas se muestra en los leds los switches. Si el switch 15 está a 1, en los 5 bits de menor peso de los leds se muestran los pulsadores
+
+* **Fichero**: wishbone_switches.sv
+
+```verilog
+module top(
+    input logic clk,
+
+    //-- LEDs
+    output logic [15:0] leds,
+
+    //-- BOTONES
+    input logic [4:0] buttons,
+
+    //-- Switches
+    input  logic [15:0] switches
+    
+);
+
+//-- Conexion a los leds
+logic [15:0] led_o;
+
+//-- Mostrar en los LEDs
+assign leds = led_o;
+
+//-- Botones sincronizados
+logic [4:0] buttons_sync;
+
+//-- Switches sincronizados
+logic [15:0] switches_sync;
+
+//-- Pulsador de reset
+logic rst;
+assign rst = 0;
+
+//----------- Conexion de perifericos a traves del wishbone
+
+//-- Bus de acceso a perifericos
+wishbone_interface mem_bus();
+
+//------------- PERIFERICOS
+
+//-- Buses para los esclavos
+wishbone_interface mem_bus_slaves[3]();
+
+//-- Puerto de LEDs
+localparam bit [31:0] LEDS_START = 32'h0008_0000;
+localparam bit [31:0] LEDS_SIZE  = 32'h0000_0001;
+
+//-- Puerto de pulsadores
+localparam bit [31:0] BUTTONS_START = 32'h0008_1000;
+localparam bit [31:0] BUTTONS_SIZE = 32'h0000_0001;
+
+//-- Puerto de switches
+localparam bit [31:0] SWITCHES_START = 32'h0008_2000;
+localparam bit [31:0] SWITCHES_SIZE = 32'h0000_0001;
+
+//───────────────────────────────────────────────────────────
+//──              BUS WISHBONE 
+//───────────────────────────────────────────────────────────
+wishbone_interconnect #(
+        .NUM_SLAVES(3),
+        .SLAVE_ADDRESS({
+            LEDS_START,
+            BUTTONS_START,
+            SWITCHES_START
+        }),
+        .SLAVE_SIZE({
+            LEDS_SIZE,
+            BUTTONS_SIZE,
+            SWITCHES_SIZE
+        })
+    ) peripheral_bus_interconnect (
+        .clk(clk),
+        .rst(rst),
+        .master(mem_bus),
+        .slaves(mem_bus_slaves)
+);
+
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: LEDS 
+//──────────────────────────────────────
+wishbone_leds #(
+    .ADDRESS(LEDS_START),
+    .SIZE(LEDS_SIZE)
+) u_wishbone_leds (
+    .clk(clk),
+    .rst(rst),
+    .leds(leds),
+    .wishbone(mem_bus_slaves[0])
+);
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: BOTONES
+//──────────────────────────────────────
+wishbone_buttons #(
+    .ADDRESS(BUTTONS_START),
+    .SIZE(BUTTONS_SIZE)
+) u_wishbone_buttons (
+    .clk(clk),
+    .rst(rst),
+    .buttons(buttons),
+    .wishbone(mem_bus_slaves[1])
+);
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: SWITCHES
+//──────────────────────────────────────
+wishbone_switches #(
+    .ADDRESS(SWITCHES_START),
+    .SIZE(SWITCHES_SIZE)
+) u_wishbone_switches (
+    .clk(clk),
+    .rst(rst),
+    .switches(switches),
+    .wishbone(mem_bus_slaves[2])
+);
+
+//───────────────────────────────────────────────────────────
+//──         SINCRONIZACION DE PULSADORES 
+//───────────────────────────────────────────────────────────
+localparam BOTONES = 5;
+for (genvar btn_i = 0; btn_i < BOTONES; btn_i++) begin : gen_0
+
+    //-- Instanciar sincronizador para el boton i
+    synchronizer u_btn_sync (
+        .clk(clk),
+        .async_in(buttons[btn_i]),
+        .sync_out(buttons_sync[btn_i])
+    );
+end
+
+
+//───────────────────────────────────────────────────────────
+//──         SINCRONIZACION DE SWITCHES 
+//───────────────────────────────────────────────────────────
+localparam SWITCHES = 16;
+for (genvar sw_i = 0; sw_i < SWITCHES; sw_i++) begin : gen_1
+
+    //-- Instanciar sincronizador para el boton i
+    synchronizer u_btn_sync (
+        .clk(clk),
+        .async_in(switches[sw_i]),
+        .sync_out(switches_sync[sw_i])
+    );
+end
+
+
+
+//───────────────────────────────────────────────────────────
+//──         AUTOMATA 
+//───────────────────────────────────────────────────────────
+//──  Leer switches y pulsadores y mostrar su valor en los leds
+
+//── ESTADOS
+logic E0 = 1;  //-- Estado inicial: Lectura botones
+logic E1 = 0;  //-- Lectura de switches
+logic E2 = 0;  //-- Escritura en LEDs
+
+//── TRANSICIONES
+logic T01;
+assign T01 = E0 && mem_bus.ack;
+
+logic T12;
+assign T12 = E1 && mem_bus.ack;
+
+logic T20;
+assign T20 = E2 && mem_bus.ack;
+
+//── Logica para pasar al siguiente estado
+logic next;
+assign next = T01 || T12 || T20;
+
+
+//-- Registro intermedio con el valor de los botones
+logic [4:0] btn_reg;
+always_ff @( posedge clk ) begin 
+    if (T01)
+        btn_reg <= mem_bus.dat_miso[4:0];
+end
+
+//-- Registro intermedio con el valor de los switches
+logic [15:0] switches_reg;
+always_ff @( posedge clk ) begin
+    if (T12)
+        switches_reg <= mem_bus.dat_miso[15:0];
+end
+
+//── BIESTABLES DE ESTADO
+always_ff @( posedge clk ) begin 
+    if (next) begin
+        E0 <= E2;
+        E1 <= E0;
+        E2 <= E1;
+    end
+end
+
+logic [15:0] data_out;
+
+//── SALIDAS: Valor de las señales en cada estado
+always_comb begin
+
+    //-- Valor por defecto de las señales
+    mem_bus.cyc = 0;
+    mem_bus.sel = 4'b0;
+    mem_bus.stb = 0;
+    mem_bus.adr = 32'h0;
+    mem_bus.dat_mosi = 32'h0;
+    mem_bus.we = 0;
+
+    //-- Lectura de botones
+    if (E0) begin
+        mem_bus.cyc = 1;
+        mem_bus.sel = 4'b0011;
+        mem_bus.stb = 1;
+        mem_bus.adr = BUTTONS_START;
+        mem_bus.we = 0;
+        //-- Se leen en la transicion en el 
+        //-- registro btn_reg
+    end
+
+    //-- Lectura de switches
+    else if (E1) begin
+        mem_bus.cyc = 1;
+        mem_bus.sel = 4'b0011;
+        mem_bus.stb = 1;
+        mem_bus.adr = SWITCHES_START;
+        mem_bus.we = 0;
+        //-- Se leen en la transicion en el 
+        //-- registro switches_reg
+    end
+
+    //-- Escritura en LEDs
+    else if (E2) begin
+        mem_bus.cyc = 1;
+        mem_bus.sel = 4'b0011;
+        mem_bus.stb = 1;
+        mem_bus.adr = LEDS_START;
+        mem_bus.we = 1;
+
+        //-- Si switch 15 está activo, se muestra en los LEDs
+        //-- los pulsadores
+        data_out = (switches_reg[15]) ? {switches_reg[15:5], btn_reg[4:0]} :
+                                        {switches};
+        mem_bus.dat_mosi = data_out;
+    end
+end
+
+endmodule
+```
+
+Se sintetiza y funciona perfectamente. Estos son los **recursos** empleados
+
+```
+Info: Device utilisation:
+Info:             SLICE_LUTX:   114/65200     0%
+Info:              SLICE_FFX:    78/65200     0%
+Info:                 CARRY4:    12/ 8150     0%
+Info:             PSEUDO_GND:     1/18055     0%
+Info:             PSEUDO_VCC:     1/18055     0%
+Info:                    PAD:    38/  512     7%
+Info:           IOB33_OUTBUF:    16/  250     6%
+Info:         IOB33_INBUF_EN:    22/  250     8%
+Info:               BUFGCTRL:     1/   32     3%
+```
 
 🚧 TODO 🚧
 
@@ -6240,7 +6506,6 @@ Info:              SELMUX2_1:     4/25450     0%
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* wishbone-switches
 * wishbone-uart-tx
 * wishbone-uart-rx
 * wishbone-uart
