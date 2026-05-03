@@ -5957,6 +5957,77 @@ endmodule
 En el `top` se instancian un maestro y un esclavo, conectados a través del mismo bus. La salida del esclavo se conecta a los LEDs
 El ejemplo funciona perfectamente! Parece que las interfaces, al menos las simples, se pueden implementar sin problemas en la Artix7 de Xilinx
 
+## Ejemplo 53: wishbone_leds.sv
+
+Vamos a probar con el periférico de leds para wishbone que estamos usando en el curso de HADES-V. El fichero está en system verilog, y lo proporcionan los instructores del curso
+
+En el ejemplo se envían dos valores diferentes a los LEDs, según el estado del pulsador UP. Esta es la entidad **top**:
+
+```systemverilog
+module top(
+    input logic clk,
+
+    //-- BOTONES
+    input wire [4:0] buttons,
+
+    //-- LEDs
+    output logic [15:0] leds
+);
+
+//-- Conexion a los leds
+logic [15:0] led_o;
+
+//-- Instanciar interfaz para wishbone
+wishbone_interface wb_if();
+
+//-- Instanciar los LEDs
+wishbone_leds #(
+    .ADDRESS(32'h0008_0000),
+    .SIZE(1)
+) u_wishbone_leds (
+    .clk(clk),
+    .rst(buttons[0]), 
+    .leds(led_o),
+    .wishbone(wb_if)
+);
+
+//-- Escribir un valor en los LEDs
+assign wb_if.adr = 32'h0008_0000;
+assign wb_if.cyc = 1;
+assign wb_if.we  = 1;
+assign wb_if.sel = 4'b0011;
+assign wb_if.stb = 1;
+
+//-- Seleccionar con pulsador el valor a escribir
+//-- en los leds, a través del wishbone
+always_comb begin : mux
+    if (buttons[1])
+        wb_if.dat_mosi = 32'h0000_AAAA;
+    else 
+        wb_if.dat_mosi = 32'h0000_5555;
+end
+
+//-- Mostrar en los LEDs
+assign leds = led_o;
+
+endmodule
+```
+
+El diseño sintetiza perfectamente. Aquí he puesto los recursos usados. Hay muchas más cosas en una Artix7, pero sólo he puesto los componentes que son diferentes de 0:
+
+```
+Info: Device utilisation:
+Info:             SLICE_LUTX:     3/65200     0%
+Info:              SLICE_FFX:     3/65200     0%
+Info:             PSEUDO_GND:     1/18055     0%
+Info:             PSEUDO_VCC:     1/18055     0%
+Info:                    PAD:    22/  512     4%
+Info:           IOB33_OUTBUF:    16/  250     6%
+Info:         IOB33_INBUF_EN:     6/  250     2%
+Info:               BUFGCTRL:     1/   32     3%
+```
+
+¡Ya tenemos periférico wishbone para los LEDs!. Sintetiza perfectamente!
 
 🚧 TODO 🚧
 
@@ -5965,7 +6036,6 @@ El ejemplo funciona perfectamente! Parece que las interfaces, al menos las simpl
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* 53 --> wishbone-led 
 * Probar memoria en system verilog. Comprobar que se rellena con los valores indicados
 * whisbone-ram. Comprobar el componente en sistem verilog
 * Etapa de fech!!
