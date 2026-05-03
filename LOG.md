@@ -6238,7 +6238,6 @@ Info:              SELMUX2_1:     4/25450     0%
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* wishbone-buttons
 * wishbone-switches
 * wishbone-uart-tx
 * wishbone-uart-rx
