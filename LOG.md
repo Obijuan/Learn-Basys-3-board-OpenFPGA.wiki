@@ -6648,6 +6648,7 @@ Info:              SELMUX2_1:    51/25450     0%
 
 El circuito funciona perfectamente. Ya tenemos el transmisor seríe en **system verilog**!
 
+## Ejemplo 57: uart_rx.v
 
 🚧 TODO 🚧
 
@@ -6656,7 +6657,6 @@ El circuito funciona perfectamente. Ya tenemos el transmisor seríe en **system 
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* wishbone-uart-tx
 * wishbone-uart-rx
 * wishbone-uart
 * wishbone-ram
