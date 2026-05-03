@@ -6031,6 +6031,10 @@ Info:               BUFGCTRL:     1/   32     3%
 
 ¡Ya tenemos periférico wishbone para los LEDs!. Sintetiza perfectamente!
 
+## Ejemplo 54: wishbone_buttons.sv
+
+Vamos a poner en marcha los botones a través del wishbone. El circuito de prueba lo que hace es leer los 5 pulsadores y escribir sus valores en los 5 bits de mayor peso de los LEDs (Leds del 15 al 11)
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
