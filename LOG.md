@@ -5965,7 +5965,6 @@ El ejemplo funciona perfectamente! Parece que las interfaces, al menos las simpl
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* 52 --> simple-bus4
 * 53 --> wishbone-led 
 * Probar memoria en system verilog. Comprobar que se rellena con los valores indicados
 * whisbone-ram. Comprobar el componente en sistem verilog
