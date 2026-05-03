@@ -5906,6 +5906,58 @@ ERROR: Invalid global constant node 'INT_L_X0Y23/VCC_WIRE'
 > Abortando...
 ```
 
+## Ejemplo 52: simple_bus.sv
+
+Probamos con más sintaxis de system verilog: las interfaces. Vamos a definir un bus muy simple, con un maestro y un esclavo. Por el bus circulan las señales `data` y `valid`. En el caso del maestro son señales de salida, pero para el esclavo son de entrada
+
+El interfaz está definido en el fichero `interfaz.sv`:
+
+```systemverilog
+interface simple_bus;
+    logic [15:0] data;
+    logic       valid;
+
+    //-- El Maestro ENVÍA datos y señal de validez
+    modport master (
+        output data, 
+        output valid);
+
+    //-- El Esclavo RECIBE datos y señal de validez
+    modport slave  (
+        input data, 
+        input valid);
+endinterface
+```
+
+En el fichero `simple_bus.sv` creamos un módulo para el maestro y otro para el esclavo. El maestro simplemente escribe un valor constante en el bus, y lo valida. El esclavo captura este valor en un registro, y lo devuelve por un puerto
+
+```systemverilog
+//-- Módulo Maestro: Pone un valor en el bus
+module master_mod (
+    simple_bus.master bus_if
+);
+    assign bus_if.data = 16'hAAF1;
+    assign bus_if.valid = 1'b1;
+endmodule
+
+//-- Módulo Esclavo: Saca lo que llega por los LEDs
+module slave_mod (
+    input logic clk,
+    simple_bus.slave bus_if,
+    output logic [15:0] data_out
+);
+    always_ff @( posedge clk ) begin 
+        if (bus_if.valid)
+            data_out <= bus_if.data;
+    end
+        
+endmodule
+```
+
+En el `top` se instancian un maestro y un esclavo, conectados a través del mismo bus. La salida del esclavo se conecta a los LEDs
+El ejemplo funciona perfectamente! Parece que las interfaces, al menos las simples, se pueden implementar sin problemas en la Artix7 de Xilinx
+
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
