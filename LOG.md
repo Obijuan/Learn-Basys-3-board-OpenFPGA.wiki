@@ -6036,7 +6036,19 @@ Info:               BUFGCTRL:     1/   32     3%
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* Probar memoria en system verilog. Comprobar que se rellena con los valores indicados
-* whisbone-ram. Comprobar el componente en sistem verilog
-* Etapa de fech!!
+* wishbone-buttons
+* wishbone-switches
+* wishbone-uart-tx
+* wishbone-uart-rx
+* wishbone-uart
+* wishbone-ram
+* Fetch
+* Decode
+* Exe
+* Mem
+* Writeback
+* Blinky
+
+
+
 
