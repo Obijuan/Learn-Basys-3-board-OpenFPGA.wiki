@@ -6650,6 +6650,8 @@ El circuito funciona perfectamente. Ya tenemos el transmisor seríe en **system 
 
 ## Ejemplo 57: uart_rx.v
 
+El siguiente paso es poner en marcha el receptor serie en **system verilog**. Voy a usar también el código que nos han proporcionado en el curso del HADES-V
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
