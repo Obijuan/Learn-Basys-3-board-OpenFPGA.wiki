@@ -6230,6 +6230,8 @@ Info:               BUFGCTRL:     1/   32     3%
 Info:              SELMUX2_1:     4/25450     0%
 ```
 
+## Ejemplo 55: wishbone_switches.sv
+
 
 🚧 TODO 🚧
 
