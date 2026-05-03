@@ -6501,7 +6501,7 @@ Info:               BUFGCTRL:     1/   32     3%
 
 ## Ejemplo 56: uart_tx.sv
 
-Transmisor sería para la uart hecho en verilog. El código es el proporcionado en el curso del HADES. Se encuentra en el fichero `uart_tx.sv`:
+**Transmisor serie** para la uart hecho en verilog. El código es el proporcionado en el curso del HADES-V. Se encuentra en el fichero `uart_tx.sv`:
 
 ```systemverilog
 /* Copyright (c) 2024 Tobias Scheipel, David Beikircher, Florian Riedl
@@ -6628,8 +6628,25 @@ module uart_tx_module #(
 
 endmodule
 ```
+Este es el ejemplo, que funciona igual que el anterior: poner en los leds el estado de los switches/pulsadores. Además, al apretar el pulsador central se envía el carácter `A`
 
+Estos son los resultados de la **síntesis**:
 
+```
+Info: Device utilisation:
+Info:             SLICE_LUTX:   306/65200     0%
+Info:              SLICE_FFX:   125/65200     0%
+Info:                 CARRY4:    21/ 8150     0%
+Info:             PSEUDO_GND:     1/18055     0%
+Info:             PSEUDO_VCC:     1/18055     0%
+Info:                    PAD:    39/  512     7%
+Info:           IOB33_OUTBUF:    17/  250     6%
+Info:         IOB33_INBUF_EN:    22/  250     8%
+Info:               BUFGCTRL:     1/   32     3%
+Info:              SELMUX2_1:    51/25450     0%
+```
+
+El circuito funciona perfectamente. Ya tenemos el transmisor seríe en **system verilog**!
 
 
 🚧 TODO 🚧
