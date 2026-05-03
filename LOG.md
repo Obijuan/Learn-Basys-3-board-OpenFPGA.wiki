@@ -6035,6 +6035,20 @@ Info:               BUFGCTRL:     1/   32     3%
 
 Vamos a poner en marcha los botones a través del wishbone. El circuito de prueba lo que hace es leer los 5 pulsadores y escribir sus valores en los 5 bits de mayor peso de los LEDs (Leds del 15 al 11)
 
+```
+Info: Device utilisation:
+Info:             SLICE_LUTX:    56/65200     0%
+Info:              SLICE_FFX:    21/65200     0%
+Info:                 CARRY4:     8/ 8150     0%
+Info:             PSEUDO_GND:     1/18055     0%
+Info:             PSEUDO_VCC:     1/18055     0%
+Info:                    PAD:    22/  512     4%
+Info:           IOB33_OUTBUF:    16/  250     6%
+Info:         IOB33_INBUF_EN:     6/  250     2%
+Info:               BUFGCTRL:     1/   32     3%
+Info:              SELMUX2_1:     4/25450     0%
+```
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
