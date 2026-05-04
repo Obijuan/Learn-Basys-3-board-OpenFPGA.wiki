@@ -9257,7 +9257,7 @@ En esta foto se muestra la placa con el valor 0x0313 correspondiente a los 16-bi
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-04-img01-fetch.png)  
 
-
+## Ejemplo 61: Fase de decodificación
 
 🚧 TODO 🚧
 
