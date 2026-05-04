@@ -9322,7 +9322,6 @@ sys     0m1.642s
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* Exe
 * Mem
 * Writeback
 * Blinky
