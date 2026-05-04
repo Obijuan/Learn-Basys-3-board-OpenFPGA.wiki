@@ -9207,6 +9207,56 @@ Info: 	      IOB33_INBUF_EN:    23/  250     9%
 Info: 	            BUFGCTRL:     1/   32     3%
 ```
 
+Al apretar el pulsador central se extrae la siguiente instrucción. Esto es lo que hay guardado en la memoria, para hacer pruebas:
+
+* **Fichero**: init.mem
+
+```
+00100313
+00000393
+00480E37
+00041EB7 
+00000013
+00000013
+00000013
+00000013 
+00000013
+000E0E13
+C60E8E93
+00100393 
+000002B7
+00128293
+400282B3
+005032B3
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+CAFEBACA
+00100313
+00000393
+00480E37
+00041EB7 
+00000013
+00000013
+[...]
+```
+
+En esta foto se muestra la placa con el valor 0x0313 correspondiente a los 16-bits de menor peso de la primera instrucción (que se corresponde con **addi t1, zero, 1**)
+
+
+
 
 
 🚧 TODO 🚧
