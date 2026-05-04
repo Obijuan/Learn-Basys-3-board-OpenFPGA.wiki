@@ -9284,6 +9284,7 @@ Nada más arrancar se muestra el código de operación 1, correspondiente a la i
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-04-img02-decode.png)  
 
+¡Ya están las dos primeras fases implementadas y funcionando! ¡Vaaaamos!!!
 
 🚧 TODO 🚧
 
