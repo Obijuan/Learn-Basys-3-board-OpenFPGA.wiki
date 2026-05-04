@@ -9255,7 +9255,7 @@ CAFEBACA
 
 En esta foto se muestra la placa con el valor 0x0313 correspondiente a los 16-bits de menor peso de la primera instrucción (que se corresponde con **addi t1, zero, 1**)
 
-
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-04-img01-fetch.png)  
 
 
 
@@ -9266,7 +9266,6 @@ En esta foto se muestra la placa con el valor 0x0313 correspondiente a los 16-bi
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* Fetch
 * Decode
 * Exe
 * Mem
