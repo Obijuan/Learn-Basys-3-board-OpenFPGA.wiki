@@ -8806,7 +8806,6 @@ Se puede ver cómo aparecen bloques de RAM (5%)
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* wishbone-ram
 * Fetch
 * Decode
 * Exe
