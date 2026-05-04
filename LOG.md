@@ -8801,6 +8801,413 @@ Se puede ver cómo aparecen bloques de RAM (5%)
 ## Ejemplo 60: Fase de fetch
 
 Ahora empieza lo bueno. Vamos a ir fase por fase poniéndo el micro en marcha
+Para realizar las pruebas sacamos por los LEDs y los displays de 7 segmentos tanto la instrucción actual como el contador de programa. Con el switch0 se selecciona qué parte ver: alta o baja, y con el switch15 qué información ver: la instrucción (0) o el PC (1)
+
+Esta es la entidad **top**:
+
+```systemverilog
+module top(
+    input logic clk,
+
+    //-- BOTONES
+    input logic [4:0] buttons,
+
+    //-- Switches
+    input  logic [15:0] switches,
+
+    //-- LEDs
+    output logic [15:0] leds,
+
+    //-- Display 7 segmentos
+    output logic [7:0] segments,
+    output logic [3:0] display_sel,
+    
+    //-- Puerto serie
+    input  logic uart_rx_async,
+    output logic uart_tx
+);
+
+
+//───────────────────────────────────────────────────────────
+//──         MICROCONTROLADOR 
+//───────────────────────────────────────────────────────────
+import constants::SYS_CLK_FREQ_MHZ;
+import constants::UART_BAUD_RATE;
+import constants::DEBOUNCER_SIZE;
+
+mcu #(
+    .CLK_FREQUENCY_MHZ(SYS_CLK_FREQ_MHZ),
+    .UART_BAUD_RATE(UART_BAUD_RATE),
+    .DEBOUNCER_SIZE(DEBOUNCER_SIZE)
+) u_mcu (
+    //-- Main system clk
+    .clk(clk),
+
+    //-- Memory clock
+    .clk_mem(~clk),
+
+    //-- LEDs
+    .leds(leds),
+
+    //-- Buttons 
+    .buttons_async(buttons),
+
+    //-- Switches
+    .switches_async(switches),
+
+    //-- Display 7 segmentos
+    .segments(segments),
+    .segments_select(display_sel)
+);
+
+//-- ELIMINAR LOS WARNINGS
+assign uart_tx = 1'b1;
+
+endmodule
+```
+
+Y esta es la implementación del **mcu** que sólo tiene la etapa de Fetcha y los circuitos para hacer las pruebas:
+
+```systemverilog
+module mcu #(
+    parameter real CLK_FREQUENCY_MHZ,
+    parameter int  UART_BAUD_RATE,
+    parameter int DEBOUNCER_SIZE
+) (
+    //-- Main system clk
+    input logic clk,
+
+    //-- Memory clock
+    input logic clk_mem,
+
+    //-- Buttons 0:center, 1: up, 2:left, 3:right, 4: down
+    input  logic [4:0] buttons_async,
+
+    //-- Switches
+    input logic [15:0] switches_async,
+
+    //-- LEDs
+    output logic [15:0] leds,
+
+    //-- Display 7 segmentos
+    output logic [7:0] segments,
+    output logic [3:0] segments_select
+);
+
+//-----------------------------------------------------------------------
+//-- RESET: El reset se realiza tras 32 ciclos
+//-- En las FPGAs ICE40 la memoria tarda 32 ciclos en inicializarse tras
+//-- la carga del bitstream
+//-----------------------------------------------------------------------
+logic rst;
+logic [6:0] rst_cnt = 7'b0;
+
+assign rst = ~rst_cnt[5];
+
+always_ff @( posedge(clk) ) begin
+    if (rst_cnt[5]==0)
+        rst_cnt <= rst_cnt + 1;
+end
+
+//───────────────────────────────────────────────────────────
+//──         SINCRONIZACION DE PULSADORES 
+//───────────────────────────────────────────────────────────
+localparam BOTONES = 5;
+logic [4:0] buttons_sync;
+for (genvar btn_i = 0; btn_i < BOTONES; btn_i++) begin : gen_0
+
+    //-- Instanciar sincronizador para el boton i
+    synchronizer u_btn_sync (
+        .clk(clk),
+        .async_in(buttons_async[btn_i]),
+        .sync_out(buttons_sync[btn_i])
+    );
+end
+
+//───────────────────────────────────────────────────────────
+//──         SINCRONIZACION DE SWITCHES 
+//───────────────────────────────────────────────────────────
+localparam SWITCHES = 16;
+logic [15:0] switches_sync;
+for (genvar sw_i = 0; sw_i < SWITCHES; sw_i++) begin : gen_1
+
+    //-- Instanciar sincronizador para el boton i
+    synchronizer u_btn_sync (
+        .clk(clk),
+        .async_in(switches_async[sw_i]),
+        .sync_out(switches_sync[sw_i])
+    );
+end
+
+//--------------------------------------------------
+//-- ANTIRREBOTES
+//--------------------------------------------------
+
+//-- Antirrebotes para sw1
+logic [4:0] buttons_rdy;
+debounce #(
+    .SIZE(DEBOUNCER_SIZE)
+) u_debouncer1 (
+    .clk(clk),
+
+    .value_in(buttons_sync[0]),
+    .value_out(buttons_rdy[0])
+);
+
+
+//------------------------------------------
+//-- PERIFERICOS
+//------------------------------------------
+import constants::MEMORY_START;
+import constants::MEMORY_SIZE;
+
+//-- Acceso a la memoria
+wishbone_interface fetch_bus();
+wishbone_interface mem_bus();
+
+wishbone_interface mem_bus_slaves[1]();
+wishbone_interconnect #(
+    .NUM_SLAVES(1),
+    .SLAVE_ADDRESS({
+        MEMORY_START
+    }),
+    .SLAVE_SIZE({
+        MEMORY_SIZE
+    })
+) peripheral_bus_interconnect (
+    .clk(clk),
+    .rst(rst),
+    .master(mem_bus),
+    .slaves(mem_bus_slaves)
+);
+
+//-- MEMORIA RAM
+wishbone_ram #(
+    .ADDRESS(MEMORY_START),
+    .SIZE(MEMORY_SIZE)
+) ram (
+    .clk(clk_mem),
+    .rst(rst),
+    .port_a(fetch_bus.slave),
+    .port_b(mem_bus_slaves[0])
+);
+
+
+//------------------------------------
+//-- FETCH STAGE
+//------------------------------------
+
+//-- Output signals
+logic [31:0] fetch_instruction_reg;
+logic [31:0] fetch_program_counter_reg;
+
+//-- Pipeline control signal
+pipeline_status::forwards_t fetch_status_forwards;
+pipeline_status::backwards_t decode_status_backwards;
+logic [31:0] decode_jump_address_backwards;
+
+fetch_stage u_fetch (
+    .clk(clk), 
+    .rst(rst),
+
+    //-- Memory interface
+    .wb(fetch_bus),
+
+    //-- Output data
+    .instruction_reg_out(fetch_instruction_reg),
+    .program_counter_reg_out(fetch_program_counter_reg),
+
+    //-- Pipeline control
+    .status_forwards_out(fetch_status_forwards),
+    .status_backwards_in(decode_status_backwards),
+    .jump_address_backwards_in(decode_jump_address_backwards)
+);
+
+//---------------------------------------
+//-- Conexiones para eliminar warnings
+//---------------------------------------
+assign mem_bus.cyc = 0;
+assign mem_bus.stb = 0;
+assign mem_bus.sel = 4'b1111;
+assign mem_bus.we = 0;
+assign mem_bus.adr = 32'h0;
+
+//----------------------------
+//-- TEST
+//-----------------------------
+
+//-- No hay salto en las etapas posteriores
+assign decode_jump_address_backwards = 32'h0;
+
+//-- Señal de comienzo
+logic start;
+assign start = rst_cnt[5];
+
+
+//-- Mostrar informacion en los LEDs según el estado
+//-- de los switches
+logic [15:0] data_lower;
+logic [15:0] data_upper;
+
+//-- El switch 15 selecciona si queremos ver el contador
+//-- de programa (1) o la instruccion (0)
+assign data_lower = (switches_sync[15])? 
+           fetch_program_counter_reg[15:0] :
+           fetch_instruction_reg[15:0];
+
+assign data_upper = (switches_sync[15])? 
+           fetch_program_counter_reg[31:16] :
+           fetch_instruction_reg[31:16];
+
+//-- El switch 0 seleccion si vemos los 16-bits menores (0) o los mayores (1)
+assign leds = (switches_sync[0])? data_upper : data_lower; 
+
+//─────────────────────────────────
+//──   DISPLAY DE 7 SEGMENTOS
+//─────────────────────────────────
+//-- Señales para el usuario, con logica positiva
+logic [7:0] seg;      //-- Segmentos a encender
+logic [1:0] disp_sel; //-- Seleccion del display (0-3)
+
+display7seg u_disp7 (
+    .seg_in(seg),
+    .sel_in(disp_sel),
+
+    //-- Conexion al display físico
+    .segments_out(segments),
+    .display_sel_out(segments_select)
+);
+
+//──────────────────────────────────
+//── CONVERSORES BCD-7SEG
+//──────────────────────────────────
+logic [3:0] num;
+bcd_to_7seg u_conv_bcd2seg (
+    .bcd_in(num),
+    .disp_out(seg)
+);
+
+//──────────────────────
+//──  PRESCALER 
+//──────────────────────
+logic [1:0] gen;
+
+prescaler2 #(.N(20)
+) u_press0 (
+    .clk(clk),
+    .signal(gen) 
+);
+
+//-- Seleccionar display
+assign disp_sel = gen;
+
+//-- Sacar en el display de 7 segmentos la informadion contenida
+//-- en data_lower o data_upper (que tiene el pc o la instrucción)
+
+//-- Multiplexar los digitos BCD que vienen
+//-- de los switches
+logic [3:0] num_lower;
+logic [3:0] num_upper;
+assign num_lower = gen==2'b00 ? data_lower[3:0] : 
+                   gen==2'b01 ? data_lower[7:4] : 
+                   gen==2'b10 ? data_lower[11:8] :
+                   gen==2'b11 ? data_lower[15:12] : 
+                   4'h0;
+
+assign num_upper = gen==2'b00 ? data_upper[3:0] : 
+                   gen==2'b01 ? data_upper[7:4] : 
+                   gen==2'b10 ? data_upper[11:8] :
+                   gen==2'b11 ? data_upper[15:12] : 
+                   4'h0;
+
+assign num = (switches_sync[0])? num_upper : num_lower; 
+
+
+
+//---------------------------
+//-- Pruebas de pulsadores
+//---------------------------
+
+//-- Detector de flanco de subida en sw1
+logic sw1_click;
+posedge_detector u_sw1_click (
+    .clk(clk),
+    .value(buttons_rdy[0]),
+    .pos_edge(sw1_click)
+);
+
+
+//---------------------------------------
+//-- AUTOMATA DE PRUEBA para Fetch
+//---------------------------------------
+logic INIT = 1; //-- INIT: esperar señal start para arrancar
+logic E0 = 0;  //-- E0: STALL
+logic E1 = 0;  //-- E1: READY
+
+//-- Estado
+logic next;
+always_ff @( posedge clk ) begin
+    if (rst) begin
+        INIT <= 1;
+        E0 <= 0;
+        E1 <= 0;
+    end
+    else if (next) begin
+        INIT <= 0;
+        E0 <= E1 || INIT;
+        E1 <= E0;
+    end
+end
+
+//-- Transiciones
+logic T_INIT;
+assign T_INIT = INIT && start;
+
+logic T01;
+assign T01 = E0 && sw1_click;
+
+logic T10;
+assign T10 = E1;
+
+assign next = T_INIT || T01 || T10;
+
+//-- Salidas del automata
+always_comb begin
+
+    //-- Salidas por defecto
+    decode_status_backwards = pipeline_status::READY;
+
+    if (INIT) begin
+        decode_status_backwards = pipeline_status::READY;
+    end
+    else if (E0) begin
+        decode_status_backwards = pipeline_status::STALL;
+    end
+    else if (E1) begin
+        decode_status_backwards = pipeline_status::READY;
+    end
+end
+
+endmodule
+```
+
+Funciona perfecto!!!! Estos son los recursos utilizados:
+
+```
+Info: Device utilisation:
+Info: 	          SLICE_LUTX:   362/65200     0%
+Info: 	           SLICE_FFX:   151/65200     0%
+Info: 	              CARRY4:    26/ 8150     0%
+Info: 	          PSEUDO_GND:     1/18055     0%
+Info: 	          PSEUDO_VCC:     1/18055     0%
+Info: 	            RAMB36E1:     4/   75     5%
+Info: 	                 PAD:    52/  512    10%
+Info: 	        IOB33_OUTBUF:    29/  250    11%
+Info: 	      IOB33_INBUF_EN:    23/  250     9%
+Info: 	            BUFGCTRL:     1/   32     3%
+```
+
+
 
 🚧 TODO 🚧
 
