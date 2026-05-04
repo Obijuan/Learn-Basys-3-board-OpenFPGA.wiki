@@ -9261,6 +9261,30 @@ En esta foto se muestra la placa con el valor 0x0313 correspondiente a los 16-bi
 
 ## Ejemplo 61: Fase de decodificación
 
+En este ejemplo se muestra el código de operación, decodificado, en los LEDs y en los 7 segmentos. Con el pulsador central se pasa a la siguiente instrucción. En el display de 7 segmentos se van viendo todos los códigos de operación, que en el fichero fuente `test-synth-01-decode.s` están ordenados comenzando por 1 hasta 0x30. El código de operación incorrecto es 0x31
+
+El ejemplo funciona perfectamente, y sintetiza bien. Estos son los resultados:
+
+```
+Info: Device utilisation:
+Info: 	          SLICE_LUTX:   494/65200     0%
+Info: 	           SLICE_FFX:   150/65200     0%
+Info: 	              CARRY4:    26/ 8150     0%
+Info: 	          PSEUDO_GND:     1/18055     0%
+Info: 	          PSEUDO_VCC:     1/18055     0%
+Info: 	            RAMB36E1:     4/   75     5%
+Info: 	                 PAD:    52/  512    10%
+Info: 	        IOB33_OUTBUF:    29/  250    11%
+Info: 	      IOB33_INBUF_EN:    23/  250     9%
+Info: 	            BUFGCTRL:     1/   32     3%
+Info: 	           SELMUX2_1:    32/25450     0%
+```
+
+Nada más arrancar se muestra el código de operación 1, correspondiente a la instrucción `auipc x2, 0x41  #-- op=1`. Esto es lo que aparece:
+
+
+
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
