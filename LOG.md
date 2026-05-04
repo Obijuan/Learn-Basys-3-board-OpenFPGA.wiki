@@ -7147,7 +7147,7 @@ Info: 	      IOB33_INBUF_EN:    23/  250     9%
 Info: 	           SELMUX2_1:   101/25450     0%
 ```
 
-# 20246-05-04
+# Lunes, 4-Mayo-2026
 
 ## Ejemplo 58: wishbone_uart.sv
 
