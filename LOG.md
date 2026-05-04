@@ -8798,6 +8798,9 @@ Info: 	           SELMUX2_1:    49/25450     0%
 
 Se puede ver cómo aparecen bloques de RAM (5%)
 
+## Ejemplo 60: Fase de fetch
+
+Ahora empieza lo bueno. Vamos a ir fase por fase poniéndo el micro en marcha
 
 🚧 TODO 🚧
 
