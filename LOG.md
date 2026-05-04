@@ -9317,6 +9317,13 @@ sys     0m1.642s
 
 ## Ejemplo 63: Fase de memoria
 
+Esta fase es un poco más complicada de probar... Los valores parecen los correctos
+
+```
+
+```
+
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
