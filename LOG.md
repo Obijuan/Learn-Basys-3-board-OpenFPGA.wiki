@@ -7147,6 +7147,878 @@ Info: 	      IOB33_INBUF_EN:    23/  250     9%
 Info: 	           SELMUX2_1:   101/25450     0%
 ```
 
+## Ejemplo 58: wishbone_uart.sv
+
+Puesta en marcha de la UART a través del bus wishbone. El circuito de ejemplo hace eco y muestra lo recibido en los LEDs
+
+* **Fichero**: wishbone_uart.sv
+
+```systemverilog
+module top(
+    input logic clk,
+
+    //-- LEDs
+    output logic [15:0] leds,
+
+    //-- BOTONES
+    input logic [4:0] buttons,
+
+    //-- Switches
+    input  logic [15:0] switches,
+    
+    //-- SERIAL PORT
+    input  logic uart_rx_async,
+    output logic uart_tx
+);
+
+//-- Parametros del reloj
+localparam real SYS_CLK_FREQ_MHZ = 100;
+localparam real SYS_CLK_PERIOD_PS = (1 / SYS_CLK_FREQ_MHZ)*1000*1000;
+localparam int  SIM_CLK_PERIOD = int'(SYS_CLK_PERIOD_PS);
+localparam real CLK_FREQUENCY_MHZ = SYS_CLK_FREQ_MHZ;
+
+//-- Parametros para la UART
+localparam int UART_BAUD_RATE = 115200;
+localparam int CLKS_PER_BIT =
+    int'(CLK_FREQUENCY_MHZ*1_000_000.0/UART_BAUD_RATE);
+
+//-- Conexion a los leds
+logic [15:0] leds_o;
+
+//-- Botones sincronizados
+logic [4:0] buttons_sync;
+
+//-- Switches sincronizados
+logic [15:0] switches_sync;
+
+//-- Cable de recepcion serie
+logic rx_serial_in;
+
+//-- Pulsador de reset
+logic rst;
+assign rst = 0;
+
+logic rx_full;
+logic tx_empty;
+
+//-- Pines de la UART
+logic uart_interrupt;
+
+//----------- Conexion de perifericos a traves del wishbone
+
+//-- Bus de acceso a perifericos
+wishbone_interface mem_bus();
+
+//------------- PERIFERICOS
+
+//-- Buses para los esclavos
+wishbone_interface mem_bus_slaves[4]();
+
+//-- Puerto de LEDs
+localparam bit [31:0] LEDS_START = 32'h0008_0000;
+localparam bit [31:0] LEDS_SIZE  = 32'h0000_0001;
+
+//-- Puerto de pulsadores
+localparam bit [31:0] BUTTONS_START = 32'h0008_1000;
+localparam bit [31:0] BUTTONS_SIZE = 32'h0000_0001;
+
+//-- Puerto de switches
+localparam bit [31:0] SWITCHES_START = 32'h0008_2000;
+localparam bit [31:0] SWITCHES_SIZE = 32'h0000_0001;
+
+//-- UART
+localparam bit [31:0] UART_START = 32'h0008_4000;
+localparam bit [31:0] UART_SIZE  = 32'h0000_0001;
+
+//───────────────────────────────────────────────────────────
+//──              BUS WISHBONE 
+//───────────────────────────────────────────────────────────
+wishbone_interconnect #(
+        .NUM_SLAVES(4),
+        .SLAVE_ADDRESS({
+            LEDS_START,
+            BUTTONS_START,
+            SWITCHES_START,
+            UART_START
+        }),
+        .SLAVE_SIZE({
+            LEDS_SIZE,
+            BUTTONS_SIZE,
+            SWITCHES_SIZE,
+            UART_SIZE
+        })
+    ) peripheral_bus_interconnect (
+        .clk(clk),
+        .rst(rst),
+        .master(mem_bus),
+        .slaves(mem_bus_slaves)
+);
+
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: LEDS 
+//──────────────────────────────────────
+wishbone_leds #(
+    .ADDRESS(LEDS_START),
+    .SIZE(LEDS_SIZE)
+) u_wishbone_leds (
+    .clk(clk),
+    .rst(rst),
+    .leds(leds_o),
+    .wishbone(mem_bus_slaves[0])
+);
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: BOTONES
+//──────────────────────────────────────
+wishbone_buttons #(
+    .ADDRESS(BUTTONS_START),
+    .SIZE(BUTTONS_SIZE)
+) u_wishbone_buttons (
+    .clk(clk),
+    .rst(rst),
+    .buttons(buttons),
+    .wishbone(mem_bus_slaves[1])
+);
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: SWITCHES
+//──────────────────────────────────────
+wishbone_switches #(
+    .ADDRESS(SWITCHES_START),
+    .SIZE(SWITCHES_SIZE)
+) u_wishbone_switches (
+    .clk(clk),
+    .rst(rst),
+    .switches(switches),
+    .wishbone(mem_bus_slaves[2])
+);
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: UART
+//──────────────────────────────────────
+logic tx_serial_out;
+wishbone_uart #(
+    .ADDRESS(UART_START),
+    .SIZE(UART_SIZE),
+    .BAUD_RATE(UART_BAUD_RATE),
+    .CLK_FREQUENCY_MHZ(CLK_FREQUENCY_MHZ)
+) wb_uart (
+    .clk(clk),
+    .rst(rst),
+    .rx_serial_in(rx_serial_in),
+    .tx_serial_out(tx_serial_out),
+    .interrupt(uart_interrupt),
+    .wishbone(mem_bus_slaves[3])
+);
+
+
+//───────────────────────────────────────────────────────────
+//──         SINCRONIZACION DE PULSADORES 
+//───────────────────────────────────────────────────────────
+localparam BOTONES = 5;
+for (genvar btn_i = 0; btn_i < BOTONES; btn_i++) begin : gen_0
+
+    //-- Instanciar sincronizador para el boton i
+    synchronizer u_btn_sync (
+        .clk(clk),
+        .async_in(buttons[btn_i]),
+        .sync_out(buttons_sync[btn_i])
+    );
+end
+
+
+//───────────────────────────────────────────────────────────
+//──         SINCRONIZACION DE SWITCHES 
+//───────────────────────────────────────────────────────────
+localparam SWITCHES = 16;
+for (genvar sw_i = 0; sw_i < SWITCHES; sw_i++) begin : gen_1
+
+    //-- Instanciar sincronizador para el boton i
+    synchronizer u_btn_sync (
+        .clk(clk),
+        .async_in(switches[sw_i]),
+        .sync_out(switches_sync[sw_i])
+    );
+end
+
+//───────────────────────────────────────────────────────────
+//──         SINCRONIZACION DE RX
+//───────────────────────────────────────────────────────────
+synchronizer u_rx_sync (
+    .clk(clk),
+    .async_in(uart_rx_async),
+    .sync_out(rx_serial_in)
+);
+
+//───────────────────────────────────────────────────────────
+//──         AUTOMATA 
+//───────────────────────────────────────────────────────────
+//-- Hacer Eco de todo lo recibido
+//-- Sacar el byte recibido por los leds
+
+logic E0 = 1;  //-- READ RX_STATUS
+logic E1 = 0;  //-- Check RX_FULL (¿Caracter recibido?)
+logic E2 = 0;  //-- Write leds
+logic E3 = 0;  //-- Transmit
+logic E4 = 0;  //-- READ TX_STATUS
+logic E5 = 0;  //-- Check Tx_EMPTY
+logic E6 = 0;  //-- Read buttons
+logic E7 = 0;  //-- Read switches
+
+logic next;
+
+logic E10; //-- cable del estado 1 al 0
+logic E12; //-- cable del estado 1 al 2
+logic E56; //-- Cable del estado 5 al 6
+logic E54; //-- Cable del estado 5 al 4
+
+//-- Evolucion del Estado del automata
+always_ff @( posedge(clk) ) begin
+    if (next) begin
+        E0 <= E10  || E7;
+        E1 <= E0;
+        E2 <= E12; 
+        E3 <= E2;
+        E4 <= E3 || E54;
+        E5 <= E4;
+        E6 <= E56;
+        E7 <= E6;
+    end
+end
+
+//-- Transiciones
+logic T01;
+assign T01 = E0 && mem_bus.ack;
+
+logic T10;
+assign T10 = E1 && (rx_full==0); 
+
+logic T12;
+assign T12 = E1 && (rx_full);
+
+logic T23;
+assign T23 = E2 && mem_bus.ack;
+
+logic T34;
+assign T34 = E3 && mem_bus.ack;
+
+logic T45;
+assign T45 = E4 && mem_bus.ack;
+
+logic T54;
+assign T54 = E5 && (tx_empty==0);
+
+logic T56;
+assign T56 = E5 && (tx_empty);
+
+logic T67;
+assign T67 = E6 && mem_bus.ack;
+
+logic T70;
+assign T70 = E7 && mem_bus.ack;
+
+//-- Pasar al siguiente estado
+assign next = T01 || T10 || T12 || T23  || T34 || T45 ||
+              T54 || T56 || T67 || T70;
+
+//-- Leer el registro de stado del receptor
+logic [7:0] rx_byte;
+always_ff @( posedge(clk) ) begin
+    if (T01) begin
+        rx_full <= mem_bus.dat_miso[18];
+
+        //-- Este valor solo es valido cuando rx_full==1
+        rx_byte <= mem_bus.dat_miso[7:0];
+    end
+end
+
+//-- Leer registro de estado del transmisor
+always_ff @( posedge(clk) ) begin
+    if (T45) begin
+        tx_empty <= mem_bus.dat_miso[26];
+    end
+end
+
+//-- Leer los pulsadores
+logic [4:0] read_buttons;
+always_ff @( posedge(clk) ) begin
+    if (T67)
+        read_buttons <= mem_bus.dat_miso[4:0];
+end
+
+//-- Leer los switches
+logic [15:0] read_switches;
+always_ff @( posedge(clk) ) begin
+    if (T70)
+        read_switches <= mem_bus.dat_miso[15:0];
+end
+
+//-- Demultiplexor de salida del estado E1
+always_comb begin
+    if (rx_full) begin
+        E12 = E1;
+        E10 = 0;
+    end
+    else begin
+        E12 = 0;
+        E10 = E1;
+    end
+end
+
+//-- Demultiplexor de salida del estado E4
+always_comb begin
+    if (tx_empty) begin
+        E56 = E5;
+        E54 = 0;
+    end 
+    else begin
+        E56 = 0;
+        E54 = E5;
+    end
+end
+
+//--- Generar las señales del estado actual
+logic [15:0] data_out;
+always_comb begin
+
+    //-- Señales por defecto
+    mem_bus.cyc = 0;
+    mem_bus.stb = 0;
+    mem_bus.adr = 32'h0;
+    mem_bus.we = 0;
+    mem_bus.sel = 4'b1111;
+    mem_bus.dat_mosi = 32'h0;
+
+    //-- Lectura del registro de estado RX de la uart
+    if (E0) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 0;
+        mem_bus.adr = UART_START;
+    end
+
+    //-- Check RX_FULL
+    else if (E1) begin
+        //-- rx_full esta disponible
+
+    end
+
+    //-- Write Leds
+    else if (E2) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 1;
+        mem_bus.adr = LEDS_START;
+
+        //-- Si switch 15 está activo, se muestra en los LEDs
+        //-- los pulsadores
+        data_out = (read_switches[15]) ? 
+            {read_switches[15:13], read_buttons[4:0], rx_byte} :
+            {read_switches[15:8], rx_byte};
+        mem_bus.dat_mosi = {16'h0, data_out};
+    end
+
+    //-- Transmit! (eco)
+    else if (E3) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 1;
+        mem_bus.adr = UART_START;
+        mem_bus.dat_mosi = {24'b0, rx_byte};
+    end
+
+    //-- Lectura de TX_EMPTY para saber cuando se ha completado
+    //-- la transmision
+    else if (E4) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 0;
+        mem_bus.adr = UART_START;
+    end
+    else if (E5) begin
+        //-- tx_empy esta disponible
+    end
+
+    //-- Lectura de los pulsadores
+    else if (E6) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 0;
+        mem_bus.adr = BUTTONS_START;
+    end
+
+    //-- Lectura de los switches
+    else if (E7) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 0;
+        mem_bus.adr = SWITCHES_START;
+    end
+end
+
+//---- Conectar el pin TX
+assign uart_tx = tx_serial_out;
+
+//-- Conectar los leds
+assign leds = leds_o;
+
+endmodule
+```
+
+Este es el circuito principal, que hace el eco (**top**):
+
+```systemverilog
+/* Copyright (c) 2024 Tobias Scheipel, David Beikircher, Florian Riedl
+ * Embedded Architectures & Systems Group, Graz University of Technology
+ * SPDX-License-Identifier: MIT
+ * ---------------------------------------------------------------------
+ * File: wishbone_uart.sv
+ */
+
+
+
+module wishbone_uart #(
+    parameter bit [31:0] ADDRESS,
+    parameter bit [31:0] SIZE,
+    parameter bit [31:0] BAUD_RATE,  //-- 115200
+    parameter real CLK_FREQUENCY_MHZ //-- 50Mhz (Periodo=20ns)
+) (
+    input logic clk,
+    input logic rst,
+
+    input  logic rx_serial_in,
+    output logic tx_serial_out,
+
+    output logic interrupt,
+
+    wishbone_interface.slave wishbone
+);
+
+    // --------------------------------------------------------------------------------------------
+    // |                                        Registers                                         |
+    // --------------------------------------------------------------------------------------------
+
+    /*
+    <--------- TX STATUS ---------> <-------- RX STATUS ---------> <----------> <- BUFFER ->
+    |           31...24           |||          23...16           |||  15...8  |||  7...0   |
+    | 31-27|   26   |  25 |  24   ||| 23-19|   18  |  17 |  16   ||| 15-----8 ||| 7------0 |
+    | xxxxx|TX_EMPTY|TX_IE|TX_ERR ||| xxxxx|RX_FULL|RX_IE|RX_ERR ||| xxxxxxxx |||  BUFFER  |
+    */
+
+    /*verilator lint_off UNUSED*/
+    localparam TX_EMPTY_IDX = 26;
+    localparam TX_IE_IDX    = 25;
+    localparam TX_ERR_IDX   = 24;
+    localparam RX_FULL_IDX  = 18;
+    localparam RX_IE_IDX    = 17;
+    localparam RX_ERR_IDX   = 16;
+    localparam BUFFER_IDX   =  0;
+    /*verilator lint_on UNUSED*/
+
+    logic [7:0] tx_buffer_reg;
+    logic       tx_err_reg;
+    logic       tx_intr_enable_reg;
+    logic       tx_buffer_empty;
+
+    logic [7:0] rx_buffer_reg;
+    logic       rx_err_reg;
+    logic       rx_intr_enable_reg;
+    logic       rx_buffer_full;
+
+    logic  wb_read_rx_status, wb_write_rx_status;
+    logic [31:0] wb_dat_mosi;
+    logic  wb_read_rx_buffer, wb_write_tx_buffer;
+    logic  wb_read_tx_status, wb_write_tx_status;
+
+
+    // --------------------------------------------------------------------------------------------
+    // |                                        Interrupt                                         |
+    // --------------------------------------------------------------------------------------------
+
+    logic rx_intr_enable_sig;
+    always_comb begin
+        rx_intr_enable_sig = rx_intr_enable_reg;
+        if (wb_write_rx_status) begin
+            rx_intr_enable_sig = wb_dat_mosi[RX_IE_IDX];
+        end
+    end
+
+    logic tx_intr_enable_sig;
+    always_comb begin
+        tx_intr_enable_sig = tx_intr_enable_reg;
+        if (wb_write_rx_status) begin
+            tx_intr_enable_sig = wb_dat_mosi[TX_IE_IDX];
+        end
+    end
+
+    assign interrupt = ((rx_buffer_full  && rx_intr_enable_sig) ||
+                        (tx_buffer_empty && tx_intr_enable_sig) );
+
+    // --------------------------------------------------------------------------------------------
+    // |                                     UART Transmitter                                     |
+    // --------------------------------------------------------------------------------------------
+
+    logic tx_start;
+    /*verilator lint_off UNUSED*/
+    logic tx_done;
+    /*verilator lint_on UNUSED*/
+    logic tx_active;
+
+    uart_tx_module #(
+        //-- Aprox: CLKS_PER_BIT = 434
+        //-- Para la Alhambra deberia ser aproximadamente de 104
+        .CLKS_PER_BIT(int'(CLK_FREQUENCY_MHZ*1_000_000.0/BAUD_RATE))
+    ) uart_tx_module (
+        .clk(clk),
+        .rst(rst),
+        .tx_start_in(tx_start),
+        .tx_byte_in(tx_buffer_reg),
+        .tx_serial_out(tx_serial_out),
+        .tx_done_out(tx_done),
+        .tx_active_out(tx_active)
+    );
+
+    // --------------------------------------------------------------------------------------------
+    // TX - State Machine
+    enum {
+        TX_INIT,
+        TX_BUFFER_EMPTY_IDLE,
+        TX_BUFFER_FULL_START,
+        TX_BUFFER_EMPTY_ACTIVE,
+        TX_BUFFER_FULL_ACTIVE
+    } tx_state;
+
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            tx_state <= TX_INIT;
+        end
+        else begin
+            case(tx_state)
+                TX_INIT: begin
+                    tx_state <= TX_BUFFER_EMPTY_IDLE;
+                end
+                TX_BUFFER_EMPTY_IDLE: begin
+                    if (wb_write_tx_buffer && tx_active) begin tx_state <= TX_BUFFER_EMPTY_ACTIVE; end // should not happen (tx started without start signal)
+                    else if (wb_write_tx_buffer)         begin tx_state <= TX_BUFFER_FULL_START; end
+                    else if (tx_active)                  begin tx_state <= TX_BUFFER_EMPTY_IDLE; end // should not happen (tx started without start signal)
+                end
+                TX_BUFFER_FULL_START: begin
+                    if (wb_write_tx_buffer && tx_active) begin tx_state <= TX_BUFFER_FULL_ACTIVE; end
+                    else if (wb_write_tx_buffer)         begin tx_state <= TX_BUFFER_FULL_START; end // signal error
+                    else if (tx_active)                  begin tx_state <= TX_BUFFER_EMPTY_ACTIVE; end
+                end
+                TX_BUFFER_EMPTY_ACTIVE: begin
+                    if (wb_write_tx_buffer && tx_active == 0) begin tx_state <= TX_BUFFER_FULL_START; end
+                    else if (wb_write_tx_buffer)              begin tx_state <= TX_BUFFER_FULL_ACTIVE; end
+                    else if (tx_active == 0)                  begin tx_state <= TX_BUFFER_EMPTY_IDLE; end
+                end
+                TX_BUFFER_FULL_ACTIVE: begin
+                    if (wb_write_tx_buffer && tx_active == 0) begin tx_state <= TX_BUFFER_FULL_START; end // signal error
+                    else if (wb_write_tx_buffer)              begin tx_state <= TX_BUFFER_FULL_ACTIVE; end // signal error
+                    else if (tx_active == 0)                  begin tx_state <= TX_BUFFER_FULL_START; end
+                end
+                default: begin
+                    tx_state <= TX_INIT;
+                end
+            endcase
+        end
+    end
+    // --------------------------------------------------------------------------------------------
+    // TX - Start signal
+    assign tx_start = (tx_state == TX_BUFFER_FULL_START) ? 1 : 0;
+    // --------------------------------------------------------------------------------------------
+    // TX - Buffer Register
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            tx_buffer_reg <= 0;
+        end
+        else begin
+            case(tx_state)
+                TX_INIT: begin
+                    tx_buffer_reg <= 0;
+                end
+                TX_BUFFER_EMPTY_IDLE: begin
+                    if (wb_write_tx_buffer && tx_active) begin tx_buffer_reg <= 0; end // should not happen (tx started without start signal)
+                    else if (wb_write_tx_buffer)         begin tx_buffer_reg <= wb_dat_mosi[7:0]; end
+                    else if (tx_active)                  begin tx_buffer_reg <= 0; end // should not happen (tx started without start signal)
+                end
+                TX_BUFFER_FULL_START: begin
+                    if (wb_write_tx_buffer && tx_active) begin tx_buffer_reg <= wb_dat_mosi[7:0]; end
+                    else if (wb_write_tx_buffer)         begin tx_buffer_reg <= wb_dat_mosi[7:0]; end // signal error
+                    else if (tx_active)                  begin tx_buffer_reg <= 0; end
+                end
+                TX_BUFFER_EMPTY_ACTIVE: begin
+                    if (wb_write_tx_buffer && tx_active == 0) begin tx_buffer_reg <= wb_dat_mosi[7:0]; end
+                    else if (wb_write_tx_buffer)              begin tx_buffer_reg <= wb_dat_mosi[7:0]; end
+                    else if (tx_active == 0)                  begin tx_buffer_reg <= tx_buffer_reg; end
+                end
+                TX_BUFFER_FULL_ACTIVE: begin
+                    if (wb_write_tx_buffer && tx_active == 0) begin tx_buffer_reg <= wb_dat_mosi[7:0]; end // signal error
+                    else if (wb_write_tx_buffer)              begin tx_buffer_reg <= wb_dat_mosi[7:0]; end // signal error
+                    else if (tx_active == 0)                  begin tx_buffer_reg <= tx_buffer_reg; end
+                end
+                default: begin
+                    tx_buffer_reg <= 0;
+                end
+            endcase
+        end
+    end
+    // --------------------------------------------------------------------------------------------
+    // TX - Buffer empty
+    always_comb begin
+        case(tx_state)
+            TX_INIT:                begin tx_buffer_empty = 1'b1; end
+            TX_BUFFER_EMPTY_IDLE:   begin tx_buffer_empty = 1'b1; end
+            TX_BUFFER_FULL_START:   begin tx_buffer_empty = 1'b0; end
+            TX_BUFFER_EMPTY_ACTIVE: begin tx_buffer_empty = 1'b1; end
+            TX_BUFFER_FULL_ACTIVE:  begin tx_buffer_empty = 1'b0; end
+            default:                begin tx_buffer_empty = 1'b1; end
+        endcase
+    end
+    // --------------------------------------------------------------------------------------------
+    // TX - Error
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            tx_err_reg <= 0;
+        end
+        else begin
+            if (tx_state == TX_BUFFER_FULL_START && (wb_write_tx_buffer)) begin
+                tx_err_reg <= 1;
+            end
+            else if (tx_state == TX_BUFFER_FULL_ACTIVE && (wb_write_tx_buffer)) begin
+                tx_err_reg <= 1;
+            end
+            else if (wb_write_tx_status) begin
+                tx_err_reg <= wb_dat_mosi[TX_ERR_IDX];
+            end
+            else if (wb_read_tx_status) begin // clear on read
+                tx_err_reg <= 0;
+            end
+        end
+    end
+    // --------------------------------------------------------------------------------------------
+    // TX - Interrupt enable
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            tx_intr_enable_reg <= 0;
+        end
+        else begin
+            if (wb_write_tx_status) begin
+                tx_intr_enable_reg <= wb_dat_mosi[TX_IE_IDX];
+            end
+        end
+    end
+
+    // --------------------------------------------------------------------------------------------
+    // |                                      UART Receiver                                       |
+    // --------------------------------------------------------------------------------------------
+
+    logic [7:0] rx_recieved_byte_sig;
+    logic       rx_done;
+    /*verilator lint_off UNUSED*/
+    logic       rx_receiver_err_sig;
+    /*verilator lint_on UNUSED*/
+
+    uart_rx #(
+        .CLKS_PER_BIT(int'(CLK_FREQUENCY_MHZ*1_000_000.0/BAUD_RATE))
+    ) uart_rx_module (
+        .clk(clk),
+        .rst(rst),
+        .rx_serial_in(rx_serial_in),
+        .rx_byte_out(rx_recieved_byte_sig),
+        .rx_done_out(rx_done),
+        .rx_error_out(rx_receiver_err_sig)
+    );
+
+    // --------------------------------------------------------------------------------------------
+    // RX - State Machine
+    enum {
+        RX_INIT,
+        RX_BUFFER_EMPTY,
+        RX_BUFFER_FULL
+    } rx_state;
+
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            rx_state <= RX_INIT;
+        end
+        else begin
+            case(rx_state)
+                RX_INIT: begin
+                    rx_state <= RX_BUFFER_EMPTY;
+                end
+                RX_BUFFER_EMPTY: begin
+                    if (wb_read_rx_buffer && rx_done == 1) begin rx_state <= RX_BUFFER_EMPTY; end // set rx_buffer_sig and clear buffer reg
+                    else if (wb_read_rx_buffer)            begin rx_state <= RX_BUFFER_EMPTY; end
+                    else if (rx_done == 1)                 begin rx_state <= RX_BUFFER_FULL; end
+                end
+                RX_BUFFER_FULL: begin
+                    if (wb_read_rx_buffer && rx_done == 1) begin rx_state <= RX_BUFFER_FULL; end // set rx_buffer_reg to new value and return old one
+                    else if (wb_read_rx_buffer)            begin rx_state <= RX_BUFFER_EMPTY; end
+                    else if (rx_done == 1)                 begin rx_state <= RX_BUFFER_FULL; end // signal error
+                end
+                default: begin
+                    rx_state <= RX_INIT;
+                end
+            endcase
+        end
+    end
+    // --------------------------------------------------------------------------------------------
+    // RX - Buffer Register
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            rx_buffer_reg <= 0;
+        end
+        else begin
+            case(rx_state)
+                RX_INIT: begin
+                    rx_buffer_reg <= 0;
+                end
+                RX_BUFFER_EMPTY: begin
+                    if (wb_read_rx_buffer && rx_done == 1) begin rx_buffer_reg <= 0; end // set rx_buffer_sig and clear buffer reg
+                    else if (wb_read_rx_buffer)            begin rx_buffer_reg <= 0; end
+                    else if (rx_done == 1)                 begin rx_buffer_reg <= rx_recieved_byte_sig; end
+                end
+                RX_BUFFER_FULL: begin
+                    if (wb_read_rx_buffer && rx_done == 1) begin rx_buffer_reg <= rx_recieved_byte_sig; end // set rx_buffer_reg to new value and return old one
+                    else if (wb_read_rx_buffer)            begin rx_buffer_reg <= 0; end
+                    else if (rx_done == 1)                 begin rx_buffer_reg <= rx_recieved_byte_sig; end // signal error
+                end
+                default: begin
+                    rx_buffer_reg <= 0;
+                end
+            endcase
+        end
+    end
+
+    logic [7:0] rx_buffer_sig;
+    always_comb begin
+        rx_buffer_sig = rx_buffer_reg;
+        if (rx_state == RX_BUFFER_EMPTY && (wb_read_rx_buffer && rx_done == 1)) begin
+            rx_buffer_sig = rx_recieved_byte_sig;
+        end
+    end
+    // --------------------------------------------------------------------------------------------
+    // RX - Buffer full
+    always_comb begin
+        case(rx_state)
+            RX_INIT:         begin rx_buffer_full = 0; end
+            RX_BUFFER_EMPTY: begin rx_buffer_full = (wb_read_rx_buffer && rx_done == 1) ? 1 : 0; end
+            RX_BUFFER_FULL:  begin rx_buffer_full = 1; end
+            default:         begin rx_buffer_full = 0; end
+        endcase
+    end
+    // --------------------------------------------------------------------------------------------
+    // RX - Error
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            rx_err_reg <= 0;
+        end
+        else begin
+            if (rx_state == RX_BUFFER_FULL && (wb_read_rx_buffer == 0 && rx_done == 1)) begin
+                rx_err_reg <= 1;
+            end
+            else if (wb_write_rx_status) begin
+                rx_err_reg <= wb_dat_mosi[RX_ERR_IDX];
+            end
+            else if (wb_read_rx_status) begin // clear on read
+                rx_err_reg <= 0;
+            end
+        end
+    end
+    // --------------------------------------------------------------------------------------------
+    // RX - Interrupt enable
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            rx_intr_enable_reg <= 0;
+        end
+        else begin
+            if (wb_write_rx_status) begin
+                rx_intr_enable_reg <= wb_dat_mosi[RX_IE_IDX];
+            end
+        end
+    end
+
+    // --------------------------------------------------------------------------------------------
+    // |                                         Wishbone                                         |
+    // --------------------------------------------------------------------------------------------
+
+    /*verilator lint_off UNUSED*/
+    assign       wb_dat_mosi = wishbone.dat_mosi;
+
+    logic  wb_access;
+    assign wb_access = (wishbone.cyc && wishbone.stb && wishbone.ack == 0 && wishbone.err == 0) && // wb cycle
+                       (wishbone.adr >= ADDRESS && wishbone.adr < ADDRESS + SIZE); // wb address valid
+
+    logic [3:0] wb_write_sel;
+    assign      wb_write_sel = (wb_access && wishbone.we) ? wishbone.sel : 0;
+    /*verilator lint_on UNUSED*/
+
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            wishbone.ack      <= 0;
+            wishbone.err      <= 0;
+            wishbone.dat_miso <= 0;
+        end
+        else begin
+            // default output
+            wishbone.ack      <= 0;
+            wishbone.err      <= 0;
+            wishbone.dat_miso <= 0;
+            // wishbone access
+            if (wishbone.cyc && wishbone.stb && wishbone.ack == 0 && wishbone.err == 0) begin
+                // check address space
+                if (wishbone.adr >= ADDRESS && wishbone.adr < ADDRESS + SIZE) begin
+                    wishbone.ack <= 1;
+                    wishbone.err <= 0;
+                    if (wishbone.we == 0) begin
+                        // read
+                        wishbone.dat_miso <= { 5'b0, tx_buffer_empty, tx_intr_enable_reg, tx_err_reg,
+                                               5'b0, rx_buffer_full,  rx_intr_enable_reg, rx_err_reg,
+                                               8'b0,
+                                               rx_buffer_sig
+                                             };
+                    end
+                end
+                else begin
+                    wishbone.ack <= 0;
+                    wishbone.err <= 1;
+                end
+            end
+        end
+    end
+
+    // Helper signals detecting individual read/write
+   
+    assign wb_read_rx_buffer  = wb_access && wishbone.we == 0 && wishbone.sel[0];
+    assign wb_write_tx_buffer = wb_access && wishbone.we == 1 && wishbone.sel[0];
+
+    
+    assign wb_read_rx_status  = wb_access && wishbone.we == 0 && wishbone.sel[2];
+    assign wb_write_rx_status = wb_access && wishbone.we == 1 && wishbone.sel[2];
+
+    assign wb_read_tx_status  = wb_access && wishbone.we == 0 && wishbone.sel[3];
+    assign wb_write_tx_status = wb_access && wishbone.we == 1 && wishbone.sel[3];
+
+endmodule
+```
+
+El circuito sintetiza y funciona perfectamente!!!
+
+```
+Info: Device utilisation:
+Info: 	          SLICE_LUTX:   534/65200     0%
+Info: 	           SLICE_FFX:   250/65200     0%
+Info: 	              CARRY4:    34/ 8150     0%
+Info: 	          PSEUDO_GND:     1/18055     0%
+Info: 	          PSEUDO_VCC:     1/18055     0%
+Info: 	                 PAD:    40/  512     7%
+Info: 	        IOB33_OUTBUF:    17/  250     6%
+Info: 	      IOB33_INBUF_EN:    23/  250     9%
+Info: 	            BUFGCTRL:     1/   32     3%
+Info: 	           SELMUX2_1:    38/25450     0%
+```
 
 
 🚧 TODO 🚧
