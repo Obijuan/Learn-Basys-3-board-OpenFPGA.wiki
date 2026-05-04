@@ -8020,6 +8020,784 @@ Info: 	            BUFGCTRL:     1/   32     3%
 Info: 	           SELMUX2_1:    38/25450     0%
 ```
 
+## Ejemplo 59: wishbone-ram.sv
+
+Metemos la memoria por el wishbone. De momento es de 2K palabras (12 bits de anchura de direcciones, y direcciones que contienen una palabra). Para que se inicialice correctamente hay que separar la memoria en un fichero separado, que se instancia en wishbone_ram
+
+* **Fichero**: memory.sv
+
+```systemverilog
+module memory(
+    input logic clk,
+
+    //-- Puerto a: Lectura
+    input logic [11:0] porta_adr,
+    output logic [31:0] porta_data_out,
+
+    //-- Puerto b: Lectura/escritura
+    input logic [11:0] portb_adr,
+    input logic [31:0] portb_data_in,
+    input logic portb_wen,
+    input logic [3:0] portb_sel,
+    output logic [31:0] portb_data_out
+);
+
+//-- Address with
+localparam ADDR_WIDTH = 12;
+
+//-- Size of the memory
+localparam SIZE = 1 << ADDR_WIDTH;
+
+//-- Memory itself
+logic [31:0] mem[0:SIZE-1];
+
+
+//------ PUERTO A: Lectura
+always_ff @(posedge clk)
+begin
+  porta_data_out <= mem[porta_adr];
+end
+
+//------ PUERTO B: Lectura
+always_ff @(posedge clk)
+begin
+    if (portb_wen == 0)
+        portb_data_out <= mem[portb_adr];
+    else
+        portb_data_out <= 32'h0;
+end
+
+//------ PUERTO B: Escritura
+always_ff @(posedge clk)
+begin
+    if (portb_wen) begin
+        if (portb_sel[0] == 1) begin 
+            mem[portb_adr][7:0] <= portb_data_in[7:0]; 
+        end
+
+        if (portb_sel[1] == 1) begin 
+            mem[portb_adr][15:8] <= portb_data_in[15:8]; 
+        end
+
+        if (portb_sel[2] == 1) begin 
+            mem[portb_adr][23:16] <= portb_data_in[23:16]; 
+        end
+
+        if (portb_sel[3] == 1) begin 
+            mem[portb_adr][31:24] <= portb_data_in[31:24]; 
+        end
+    end
+end
+
+
+    
+
+//-- Init the memory
+initial begin
+    $readmemh("init.mem", mem, 0, SIZE-1);
+end
+
+endmodule
+```
+
+Este es el módulo de wishbone_ram.sv:
+
+* **Fichero**: wishbone_ram.sv
+
+```systemverilog
+/* Copyright (c) 2024 Tobias Scheipel, David Beikircher, Florian Riedl
+ * Embedded Architectures & Systems Group, Graz University of Technology
+ * SPDX-License-Identifier: MIT
+ * ---------------------------------------------------------------------
+ * File: wishbone_ram.sv
+ */
+
+
+
+// ----------------------------------------------------------------------------------------------
+// |                                          WARNING                                           |
+// |                                                                                            |
+// | This ram module uses an inverted clk signal to achieve single cycle performance.           |
+// | This should *not* be replicated in any other module. Inverted clocks are discouraged.      |
+// | If you're looking for examples on how to implement a Wishbone slave, look elsewhere.       |
+// ----------------------------------------------------------------------------------------------
+
+module wishbone_ram #(
+    parameter bit [31:0] ADDRESS,
+    parameter bit [31:0] SIZE
+)(
+    input logic clk,
+    input logic rst,
+
+    wishbone_interface.slave port_a,
+    wishbone_interface.slave port_b
+);
+
+    // --------------------------------------------------------------------------------------------
+    // |                                          Memory                                          |
+    // --------------------------------------------------------------------------------------------
+
+    //-- Instanciar la memoria
+    logic [31:0] porta_adr;
+    assign porta_adr = port_a.adr - ADDRESS;
+
+
+    logic [31:0] portb_adr;
+    logic [31:0] porta_data;
+    logic [31:0] portb_data_in;
+    logic [31:0] portb_data_out;
+    logic [3:0] portb_sel;
+    logic portb_wen;
+    logic porta_read_ok;
+    logic portb_access;
+
+    memory u_mem (
+        .clk(clk),
+
+        //-- Puerto A
+        .porta_adr(porta_adr[11:0]),
+        .porta_data_out(porta_data),
+
+        //-- Puerto B
+        .portb_adr(portb_adr[11:0]),
+        .portb_data_in(portb_data_in),
+        .portb_wen(portb_wen),
+        .portb_sel(portb_sel),
+        .portb_data_out(portb_data_out)
+    );
+
+    assign port_a.dat_miso = porta_read_ok ? porta_data : 32'h0;
+
+    //-- Conexion al puerto B
+    assign portb_wen = port_b.we & portb_access;
+    assign port_b.dat_miso = portb_data_out;
+    assign portb_data_in = port_b.dat_mosi;
+    assign portb_adr = port_b.adr;
+    assign portb_sel = port_b.sel;
+
+    // --------------------------------------------------------------------------------------------
+    // |                                          Port A                                          |
+    // --------------------------------------------------------------------------------------------
+    
+
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            port_a.ack      <= 0;
+            port_a.err      <= 0;
+            porta_read_ok <= 0;
+        end
+        else begin
+            // default output
+            port_a.ack      <= 0;
+            port_a.err      <= 0;
+            porta_read_ok <= 0;
+            // wishbone access
+            if (port_a.cyc && port_a.stb) begin
+                // check address space
+                if (port_a.adr >= ADDRESS && port_a.adr < ADDRESS + SIZE) begin
+                    port_a.ack <= 1;
+                    port_a.err <= 0;
+                    porta_read_ok <= 1;
+                end
+                else begin
+                    port_a.ack <= 0;
+                    port_a.err <= 1;
+                end
+            end
+        end
+    end
+
+    // --------------------------------------------------------------------------------------------
+    // |                                          Port B                                          |
+    // --------------------------------------------------------------------------------------------
+    always_ff @(posedge clk) begin
+        if (rst) begin
+            port_b.ack      <= 0;
+            port_b.err      <= 0;
+            portb_access <= 0;
+        end
+        else begin
+            // default output
+            port_b.ack      <= 0;
+            port_b.err      <= 0;
+            portb_access <= 0;
+            // wishbone access
+            if (port_b.cyc && port_b.stb) begin
+                // check address space
+                if (port_b.adr >= ADDRESS && port_b.adr < ADDRESS + SIZE) begin
+                    port_b.ack <= 1;
+                    port_b.err <= 0;
+                    portb_access <= 1;
+                end
+                else begin
+                    port_b.ack <= 0;
+                    port_b.err <= 1;
+                end
+            end
+        end
+    end
+
+endmodule
+```
+
+Este es el **top**:
+
+```systemverilog
+module top(
+    input logic clk,
+
+    //-- LEDs
+    output logic [15:0] leds,
+
+    //-- BOTONES
+    input logic [4:0] buttons,
+
+    //-- Switches
+    input  logic [15:0] switches,
+    
+    //-- SERIAL PORT
+    input  logic uart_rx_async,
+    output logic uart_tx
+);
+
+//-- Parametros del reloj
+localparam real SYS_CLK_FREQ_MHZ = 100;
+localparam real SYS_CLK_PERIOD_PS = (1 / SYS_CLK_FREQ_MHZ)*1000*1000;
+localparam int  SIM_CLK_PERIOD = int'(SYS_CLK_PERIOD_PS);
+localparam real CLK_FREQUENCY_MHZ = SYS_CLK_FREQ_MHZ;
+
+//-- Parametros para la UART
+localparam int UART_BAUD_RATE = 115200;
+localparam int CLKS_PER_BIT =
+    int'(CLK_FREQUENCY_MHZ*1_000_000.0/UART_BAUD_RATE);
+
+
+//-----------------------------------------------------------
+//---------- COMUN SINTESIS - SIMULACION --------------------
+//-----------------------------------------------------------
+
+//-- Cables para los perifericos
+logic [15:0] leds_o;
+logic [4:0] buttons_sync;
+logic [15:0] switches_sync;
+
+//-- Lectura de memoria a traves del puerto fetch
+logic [31:0] read_mem_fetch;
+
+//-- PINES
+logic sw1;
+logic sw2;
+logic d13;
+logic d12;
+logic rx;
+logic tx;
+
+logic sw1_sync;
+logic sw2_sync;
+logic d13_sync;
+logic d12_sync;
+logic rx_sync;
+
+//-- Reloj para la memoria
+logic clk_mem;
+assign clk_mem = ~clk;
+
+//-- Pulsador de reset
+logic rst;
+logic [6:0] rst_cnt = 7'b0;
+
+assign rst = ~rst_cnt[5];
+
+always_ff @( posedge(clk) ) begin
+    if (rst_cnt[5]==0)
+        rst_cnt <= rst_cnt + 1;
+end
+
+logic rx_full;
+logic tx_empty;
+logic uart_interrupt;
+
+
+//----------- Conexion de perifericos a traves del wishbone
+
+//-- Bus de acceso a perifericos
+wishbone_interface fetch_bus();
+wishbone_interface mem_bus();
+
+//------------- PERIFERICOS
+
+//-- Buses para los esclavos
+wishbone_interface mem_bus_slaves[5]();
+
+//-- Memoria RAM
+localparam bit [31:0] MEMORY_START = 32'h0001_0000;
+localparam bit [31:0] MEMORY_SIZE  = 32'h0000_2000;
+
+//-- Puerto de LEDs
+localparam bit [31:0] LEDS_START = 32'h0008_0000;
+localparam bit [31:0] LEDS_SIZE  = 32'h0000_0001;
+
+//-- Puerto de pulsadores
+localparam bit [31:0] BUTTONS_START = 32'h0008_1000;
+localparam bit [31:0] BUTTONS_SIZE = 32'h0000_0001;
+
+//-- Puerto de switches
+localparam bit [31:0] SWITCHES_START = 32'h0008_2000;
+localparam bit [31:0] SWITCHES_SIZE = 32'h0000_0001;
+
+//-- UART
+localparam bit [31:0] UART_START = 32'h0008_4000;
+localparam bit [31:0] UART_SIZE  = 32'h0000_0001;
+
+
+//───────────────────────────────────────────────────────────
+//──         SINCRONIZACION DE PULSADORES 
+//───────────────────────────────────────────────────────────
+localparam BOTONES = 5;
+for (genvar btn_i = 0; btn_i < BOTONES; btn_i++) begin : gen_0
+
+    //-- Instanciar sincronizador para el boton i
+    synchronizer u_btn_sync (
+        .clk(clk),
+        .async_in(buttons[btn_i]),
+        .sync_out(buttons_sync[btn_i])
+    );
+end
+
+
+//───────────────────────────────────────────────────────────
+//──         SINCRONIZACION DE SWITCHES 
+//───────────────────────────────────────────────────────────
+localparam SWITCHES = 16;
+for (genvar sw_i = 0; sw_i < SWITCHES; sw_i++) begin : gen_1
+
+    //-- Instanciar sincronizador para el boton i
+    synchronizer u_btn_sync (
+        .clk(clk),
+        .async_in(switches[sw_i]),
+        .sync_out(switches_sync[sw_i])
+    );
+end
+
+//───────────────────────────────────────────────────────────
+//──         SINCRONIZACION DE RX
+//───────────────────────────────────────────────────────────
+synchronizer u_rx_sync (
+    .clk(clk),
+    .async_in(uart_rx_async),
+    .sync_out(rx_sync)
+);
+
+
+
+//───────────────────────────────────────────────────────────
+//──              BUS WISHBONE 
+//───────────────────────────────────────────────────────────
+wishbone_interconnect #(
+        .NUM_SLAVES(5),
+        .SLAVE_ADDRESS({
+            LEDS_START,
+            BUTTONS_START,
+            SWITCHES_START,
+            UART_START,
+            MEMORY_START
+        }),
+        .SLAVE_SIZE({
+            LEDS_SIZE,
+            BUTTONS_SIZE,
+            SWITCHES_SIZE,
+            UART_SIZE,
+            MEMORY_SIZE
+        })
+    ) peripheral_bus_interconnect (
+        .clk(clk),
+        .rst(rst),
+        .master(mem_bus),
+        .slaves(mem_bus_slaves)
+);
+
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: LEDS 
+//──────────────────────────────────────
+wishbone_leds #(
+    .ADDRESS(LEDS_START),
+    .SIZE(LEDS_SIZE)
+) u_wishbone_leds (
+    .clk(clk),
+    .rst(rst),
+    .leds(leds_o),
+    .wishbone(mem_bus_slaves[0])
+);
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: BOTONES
+//──────────────────────────────────────
+wishbone_buttons #(
+    .ADDRESS(BUTTONS_START),
+    .SIZE(BUTTONS_SIZE)
+) u_wishbone_buttons (
+    .clk(clk),
+    .rst(rst),
+    .buttons(buttons),
+    .wishbone(mem_bus_slaves[1])
+);
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: SWITCHES
+//──────────────────────────────────────
+wishbone_switches #(
+    .ADDRESS(SWITCHES_START),
+    .SIZE(SWITCHES_SIZE)
+) u_wishbone_switches (
+    .clk(clk),
+    .rst(rst),
+    .switches(switches),
+    .wishbone(mem_bus_slaves[2])
+);
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: UART
+//──────────────────────────────────────
+logic tx_serial_out;
+wishbone_uart #(
+    .ADDRESS(UART_START),
+    .SIZE(UART_SIZE),
+    .BAUD_RATE(UART_BAUD_RATE),
+    .CLK_FREQUENCY_MHZ(CLK_FREQUENCY_MHZ)
+) wb_uart (
+    .clk(clk),
+    .rst(rst),
+    .rx_serial_in(rx_sync),
+    .tx_serial_out(tx_serial_out),
+    .interrupt(uart_interrupt),
+    .wishbone(mem_bus_slaves[3])
+);
+
+//──────────────────────────────────────
+//──   PERIFERICO WISHBONE: RAM
+//──────────────────────────────────────
+wishbone_ram #(
+    .ADDRESS(MEMORY_START),
+    .SIZE(MEMORY_SIZE)
+) u_whisbone_ram (
+    .clk(clk_mem),
+    .rst(rst),
+    .port_a(fetch_bus.slave),
+    .port_b(mem_bus_slaves[4])
+);
+
+
+//───────────────────────────────────────────────────────────
+//──         AUTOMATA 
+//───────────────────────────────────────────────────────────
+logic E0 = 1;  //-- READ RX_STATUS
+logic E1 = 0;  //-- Check RX_FULL (¿Caracter recibido?)
+logic E2 = 0;  //-- Write leds
+logic E3 = 0;  //-- Transmit
+logic E4 = 0;  //-- READ TX_STATUS
+logic E5 = 0;  //-- Check Tx_EMPTY
+logic E6 = 0;  //-- Read buttons
+logic E7 = 0;  //-- Read switches
+logic E8 = 0;  //-- Leer memoria
+logic E9 = 0;  //-- Escritura en memoria
+
+logic next;
+
+logic E10; //-- cable del estado 1 al 0
+logic E12; //-- cable del estado 1 al 2
+logic E56; //-- Cable del estado 5 al 6
+logic E54; //-- Cable del estado 5 al 4
+
+//-- Evolucion del Estado del automata
+always_ff @( posedge(clk) ) begin
+    if (rst) begin
+        E0 <= 1;
+        E1 <= 0;
+        E2 <= 0;
+        E3 <= 0;
+        E4 <= 0;
+        E5 <= 0;
+        E6 <= 0;
+        E7 <= 0;
+        E8 <= 0;
+        E9 <= 0;
+    end
+    else if (next) begin
+        E0 <= E10  || E9;
+        E1 <= E0;
+        E2 <= E12; 
+        E3 <= E2;
+        E4 <= E3 || E54;
+        E5 <= E4;
+        E6 <= E56;
+        E7 <= E6;
+        E8 <= E7;
+        E9 <= E8;
+    end
+end
+
+//-- Transiciones
+logic T01;
+assign T01 = E0 && mem_bus.ack;
+
+logic T10;
+assign T10 = E1 && (rx_full==0); 
+
+logic T12;
+assign T12 = E1 && (rx_full);
+
+logic T23;
+assign T23 = E2 && mem_bus.ack;
+
+logic T34;
+assign T34 = E3 && mem_bus.ack;
+
+logic T45;
+assign T45 = E4 && mem_bus.ack;
+
+logic T54;
+assign T54 = E5 && (tx_empty==0);
+
+logic T56;
+assign T56 = E5 && (tx_empty);
+
+logic T67;
+assign T67 = E6 && mem_bus.ack;
+
+logic T78;
+assign T78 = E7 && mem_bus.ack;
+
+logic T89;
+assign T89 = E8 && mem_bus.ack;
+
+logic T90;
+assign T90 = E9 && mem_bus.ack;
+
+//-- Pasar al siguiente estado
+assign next = T01 || T10 || T12 || T23  || T34 || T45 ||
+              T54 || T56 || T67 || T78 || T89 || T90;
+
+//-- Leer el registro de stado del receptor
+logic [7:0] rx_byte;
+always_ff @( posedge(clk) ) begin
+    if (T01) begin
+        rx_full <= mem_bus.dat_miso[18];
+
+        //-- Este valor solo es valido cuando rx_full==1
+        rx_byte <= mem_bus.dat_miso[7:0];
+    end
+end
+
+//-- Leer registro de estado del transmisor
+always_ff @( posedge(clk) ) begin
+    if (T45) begin
+        tx_empty <= mem_bus.dat_miso[26];
+    end
+end
+
+//-- Leer los pulsadores
+logic [4:0] read_buttons;
+always_ff @( posedge(clk) ) begin
+    if (T67)
+        read_buttons <= mem_bus.dat_miso[4:0];
+end
+
+//-- Leer los switches
+logic [7:0] read_switches;
+always_ff @( posedge(clk) ) begin
+    if (T78)
+        read_switches <= mem_bus.dat_miso[7:0];
+end
+
+//-- Demultiplexor de salida del estado E1
+always_comb begin
+    if (rx_full) begin
+        E12 = E1;
+        E10 = 0;
+    end
+    else begin
+        E12 = 0;
+        E10 = E1;
+    end
+end
+
+//-- Demultiplexor de salida del estado E4
+always_comb begin
+    if (tx_empty) begin
+        E56 = E5;
+        E54 = 0;
+    end 
+    else begin
+        E56 = 0;
+        E54 = E5;
+    end
+end
+
+//-- Capturar la lectura de memoria
+logic [31:0] read_mem;
+always_ff @( posedge(clk) ) begin
+    if (T89) begin
+        read_mem <= mem_bus.dat_miso;
+        //read_mem <= fetch_bus.dat_miso;
+    end
+end
+
+//-- Contador de direcciones
+logic [31:0] adr_cnt;
+always_ff @( posedge(clk) ) begin
+    if (rst)
+        adr_cnt <= (MEMORY_START);
+    else if (T90)
+        adr_cnt <= adr_cnt + 1;
+end
+
+//-- Contador de valores
+logic [7:0] mem_value;
+always_ff @( posedge(clk) ) begin
+    if (rst)
+        mem_value <= 8'hA0;
+    else if (T90)
+        mem_value <= mem_value + 1;
+end
+
+//--- Generar las señales del estado actual
+always_comb begin
+
+    //-- Señales por defecto
+    mem_bus.cyc = 0;
+    mem_bus.stb = 0;
+    mem_bus.adr = 32'h0;
+    mem_bus.we = 0;
+    mem_bus.sel = 4'b1111;
+    mem_bus.dat_mosi = 32'h0;
+
+    //-- Lectura del registro de estado RX de la uart
+    if (E0) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 0;
+        mem_bus.adr = UART_START;
+    end
+
+    //-- Check RX_FULL
+    else if (E1) begin
+        //-- rx_full esta disponible
+
+    end
+
+    //-- Write Leds
+    else if (E2) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 1;
+        mem_bus.adr = LEDS_START;
+
+        //-- Escribir el valor leido de memoria (fetch)
+        //-- junto con el caracter recibido
+        mem_bus.dat_mosi = {16'b0, read_mem_fetch[7:0],rx_byte};
+    end
+
+    //-- Transmit! (eco)
+    else if (E3) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 1;
+        mem_bus.adr = UART_START;
+        mem_bus.dat_mosi = {24'b0, rx_byte};
+    end
+
+    //-- Lectura de TX_EMPTY para saber cuando se ha completado
+    //-- la transmision
+    else if (E4) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 0;
+        mem_bus.adr = UART_START;
+    end
+    else if (E5) begin
+        //-- tx_empy esta disponible
+    end
+
+    //-- Lectura de los pulsadores
+    else if (E6) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 0;
+        mem_bus.adr = BUTTONS_START;
+    end
+
+    //-- Lectura de los switches
+    else if (E7) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 0;
+        mem_bus.adr = SWITCHES_START;
+    end
+
+    //-- Lectura de memoria
+    else if (E8) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 0;
+        mem_bus.sel = 4'b1111;
+        mem_bus.adr = adr_cnt;
+    end
+
+    //-- Escritura en memoria
+    else if (E9) begin
+        mem_bus.cyc = 1;
+        mem_bus.stb = 1;
+        mem_bus.we = 1;
+        mem_bus.sel = 4'b1111;
+        mem_bus.adr = adr_cnt + 2;
+        mem_bus.dat_mosi = {24'h0, mem_value};
+    end
+end
+
+//------- Lectura de la memoria a traves del puerto de fetch
+always_comb begin
+    fetch_bus.cyc = 1;
+    fetch_bus.stb = 1;
+    fetch_bus.we = 0;
+    fetch_bus.sel = 4'b1111;
+    fetch_bus.adr = adr_cnt;
+end
+
+
+assign read_mem_fetch = fetch_bus.dat_miso;
+
+//-----------------------------------------------------
+//--------------- SOLO SINTESIS -----------------------
+//-----------------------------------------------------
+
+//---- Conectar el pin TX
+assign uart_tx = tx_serial_out;
+
+//-- Conectar los leds
+assign leds = leds_o;
+
+endmodule
+```
+Funciona perfectamente! Estos son los recursos empleados:
+
+```
+Info: Device utilisation:
+Info: 	          SLICE_LUTX:  1098/65200     1%
+Info: 	           SLICE_FFX:   272/65200     0%
+Info: 	              CARRY4:    74/ 8150     0%
+Info: 	          PSEUDO_GND:     1/18055     0%
+Info: 	          PSEUDO_VCC:     1/18055     0%
+Info: 	            RAMB36E1:     4/   75     5%
+Info: 	                 PAD:    40/  512     7%
+Info: 	        IOB33_OUTBUF:    17/  250     6%
+Info: 	      IOB33_INBUF_EN:    23/  250     9%
+Info: 	            BUFGCTRL:     1/   32     3%
+Info: 	           SELMUX2_1:    49/25450     0%
+```
+
+Se puede ver cómo aparecen bloques de RAM (5%)
+
 
 🚧 TODO 🚧
 
