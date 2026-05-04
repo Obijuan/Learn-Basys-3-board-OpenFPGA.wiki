@@ -9317,10 +9317,15 @@ sys     0m1.642s
 
 ## Ejemplo 63: Fase de memoria
 
-Esta fase es un poco más complicada de probar... Los valores parecen los correctos. Tarda un poco más en sintetizar:
+Esta fase es un poco más complicada de probar... Los valores parecen los correctos. Tarda un poquito más en sintetizar:
 
 ```
-``
+real    0m31.557s
+user    0m36.285s
+sys     0m1.250s
+```
+
+Sintetiza bien, y en principio está funcionando
 
 ```
 Info: Device utilisation:
@@ -9345,7 +9350,6 @@ Info: 	           SELMUX2_1:    75/25450     0%
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* Mem
 * Writeback
 * Blinky
 
