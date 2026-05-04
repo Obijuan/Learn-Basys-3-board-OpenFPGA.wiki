@@ -7147,6 +7147,8 @@ Info: 	      IOB33_INBUF_EN:    23/  250     9%
 Info: 	           SELMUX2_1:   101/25450     0%
 ```
 
+# 20246-05-04
+
 ## Ejemplo 58: wishbone_uart.sv
 
 Puesta en marcha de la UART a través del bus wishbone. El circuito de ejemplo hace eco y muestra lo recibido en los LEDs
