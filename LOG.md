@@ -9286,6 +9286,18 @@ Nada más arrancar se muestra el código de operación 1, correspondiente a la i
 
 ¡Ya están las dos primeras fases implementadas y funcionando! ¡Vaaaamos!!!
 
+## Ejemplo 62: Etapa de ejecución
+
+
+
+La síntesis + rutado tarda más. Ya va por 30 segundos aprox....
+
+```
+real    0m25.953s
+user    0m28.433s
+sys     0m1.642s
+```
+
 🚧 TODO 🚧
 
 * Demostración. Vídeo en Youtube:
