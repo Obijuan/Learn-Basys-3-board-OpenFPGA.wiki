@@ -9317,10 +9317,24 @@ sys     0m1.642s
 
 ## Ejemplo 63: Fase de memoria
 
-Esta fase es un poco más complicada de probar... Los valores parecen los correctos
+Esta fase es un poco más complicada de probar... Los valores parecen los correctos. Tarda un poco más en sintetizar:
 
 ```
+``
 
+```
+Info: Device utilisation:
+Info: 	          SLICE_LUTX:  2911/65200     4%
+Info: 	           SLICE_FFX:   487/65200     0%
+Info: 	              CARRY4:    99/ 8150     1%
+Info: 	          PSEUDO_GND:     1/18055     0%
+Info: 	          PSEUDO_VCC:     1/18055     0%
+Info: 	            RAMB36E1:     4/   75     5%
+Info: 	                 PAD:    52/  512    10%
+Info: 	        IOB33_OUTBUF:    29/  250    11%
+Info: 	      IOB33_INBUF_EN:    23/  250     9%
+Info: 	            BUFGCTRL:     1/   32     3%
+Info: 	           SELMUX2_1:    75/25450     0%
 ```
 
 
