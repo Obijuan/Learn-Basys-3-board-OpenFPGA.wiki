@@ -9282,7 +9282,7 @@ Info: 	           SELMUX2_1:    32/25450     0%
 
 Nada más arrancar se muestra el código de operación 1, correspondiente a la instrucción `auipc x2, 0x41  #-- op=1`. Esto es lo que aparece:
 
-
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-04-img02-decode.png)  
 
 
 🚧 TODO 🚧
@@ -9292,7 +9292,6 @@ Nada más arrancar se muestra el código de operación 1, correspondiente a la i
 [![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
 
 # TODO
-* Decode
 * Exe
 * Mem
 * Writeback
