@@ -9288,7 +9288,24 @@ Nada más arrancar se muestra el código de operación 1, correspondiente a la i
 
 ## Ejemplo 62: Etapa de ejecución
 
+Vamos a por la ejecución! En este ejemplo se muestra en los leds y los displays de 7 segmentos el contador de programa y el resultado de las operaciones en la ALU. Los resultados esperados están en los comentarios del programa `test-synth-01-decode.s`
 
+Funciona y sintetiza perfectamente!!!. Estos son los resultados de la síntesis:
+
+```
+Info: Device utilisation:
+Info: 	          SLICE_LUTX:  2320/65200     3%
+Info: 	           SLICE_FFX:   364/65200     0%
+Info: 	              CARRY4:    90/ 8150     1%
+Info: 	          PSEUDO_GND:     1/18055     0%
+Info: 	          PSEUDO_VCC:     1/18055     0%
+Info: 	            RAMB36E1:     4/   75     5%
+Info: 	                 PAD:    52/  512    10%
+Info: 	        IOB33_OUTBUF:    29/  250    11%
+Info: 	      IOB33_INBUF_EN:    23/  250     9%
+Info: 	            BUFGCTRL:     1/   32     3%
+Info: 	           SELMUX2_1:    47/25450     0%
+```
 
 La síntesis + rutado tarda más. Ya va por 30 segundos aprox....
 
