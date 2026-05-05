@@ -9796,6 +9796,12 @@ Pruebas que he realizado de momento:
 * ✅test-02-ledoff-delay.s: Encendido de un LED, pausa de 1 segundos aprox, y apagarlo de vuelta
 * ✅test-03-blinky.s: Parpadeo del LED0
 
+## Ejemplo 66: f4pga-xc7-bram-patch
+
+Voy a intentar poner en marcha el programa **f4pga-xc7-bram-patch** que en principio permite insertar valores en las memorias bram de la FPGA directmente en el bitstream, sin tener que resintetizar cada vez. Es una forma mucho más rápido de hacer pruebas software
+
+En la ice40 funciona muy bien, utilizando icebram. Pero no he hecho nada parecido con la ARtix7, así que a ver si hay suerte
+
 # TODO
 
 * f4pga-xc7-bram-patch: Lograr "cargar" un binario directamente en el bitstream, sin tener que re-sintetizar el micro con cada ejemplo (similar a icebram)
