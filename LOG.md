@@ -9788,11 +9788,18 @@ Hay una cosa que no entiendo. Me indica esto con respecto a la frecuencia:
 Info: Max frequency for clock 'u_mcu.clk': 58.66 MHz (PASS at 12.00 MHz)
 ```
 
-Sin embargo el reloj de la basys3 es de 100Mhz, y la cpu de momento está funcionando a esa frecuencia... no sé muy bien a qué se debe esta discrepancia
+Sin embargo el reloj de la basys3 es de 100Mhz, y la cpu de momento está funcionando a esa frecuencia... no sé muy bien a qué se debe esta discrepancia. Estaré atento a las pruebas, a ver en cuál falla...
 
+Pruebas que he realizado de momento:
 
+* ✅test-01-ledon.s: Encendido de los LEDs
+* ✅test-02-ledoff-delay.s: Encendido de un LED, pausa de 1 segundos aprox, y apagarlo de vuelta
+* ✅test-03-blinky.s: Parpadeo del LED0
 
 # TODO
+
+* f4pga-xc7-bram-patch: Lograr "cargar" un binario directamente en el bitstream, sin tener que re-sintetizar el micro con cada ejemplo (similar a icebram)
+
 
 
 
