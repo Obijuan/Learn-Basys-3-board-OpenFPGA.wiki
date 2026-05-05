@@ -9818,6 +9818,10 @@ Sigo con las pruebas software para validar el micro y encontrar/solucionar bugs
 
 Estoy teniendo problemas con el ejemplo test-07-seq3.s. Está funcionando "a medias"... Parece que es un problema con la pila, pero no estoy seguro... Tengo la mosca detrás de la oreja con el tema de la frecuencia...
 
+## Ejemplo 66: CPU a 50Mhz
+
+Voy a cambiar el reloj para que funcione a 50Mhz... para descartar problemas. No está funcionando y no tengo claro qué está pasando. En simulación va bien, PERO no en la síntesis...
+
 # TODO
 
 
