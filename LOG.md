@@ -9416,14 +9416,40 @@ SYMBOL TABLE:
 00040000 g       *ABS*	00000000 __boot_load
 ```
 
-🚧 TODO 🚧
+Sintetiza perfectamente! Este es el tiempo que ha tardado:
 
-* Demostración. Vídeo en Youtube:
+```
+real    1m27.269s
+user    1m38.262s
+sys     0m3.884s
+```
 
-[![Click to see the youtube video](http://img.youtube.com/vi//0.jpg)]() 
+Se nota que le cuesta. Estos son los recursos consumidos:
+
+```
+Info: Device utilisation:
+Info:             SLICE_LUTX:  7313/65200    11%
+Info:              SLICE_FFX:  2070/65200     3%
+Info:                 CARRY4:   151/ 8150     1%
+Info:             PSEUDO_GND:     1/18055     0%
+Info:             PSEUDO_VCC:     1/18055     0%
+Info:               RAMB36E1:     4/   75     5%
+Info:                    PAD:    52/  512    10%
+Info:           IOB33_OUTBUF:    29/  250    11%
+Info:         IOB33_INBUF_EN:    23/  250     9%
+Info:               BUFGCTRL:     1/   32     3%
+Info:              SELMUX2_1:   705/25450     2%
+```
+
+Se carga el diseño y .... LOS LEDS SE ENCIENDEN!!! ¡El RISC-V está ejecutando instrucciones!! woala!!!!!! ¡Increible!. Las herramientas libres para Artix7 están muy muy avanzadas!!!! Mucho más de lo que yo me imaginaba!!!
+
+Esta es la imagen de la VICTORIA!
+
+
+
+
 
 # TODO
-* Writeback
 * Blinky
 
 
