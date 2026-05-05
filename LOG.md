@@ -9802,9 +9802,12 @@ Voy a intentar poner en marcha el programa **f4pga-xc7-bram-patch** que en princ
 
 En la ice40 funciona muy bien, utilizando icebram. Pero no he hecho nada parecido con la ARtix7, así que a ver si hay suerte
 
+ummmm... la cosa está complicada... no lo veo claro... Las instrucciones están más orientadas a los desarrolladores, para que aprendan el funcionamiento de la herramienta, más que para un usaurio final...
+
+
 # TODO
 
-* f4pga-xc7-bram-patch: Lograr "cargar" un binario directamente en el bitstream, sin tener que re-sintetizar el micro con cada ejemplo (similar a icebram)
+
 
 
 
