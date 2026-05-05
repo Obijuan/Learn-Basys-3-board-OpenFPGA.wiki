@@ -9346,7 +9346,7 @@ Info: 	           SELMUX2_1:    75/25450     0%
 
 ## Ejemplo 64: Writeback
 
-Llegó el momento de la verdad, ¡La última etapa!. La prueba la hacemos directamente comprobando si un programa funciona. Vamos a utilizar este:
+Llegó el momento de la verdad, ¡La última etapa!. La prueba la hacemos directamente comprobando si un programa funciona. Vamos a utilizar este, que envía el patrón 0xAAAA a los LEDs
 
 * **Fichero**: test-01-ledon.s
 
@@ -9447,6 +9447,7 @@ Esta es la imagen de la VICTORIA!
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-05-img01-ledon.png)  
 
+¡¡¡Se ve el patrón 0xAAAA!!!
 
 
 # TODO
