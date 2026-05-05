@@ -9470,9 +9470,11 @@ En la simulación podemos ver cómo el patrón **0xAAAA** aparece en los LEDs:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-05-img02-ledon-sim.png)  
 
+Los primeros 32 ciclos son debidos al RESET. Para que sea compatible con las FPGAs ice40, hay que esperar 32 ciclos antes de que la memoria se active. A partir de esos ciclos, ya se puede acceder con normalidad
 
 
 # TODO
+* cpu
 * Blinky
 
 
