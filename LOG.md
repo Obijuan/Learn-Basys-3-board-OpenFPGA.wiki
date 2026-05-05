@@ -9346,7 +9346,27 @@ Info: 	           SELMUX2_1:    75/25450     0%
 
 ## Ejemplo 64: Writeback
 
-Llegó el momento de la verdad, ¡La última etapa!
+Llegó el momento de la verdad, ¡La última etapa!. La prueba la hacemos directamente comprobando si un programa funciona. Vamos a utilizar este:
+
+* **Fichero**: test-01-ledon.s
+
+```rv
+#-- Direccion de los LEDs
+.equ LEDS, 0x200000
+
+.global __reset
+__reset:
+
+    #-- s0: Direccion de los LEDs
+    li s0, LEDS
+
+    #-- Encender led
+    li t0, 0xAAAA
+    sw t0, (s0)
+
+    #-- STOP
+inf: j inf
+```
 
 
 🚧 TODO 🚧
