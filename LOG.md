@@ -9804,6 +9804,9 @@ En la ice40 funciona muy bien, utilizando icebram. Pero no he hecho nada parecid
 
 ummmm... la cosa está complicada... no lo veo claro... Las instrucciones están más orientadas a los desarrolladores, para que aprendan el funcionamiento de la herramienta, más que para un usaurio final...
 
+Este es el repositorio oficial de la herramienta: https://github.com/chipsalliance/f4pga-xc7-bram-patch
+
+
 
 # TODO
 
