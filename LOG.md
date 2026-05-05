@@ -9342,6 +9342,12 @@ Info: 	            BUFGCTRL:     1/   32     3%
 Info: 	           SELMUX2_1:    75/25450     0%
 ```
 
+# Martes, 5-Mayo-2026
+
+## Ejemplo 64: Writeback
+
+Llegó el momento de la verdad, ¡La última etapa!
+
 
 🚧 TODO 🚧
 
