@@ -9390,7 +9390,7 @@ Esto genera el fichero `init.mem` que contiene el código máquina a cargar en l
 0000006F 
 ```
 
-También genera el fichero `test-01-ledon.dis` con el códgi desensamblado, así como las direcciones y las etiquetas usadas:
+También genera el fichero `test-01-ledon.dis` con el código desensamblado, así como las direcciones y las etiquetas usadas:
 
 ```asm
 SYMBOL TABLE:
