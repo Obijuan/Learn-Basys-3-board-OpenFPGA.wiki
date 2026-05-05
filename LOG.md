@@ -9350,7 +9350,7 @@ Llegó el momento de la verdad, ¡La última etapa!. La prueba la hacemos direct
 
 * **Fichero**: test-01-ledon.s
 
-```riscv
+```asm
 #-- Direccion de los LEDs
 .equ LEDS, 0x200000
 
@@ -9368,6 +9368,53 @@ __reset:
 inf: j inf
 ```
 
+Primero lo ensamblamos utilizando `./asm.sh test-01-ledon.s`
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/64-writeback$ ./asm.sh test-01-ledon.s
+
+• Ensamblando:
+/opt/riscv32i/lib/gcc/riscv32-unknown-elf/12.2.0/../../../../riscv32-unknown-elf/bin/ld: warning: test-01-ledon.elf has a LOAD segment with RWX permissions
+
+• Desensamblado: test-01-ledon.dis
+• Ejecutable binario: test-01-ledon.bin
+• Ejecutable verilog: test-01-ledon.mem
+
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/64-writeback$
+```
+Esto genera el fichero `init.mem` que contiene el código máquina a cargar en la memoria del RISC-V durante la síntesis:
+
+```text
+@00000000
+00200437 0000B2B7 AAA28293 00542023 
+0000006F 
+```
+
+También genera el fichero `test-01-ledon.dis` con el códgi desensamblado, así como las direcciones y las etiquetas usadas:
+
+```asm
+SYMBOL TABLE:
+00047000 l    d  .boot	00000000 .boot
+00040014 l    d  .rodata	00000000 .rodata
+00040014 l    d  .sbss	00000000 .sbss
+00040000 l    d  .reset	00000000 .reset
+00040000 l    d  .text	00000000 .text
+00040014 l    d  .data	00000000 .data
+00040014 l    d  .sdata	00000000 .sdata
+00040014 l    d  .bss	00000000 .bss
+00047000 l    d  .reserved	00000000 .reserved
+00000000 l    d  .riscv.attributes	00000000 .riscv.attributes
+00000000 l    df *ABS*	00000000 ccRfcjMJ.o
+00200000 l       *ABS*	00000000 LEDS
+00040010 l       .text	00000000 inf
+00047000 g       .boot	00000000 __boot_end
+00040000 g       *ABS*	00000000 __ram_start
+00040814 g       *ABS*	00000000 __global_pointer$
+00048000 g       *ABS*	00000000 __ram_end
+00040000 g       .text	00000000 __reset
+00047000 g       .boot	00000000 __boot_start
+00040000 g       *ABS*	00000000 __boot_load
+```
 
 🚧 TODO 🚧
 
