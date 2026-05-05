@@ -9813,8 +9813,8 @@ De momento lo dejo en standby... lo miraré más adelante. Voy a seguir pobrando
 Sigo con las pruebas software para validar el micro y encontrar/solucionar bugs
 
 * ✅test-04-stack.s --> La pila funciona. Ya se pueden hacer llamadas a subrutina multinivel
-* ✅test-05-seq1.s --> Secuencia básica de 8 bits (Leds 0 - 7)
-*  
+* ✅test-05-seq1.s --> Secuencia básica de 8 bits (Leds 7 - 0)
+* ✅test-06-seq2.s --> Secuencia básica de 16 bits (Leds 15 - 0)
 
 # TODO
 
