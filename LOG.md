@@ -9449,6 +9449,28 @@ Esta es la imagen de la VICTORIA!
 
 ¡¡¡Se ve el patrón 0xAAAA!!!
 
+En simulación también funciona.
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/64-writeback$ ./sim.sh 
+make: Entering directory '/home/obijuan/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/64-writeback/obj_dir'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/home/obijuan/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/64-writeback/obj_dir'
+
+
+Todos los tests pasados
+================================
+=========== EXITO! =============
+================================
+- top_tb.sv:85: Verilog $finish
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/64-writeback$
+```
+
+En la simulación podemos ver cómo el patrón **0xAAAA** aparece en los LEDs:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-05-img02-ledon-sim.png)  
+
+
 
 # TODO
 * Blinky
