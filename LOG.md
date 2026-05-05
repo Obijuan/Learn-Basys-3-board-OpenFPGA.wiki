@@ -9808,6 +9808,12 @@ Este es el repositorio oficial de la herramienta: https://github.com/chipsallian
 
 De momento lo dejo en standby... lo miraré más adelante. Voy a seguir pobrando ejemplos en ensamblador a la vieja usanza...
 
+## Ejemplo 65: Mas pruebas software
+
+Sigo con las pruebas software para validar el micro y encontrar/solucionar bugs
+
+* ✅test-04-stack.s --> La pila funciona. Ya se pueden hacer llamadas a subrutina multinivel
+
 
 # TODO
 
