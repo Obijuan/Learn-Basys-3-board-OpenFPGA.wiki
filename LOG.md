@@ -9445,7 +9445,7 @@ Se carga el diseño y .... LOS LEDS SE ENCIENDEN!!! ¡El RISC-V está ejecutando
 
 Esta es la imagen de la VICTORIA!
 
-
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-05-img01-ledon.png)  
 
 
 
