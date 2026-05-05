@@ -9350,7 +9350,7 @@ Llegó el momento de la verdad, ¡La última etapa!. La prueba la hacemos direct
 
 * **Fichero**: test-01-ledon.s
 
-```rv
+```s
 #-- Direccion de los LEDs
 .equ LEDS, 0x200000
 
