@@ -9796,7 +9796,7 @@ Pruebas que he realizado de momento:
 * ✅test-02-ledoff-delay.s: Encendido de un LED, pausa de 1 segundos aprox, y apagarlo de vuelta
 * ✅test-03-blinky.s: Parpadeo del LED0
 
-## Ejemplo 66: f4pga-xc7-bram-patch
+## f4pga-xc7-bram-patch
 
 Voy a intentar poner en marcha el programa **f4pga-xc7-bram-patch** que en principio permite insertar valores en las memorias bram de la FPGA directmente en el bitstream, sin tener que resintetizar cada vez. Es una forma mucho más rápido de hacer pruebas software
 
@@ -9806,6 +9806,7 @@ ummmm... la cosa está complicada... no lo veo claro... Las instrucciones están
 
 Este es el repositorio oficial de la herramienta: https://github.com/chipsalliance/f4pga-xc7-bram-patch
 
+De momento lo dejo en standby... lo miraré más adelante. Voy a seguir pobrando ejemplos en ensamblador a la vieja usanza...
 
 
 # TODO
