@@ -9816,6 +9816,8 @@ Sigo con las pruebas software para validar el micro y encontrar/solucionar bugs
 * ✅test-05-seq1.s --> Secuencia básica de 8 bits (Leds 7 - 0)
 * ✅test-06-seq2.s --> Secuencia básica de 16 bits (Leds 15 - 0)
 
+Estoy teniendo problemas con el ejemplo test-07-seq3.s. Está funcionando "a medias"... Parece que es un problema con la pila, pero no estoy seguro... Tengo la mosca detrás de la oreja con el tema de la frecuencia...
+
 # TODO
 
 
