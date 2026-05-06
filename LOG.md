@@ -9894,6 +9894,10 @@ endmodule
 * ✅test-07-seq3.s  -->  Dos leds desplazándose hacia la izquierda
 * ✅test-08-seq4.s --> 1 LED desplazándose hacia la izquierda
 
+# Miércoles, 6-Mayo-2026
+
+
+
 # TODO
 
 
