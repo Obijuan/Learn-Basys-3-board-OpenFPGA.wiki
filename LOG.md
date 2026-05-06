@@ -9900,7 +9900,7 @@ Sigo con la prueba de programas. Estoy ajustando los parámetros de ensamblado, 
 * ✅test-10-seq1.s --> Secuencia de 8 bits (Alhambra-II) portada a la Basys3 para probar
 * ✅test-11-seq2.s --> Secuencia de 8 bits (Alhambra-II) portada a la Basys3 para probar
 
-## Ejemplo 67: cpu1-32KB
+## Ejemplo 67: cpu1-16KB-25Mhz
 
 Vamos a subir la memoria a 32KB, para ir sobrados (es la que tiene el Hades-V). Pero la voy a ir subiendo poco a poco. Actualmente tenemos un tamaño de 11 bits: 2KB. Estos son los recursos empleados:
 
@@ -9942,6 +9942,8 @@ Info: Max frequency for clock     'clk_25Mhz': 54.55 MHz (PASS at 12.00 MHz)
 ```
 
 Sin embargo, cuando subo a 32KB... no consigo que funcione... qué raro... con 16KB sí que va...
+
+Entonces vamos a dejar de momento esta configuración: 16KB de memoria y 25Mhz de frecuencia. Voy a seguir haciendo experimentos de validación del software, con esta configuración
 
 # TODO
 
