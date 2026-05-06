@@ -9973,6 +9973,28 @@ Info: Max frequency for clock     'clk_25Mhz': 56.80 MHz (PASS at 12.00 MHz)
 
 En principio podría ir a 50Mhz, PERO como está un poco al límite, primero voy a validar el micro con la opción segura de 25Mhz, para estar 100% seguros que nunca se superará la frecuencia máxima
 
+He modificado el script del linker para indicar que el sistema tiene 16Kb. Esto me permitirá utilizar los símbolos definidos, y evitar tener números mágicos
+
+```
+MEMORY {
+    RAM (rwx) : ORIGIN = 0x40000, LENGTH = 16k
+}
+```
+
+Estos son algunos de los símbolos de interés que se han creado:
+
+```
+00040000 g       *ABS*	00000000 __ram_start
+00040000 g       .text	00000000 __reset
+00040000 g       *ABS*	00000000 __boot_load
+00040884 g       *ABS*	00000000 __global_pointer$
+00044000 g       *ABS*	00000000 __ram_end
+00043000 g       .boot	00000000 __boot_start
+00043000 g       .boot	00000000 __boot_end
+```
+
+
+
 
 # TODO
 
