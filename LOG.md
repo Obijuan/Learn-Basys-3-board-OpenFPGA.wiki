@@ -9934,6 +9934,14 @@ Info: 	            RAMB36E1:    32/   75    42%
 
 Sin embargo este último NO ha funcionado!!. La frecuencia sale de 51Mhz... sin embargo no se genera la secuencia en los leds... se queda muerto....
 
+En esta última síntesis he visto que la frecuencia era de 46MHZ!!!! Vaya... no queda más remedio que bajar a 25Mhz...
+En algunas síntesis sí que consigue más de 50Mhz:
+
+```
+Info: Max frequency for clock     'clk_25Mhz': 54.55 MHz (PASS at 12.00 MHz)
+```
+
+Sin embargo, cuando subo a 32KB... no consigo que funcione... qué raro... con 16KB sí que va...
 
 # TODO
 
