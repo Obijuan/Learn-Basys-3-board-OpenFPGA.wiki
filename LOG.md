@@ -9900,6 +9900,16 @@ Sigo con la prueba de programas. Estoy ajustando los parámetros de ensamblado, 
 * ✅test-10-seq1.s --> Secuencia de 8 bits (Alhambra-II) portada a la Basys3 para probar
 * ✅test-11-seq2.s --> Secuencia de 8 bits (Alhambra-II) portada a la Basys3 para probar
 
+## Ejemplo 67: cpu1-32KB
+
+Vamos a subir la memoria a 32KB, para ir sobrados (es la que tiene el Hades-V). Pero la voy a ir subiendo poco a poco. Actualmente tenemos un tamaño de 11 bits: 2KB. Estos son los recursos empleados:
+
+```
+Info: 	            RAMB36E1:     2/   75     2%
+```
+
+Ahora pasamos a un tamaño de 12 bits: 4KB:
+
 # TODO
 
 
