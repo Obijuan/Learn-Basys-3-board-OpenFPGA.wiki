@@ -9910,6 +9910,31 @@ Info: 	            RAMB36E1:     2/   75     2%
 
 Ahora pasamos a un tamaño de 12 bits: 4KB:
 
+```
+Info: 	            RAMB36E1:     4/   75     5%
+```
+
+Parece que los bloques de memoria son de 1KB. Vamos a seguir aumentando. Tamaño de bits: 13 (8KB):
+
+```
+Info: 	            RAMB36E1:     8/   75    10%
+```
+
+Un aumento más. Tamaño de 14 bits: 16KB. En principio nota incremento en el tiempo de sintetizado:
+
+```
+Info: 	            RAMB36E1:    16/   75    21%
+```
+
+Y hacemos el aumento final. Tamaño de 15 bits: 32KB!:
+
+```
+Info: 	            RAMB36E1:    32/   75    42%
+```
+
+Sin embargo este último NO ha funcionado!!. La frecuencia sale de 51Mhz... sin embargo no se genera la secuencia en los leds... se queda muerto....
+
+
 # TODO
 
 
