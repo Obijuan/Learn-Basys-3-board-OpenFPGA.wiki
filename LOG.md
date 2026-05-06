@@ -9993,8 +9993,19 @@ Estos son algunos de los símbolos de interés que se han creado:
 00043000 g       .boot	00000000 __boot_end
 ```
 
+He modificado el programa de referencia para inicializar la pila automáticamente a partir del símbolo `__ram_end`:
 
+```asm
+__reset:
 
+   #-- Inicializar la pila
+   la sp, __ram_end
+
+   #-- gp -> Direccion de los leds
+   li gp, LEDS
+   [...]
+```
+* ✅test-10-seq6.s --> 1 LED desplazándose hacia la izquierda
 
 # TODO
 
