@@ -9896,7 +9896,9 @@ endmodule
 
 # Miércoles, 6-Mayo-2026
 
-
+Sigo con la prueba de programas. Estoy ajustando los parámetros de ensamblado, pila, etc, a medida que voy probando
+* ✅test-10-seq1.s --> Secuencia de 8 bits (Alhambra-II) portada a la Basys3 para probar
+* ✅test-11-seq2.s --> Secuencia de 8 bits (Alhambra-II) portada a la Basys3 para probar
 
 # TODO
 
