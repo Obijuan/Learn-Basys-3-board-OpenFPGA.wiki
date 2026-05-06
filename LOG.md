@@ -9945,6 +9945,35 @@ Sin embargo, cuando subo a 32KB... no consigo que funcione... qué raro... con 1
 
 Entonces vamos a dejar de momento esta configuración: 16KB de memoria y 25Mhz de frecuencia. Voy a seguir haciendo experimentos de validación del software, con esta configuración
 
+Este es el ejemplo de prueba de referencia para probar el micro JADES-25MHZ-16KB
+
+* ✅test-09-seq5.s --> 1 LED desplazándose hacia la izquierda
+
+Estos son los recursos utilizados:
+
+```Info: Device utilisation:
+Info:             SLICE_LUTX:  7925/65200    12%
+Info:              SLICE_FFX:  2438/65200     3%
+Info:                 CARRY4:   204/ 8150     2%
+Info:             PSEUDO_GND:     1/18055     0%
+Info:             PSEUDO_VCC:     1/18055     0%
+Info:               RAMB36E1:    16/   75    21%
+Info:                    PAD:    52/  512    10%
+Info:           IOB33_OUTBUF:    29/  250    11%
+Info:         IOB33_INBUF_EN:    23/  250     9%
+Info:               BUFGCTRL:     2/   32     6%
+Info:              SELMUX2_1:   347/25450     1%
+```
+
+Y la máxima frecuencia a la que podría ir:
+
+```
+Info: Max frequency for clock     'clk_25Mhz': 56.80 MHz (PASS at 12.00 MHz)
+```
+
+En principio podría ir a 50Mhz, PERO como está un poco al límite, primero voy a validar el micro con la opción segura de 25Mhz, para estar 100% seguros que nunca se superará la frecuencia máxima
+
+
 # TODO
 
 
