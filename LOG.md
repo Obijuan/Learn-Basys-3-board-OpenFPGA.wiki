@@ -10060,7 +10060,10 @@ Vamos a poner en marcha la UART
 * ✅test-22-uart-putchar.s --> Envío de dos caracteres seguidos "AB"
 * ✅test-23-uart-putchar.s --> Envío de "HOLA", carácter a carácter
 * ✅test-27-rx-char.s --> Mostrar el carácter recibido en los LEDs
-* test-28-uart-echo.s --> Eco de todo lo recibido!
+* ✅test-28-uart-echo.s --> Eco de todo lo recibido!
+* ✅test-29-stdio.s --> Imprimesión de cadenas y eco
+
+Ya está validado el puerto serie. Funciona perfecto!!!
 
 # TODO
 
