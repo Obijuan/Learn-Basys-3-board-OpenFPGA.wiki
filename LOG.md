@@ -10138,6 +10138,8 @@ Disassembly of section .text:
 
 Lo sintetizamos y funciona perfecta. Se enciende el LED0. Esto lo hemos hecho muchas veces
 
+El siguiente paso es hacer esto mismo pero desde un fichero en .c. Primero incluyendo **DIRECTAMENTE** el ensamblador, y comprobando si todo funciona
+
 
 
 
