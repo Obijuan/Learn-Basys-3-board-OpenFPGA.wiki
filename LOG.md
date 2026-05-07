@@ -10297,6 +10297,12 @@ Lo sintetizamos y lo cargamos en la FPGA como siempre... El LED se enciende. Per
 
 ## Test 02-ledon.c
 
+Para escribir el ejemplo anterior en C puro, sin usar ensamblador, definimos un puntero cuyo valor es la dirección donde están los LEDs. Como el contenido de este puntero son 16 leds, sólo podemos almacenar un valor de 16 bits, por ello definimos el puntero de tipo `uint16_t`
+
+Al asignar un valor al puntero es obligatorio utilizar el cast `(uint16_t *)`
+
+Así queda el programa. Lo que se envía a los LEDs es el valor `0xAA`
+
 ```c
 //-- Acceso a los tipos estandares: uint8_t, uint16_t...
 #include <stdint.h>
@@ -10319,7 +10325,49 @@ void __reset() {
 }
 ```
 
+Así queda el fichero desensamblado:
 
+```asm
+./_build/c/02-ledon.elf:     file format elf32-littleriscv
+
+SYMBOL TABLE:
+00043000 l    d  .boot	00000000 .boot
+00040020 l    d  .rodata	00000000 .rodata
+00040020 l    d  .sbss	00000000 .sbss
+00040000 l    d  .reset	00000000 .reset
+00040000 l    d  .text	00000000 .text
+00040020 l    d  .data	00000000 .data
+00040020 l    d  .sdata	00000000 .sdata
+00040024 l    d  .bss	00000000 .bss
+00043000 l    d  .reserved	00000000 .reserved
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .riscv.attributes	00000000 .riscv.attributes
+00000000 l    df *ABS*	00000000 02-ledon.c
+00043000 g       .boot	00000000 __boot_end
+00040000 g       .sbss	00000000 __ram_start
+00040820 g       *ABS*	00000000 __global_pointer$
+00044000 g       .sbss	00000000 __ram_end
+00040000 g     F .text	00000020 __reset
+00043000 g       .boot	00000000 __boot_start
+00040000 g       *ABS*	00000000 __boot_load
+00040020 g     O .sbss	00000004 led
+
+
+
+Disassembly of section .text:
+
+00040000 <__reset>:
+   40000:	000407b7          	lui	a5,0x40
+   40004:	00200737          	lui	a4,0x200
+   40008:	02e7a023          	sw	a4,32(a5) # 40020 <led>
+   4000c:	000407b7          	lui	a5,0x40
+   40010:	0207a783          	lw	a5,32(a5) # 40020 <led>
+   40014:	0aa00713          	li	a4,170
+   40018:	00e79023          	sh	a4,0(a5)
+   4001c:	0000006f          	j	4001c <__reset+0x1c>
+```
+
+Compilar, sintetizar, cargar... y se observa el valor en los leds
 
 # TODO
 
