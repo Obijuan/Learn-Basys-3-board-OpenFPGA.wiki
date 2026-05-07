@@ -10564,6 +10564,98 @@ Fichero desensamblado:
    40048:	fb9ff06f          	j	40000 <__reset>
 ```
 
+## Test 07-seq2.c
+
+Refactorizamos el ejemplo anterior, para crear la función `delay()`. Para que funcione es necesario **inicializar la pila**. Es importante que la función `__reset` esté al comienzo, porque es la primera que se tiene que ejecutar
+
+* **Fichero**: 07-seq2.c
+
+```c
+//-- Acceso a los tipos estandares: uint8_t, uint16_t...
+#include <stdint.h>
+
+//-- Acceso a perifericos
+#include <peripherals.h>
+
+//-- Otras bibliotecas
+#include <delay.h>
+
+//-- Pausa para la secuencia
+#define PAUSA _500ms
+
+
+__attribute__((naked))
+void __reset() {
+    
+    //-- Inicializar la pila
+    asm("la sp, __ram_end");
+
+    //-- Secuencia infinita
+    while (1) {
+
+        //-- Mostrar valor en LEDs
+        LEDS = 0xAAAA;
+
+        delay(PAUSA);
+
+        //-- Valor 2 LEDs
+        LEDS = 0x5555;
+
+        delay(PAUSA);
+    }
+}
+
+//-- Dependencias
+#include <delay.c>
+```
+
+Este es el código desensamblado:
+
+```asm
+./_build/c/07-seq2.elf:     file format elf32-littleriscv
+
+00040000 <__reset>:
+   40000:	00004117          	auipc	sp,0x4
+   40004:	00010113          	mv	sp,sp
+   40008:	002007b7          	lui	a5,0x200
+   4000c:	ffffb737          	lui	a4,0xffffb
+   40010:	aaa70713          	addi	a4,a4,-1366 # ffffaaaa <__ram_end+0xfffb6aaa>
+   40014:	00e79023          	sh	a4,0(a5) # 200000 <__ram_end+0x1bc000>
+   40018:	001067b7          	lui	a5,0x106
+   4001c:	94278513          	addi	a0,a5,-1726 # 105942 <__ram_end+0xc1942>
+   40020:	00000097          	auipc	ra,0x0
+   40024:	02c080e7          	jalr	44(ra) # 4004c <delay>
+   40028:	002007b7          	lui	a5,0x200
+   4002c:	00005737          	lui	a4,0x5
+   40030:	55570713          	addi	a4,a4,1365 # 5555 <__reset-0x3aaab>
+   40034:	00e79023          	sh	a4,0(a5) # 200000 <__ram_end+0x1bc000>
+   40038:	001067b7          	lui	a5,0x106
+   4003c:	94278513          	addi	a0,a5,-1726 # 105942 <__ram_end+0xc1942>
+   40040:	00000097          	auipc	ra,0x0
+   40044:	00c080e7          	jalr	12(ra) # 4004c <delay>
+   40048:	fc1ff06f          	j	40008 <__reset+0x8>
+
+0004004c <delay>:
+   4004c:	fd010113          	addi	sp,sp,-48 # 43fd0 <__boot_end+0xfd0>
+   40050:	02812623          	sw	s0,44(sp)
+   40054:	03010413          	addi	s0,sp,48
+   40058:	fca42e23          	sw	a0,-36(s0)
+   4005c:	fe042623          	sw	zero,-20(s0)
+   40060:	0140006f          	j	40074 <delay+0x28>
+   40064:	00000013          	nop
+   40068:	fec42783          	lw	a5,-20(s0)
+   4006c:	00178793          	addi	a5,a5,1
+   40070:	fef42623          	sw	a5,-20(s0)
+   40074:	fec42703          	lw	a4,-20(s0)
+   40078:	fdc42783          	lw	a5,-36(s0)
+   4007c:	fef764e3          	bltu	a4,a5,40064 <delay+0x18>
+   40080:	00000013          	nop
+   40084:	00000013          	nop
+   40088:	02c12403          	lw	s0,44(sp)
+   4008c:	03010113          	addi	sp,sp,48
+   40090:	00008067          	ret
+```
+
 # TODO
 
 
