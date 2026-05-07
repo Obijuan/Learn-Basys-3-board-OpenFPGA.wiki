@@ -10010,11 +10010,16 @@ __reset:
 
 # Jueves, 7-Mayo-2026
 
+* ✅test-11-seq2.s --> Secuencia del led, más estructurado (ficheros .h, .s...)
+
+## 68-cpu-test
+
+
 
 
 # TODO
 
-* test-11-seq2
+
 
 
 
