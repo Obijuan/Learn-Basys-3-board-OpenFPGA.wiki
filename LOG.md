@@ -10044,6 +10044,7 @@ Sólo se han hecho los cambios necesarios para mostrar en los leds el error y la
 
 * ✅forwarding.s --> Programa de prueba original del HADES-V
 
+Ahora toca probar el programa de las traps... sin embargo este ha fallado en el test 3 en síntesis... (3 es lo que sale por los leds...)
 
 # TODO
 
