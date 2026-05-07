@@ -10014,7 +10014,29 @@ __reset:
 
 ## 68-cpu2-test
 
+He metido el módulo wishbone_test.sv para realizar la simulación completa y que salga el mensaje de que se pasan todos los tests, o que falle en caso contrario
 
+Antes de probar con todos los programas asm proporcionados en el curso del HADES-V, voy a empezar preparando los test. En este primer ejemplo se inicializa todo y se hace el primer test (que falla). Para que funcione en la síntesis, he metido un contador de errores. Si es mayor a 1, entonces hay un error y se saca por los LEDS el número de test que falla. Y si los pasa todos entonces sale una secuencia en los leds (led moviéndose hacia la izquierda)
+
+* ✅test-ops-1.s --> Puesta en marcha. Solo se prueba el test 1
+
+Esto es lo que se obtiene en simulación:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/68-cpu2-test$ ./sim.sh 
+make: Entering directory '/home/obijuan/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/68-cpu2-test/obj_dir'
+make: Nothing to be done for 'default'.
+make: Leaving directory '/home/obijuan/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/68-cpu2-test/obj_dir'
+(570000 ps) Test fail!
+- rtl/top_tb.sv:102: Verilog $finish
+
+All tests passed! (# Errors: 1 = initial test)
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!! TEST DONE !!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/68-cpu2-test$
+```
 
 
 # TODO
