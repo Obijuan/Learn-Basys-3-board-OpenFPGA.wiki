@@ -10037,6 +10037,12 @@ All tests passed! (# Errors: 1 = initial test)
 
 (apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/68-cpu2-test$
 ```
+* ✅test-ops-2.s --> Pruebas del programa ops (paso a paso)
+* ✅ops.s --> Programa de prueba original del HADES-V
+
+Sólo se han hecho los cambios necesarios para mostrar en los leds el error y la secuencia de éxito. Funciona tanto en síntesis como en simulación. Esto es ¡Un gran avance!!  Ya tengo la seguridad de que todas las instrucciones funcionan, así como las interrupciones mínimas...
+
+
 
 
 # TODO
