@@ -10065,11 +10065,11 @@ Vamos a poner en marcha la UART
 
 Ya está validado el puerto serie. Funciona perfecto!!!
 
-## 69-Bootloader!
+## 69-ledon.c
 
 Es el momento de poner en marcha el Bootloader. La diferencia con el HADES-V original es que tengo una memoria menor, de 16Kb en vez de 32Kb. Esto es algo que no tengo claro... no sé lo que está pasando, y lo tengo pendiente de investigar
 
-Antes de poner el bootloader en marcha hay que hacer programas en c, y comprobar que funcionan bien...
+Antes de poner el bootloader en marcha hay que hacer programas en c, y comprobar que funcionan bien... También hay que comprender bien qué flags de compilacion se están usando
 
 
 
