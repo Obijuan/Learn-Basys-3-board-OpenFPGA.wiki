@@ -10007,6 +10007,11 @@ __reset:
 ```
 * ✅test-10-seq6.s --> 1 LED desplazándose hacia la izquierda
 
+
+# Jueves, 7-Mayo-2026
+
+
+
 # TODO
 
 * test-11-seq2
