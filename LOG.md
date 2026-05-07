@@ -10056,6 +10056,8 @@ Listo! Ya funcionan todos los programas de test originales del HADES-V!
 
 Vamos a poner en marcha la UART
 
+* ✅test-21-uart-tx.s --> Transmisión del carácter 'A'
+
 # TODO
 
 
