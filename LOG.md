@@ -10012,7 +10012,7 @@ __reset:
 
 * ✅test-11-seq2.s --> Secuencia del led, más estructurado (ficheros .h, .s...)
 
-## 68-cpu-test
+## 68-cpu2-test
 
 
 
