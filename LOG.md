@@ -10140,6 +10140,7 @@ Lo sintetizamos y funciona perfecta. Se enciende el LED0. Esto lo hemos hecho mu
 
 El siguiente paso es hacer esto mismo pero desde un fichero en .c. Primero incluyendo **DIRECTAMENTE** el ensamblador, y comprobando si todo funciona
 
+El C nos obliga a meter el código en una función. Normalmente se mete en la función `main()`. Sin embargo nosotros lo queremos meter en el **punto de entrada** `__reset`
 
 
 
