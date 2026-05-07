@@ -10050,7 +10050,11 @@ OK. Chequeando el código en `mcu.sv` veo que la interrupción del temporizador 
 
 * ✅trap.s --> Programa de prueba original del HADES-V
 
+Listo! Ya funcionan todos los programas de test originales del HADES-V!
 
+## Puerto serie
+
+Vamos a poner en marcha la UART
 
 # TODO
 
