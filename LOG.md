@@ -10450,7 +10450,9 @@ void __reset() {
 }
 ```
 
-## Test 05-blinky
+## Test 05-delay
+
+
 
 /home/obijuan/Develop/HaDes-V/std/include/peripherals.h
 
