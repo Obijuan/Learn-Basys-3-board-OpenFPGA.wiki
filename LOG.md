@@ -10450,6 +10450,10 @@ void __reset() {
 }
 ```
 
+## Test 05-blinky
+
+/home/obijuan/Develop/HaDes-V/std/include/peripherals.h
+
 # TODO
 
 
