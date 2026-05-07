@@ -10426,7 +10426,29 @@ Disassembly of section .text:
    4000c:	0000006f          	j	4000c <__reset+0xc>
 ```
 
+## Test 04-ledon.c
 
+Y ya por fin tenemos la última versión. Definimos la constante LEDS para referirnos a los LEDs. Para escribir un valor en ellos sólo es necesario asignarle ese valor. Lo hacemos en dos partes para tener acceso directo a la dirección de los LEDS, por si nos interesase. O también como documentación
+
+* **Fichero**: 04-ledon.c
+
+```c
+//-- Acceso a los tipos estandares: uint8_t, uint16_t...
+#include <stdint.h>
+
+//-- PERIFERICO: LEDS
+#define LEDS_ADDR  ((volatile uint16_t*)0x00200000)
+#define LEDS       *LEDS_ADDR
+
+__attribute__((naked))
+void __reset() {
+    
+    //-- Mostrar valor en LEDs
+    LEDS = 0xAAAA;
+    
+    while(1);
+}
+```
 
 # TODO
 
