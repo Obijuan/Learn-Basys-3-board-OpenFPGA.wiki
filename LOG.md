@@ -10502,6 +10502,68 @@ Este es el ficheor desensamblado (sin las etiquetas):
    40030:	0000006f          	j	40030 <__reset+0x30>
 ```
 
+## Test 06-seq1.c
+
+Secuencia de dos valores en los LEDs
+
+* **Fichero**: 06-seq1.c
+
+```c
+//-- Acceso a los tipos estandares: uint8_t, uint16_t...
+#include <stdint.h>
+
+//-- Acceso a perifericos
+#include <peripherals.h>
+
+__attribute__((naked))
+void __reset() {
+    
+    //-- Secuencia infinita
+    while (1) {
+        //-- Mostrar valor 1 en LEDs
+        LEDS = 0xFF00;
+
+        //-- Pausa
+        for (uint32_t i=0; i<0x400000; i++) {
+            asm("nop");
+        }
+
+        //-- Valor 2 LEDs
+        LEDS = 0x00FF;
+
+        //-- Pausa
+        for (uint32_t i=0; i<0x400000; i++) {
+            asm("nop");
+        }
+    }
+}
+```
+
+Fichero desensamblado:
+
+```asm
+00040000 <__reset>:
+   40000:	002007b7          	lui	a5,0x200
+   40004:	f0000713          	li	a4,-256
+   40008:	00e79023          	sh	a4,0(a5) # 200000 <__ram_end+0x1bc000>
+   4000c:	00000093          	li	ra,0
+   40010:	00c0006f          	j	4001c <__reset+0x1c>
+   40014:	00000013          	nop
+   40018:	00108093          	addi	ra,ra,1
+   4001c:	004007b7          	lui	a5,0x400
+   40020:	fef0eae3          	bltu	ra,a5,40014 <__reset+0x14>
+   40024:	002007b7          	lui	a5,0x200
+   40028:	0ff00713          	li	a4,255
+   4002c:	00e79023          	sh	a4,0(a5) # 200000 <__ram_end+0x1bc000>
+   40030:	00000093          	li	ra,0
+   40034:	00c0006f          	j	40040 <__reset+0x40>
+   40038:	00000013          	nop
+   4003c:	00108093          	addi	ra,ra,1
+   40040:	004007b7          	lui	a5,0x400
+   40044:	fef0eae3          	bltu	ra,a5,40038 <__reset+0x38>
+   40048:	fb9ff06f          	j	40000 <__reset>
+```
+
 # TODO
 
 
