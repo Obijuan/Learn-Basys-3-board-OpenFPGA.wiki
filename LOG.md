@@ -10044,7 +10044,13 @@ Sólo se han hecho los cambios necesarios para mostrar en los leds el error y la
 
 * ✅forwarding.s --> Programa de prueba original del HADES-V
 
-Ahora toca probar el programa de las traps... sin embargo este ha fallado en el test 3 en síntesis... (3 es lo que sale por los leds...)
+Ahora toca probar el programa de las traps... sin embargo este ha fallado en el test 3 en síntesis... (3 es lo que sale por los leds...). Comprobando en el código veo que es la interrupción del temporizador. Lo compruebo en simulación y también falla.
+
+OK. Chequeando el código en `mcu.sv` veo que la interrupción del temporizador NO está conectada. Ahora en simulación funciona perfecto (pasa todos los tests de trap.s) y en síntesis también!
+
+* ✅trap.s --> Programa de prueba original del HADES-V
+
+
 
 # TODO
 
