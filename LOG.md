@@ -10369,6 +10369,65 @@ Disassembly of section .text:
 
 Compilar, sintetizar, cargar... y se observa el valor en los leds
 
+## Test 03-ledon.c
+
+Sin embargo, hay una forma **más compacta** de hacer lo mismo. Al fin y al cabo los LEDs están en una dirección CONSTANTE. Por ello NO es necesario crear una variable puntero, ya que su valor siempre va a ser el mismo. Podemos hacer lo mismo con simple asignación. Así queda la nueva versión:
+
+* **Fichero**: 03-ledon.c
+
+```c
+//-- Acceso a los tipos estandares: uint8_t, uint16_t...
+#include <stdint.h>
+
+__attribute__((naked))
+void __reset() {
+    
+    //-- Guardar el valor 0xFF en la dirección 0x00200000
+    *(uint16_t*)0x00200000 = 0xFF;
+    
+    while(1);
+}
+```
+
+El fichero desensamblado es **más compacto**:
+
+```asm
+./_build/c/03-ledon.elf:     file format elf32-littleriscv
+
+SYMBOL TABLE:
+00043000 l    d  .boot	00000000 .boot
+00040010 l    d  .rodata	00000000 .rodata
+00040010 l    d  .sbss	00000000 .sbss
+00040000 l    d  .reset	00000000 .reset
+00040000 l    d  .text	00000000 .text
+00040010 l    d  .data	00000000 .data
+00040010 l    d  .sdata	00000000 .sdata
+00040010 l    d  .bss	00000000 .bss
+00043000 l    d  .reserved	00000000 .reserved
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .riscv.attributes	00000000 .riscv.attributes
+00000000 l    df *ABS*	00000000 03-ledon.c
+00043000 g       .boot	00000000 __boot_end
+00040000 g       *ABS*	00000000 __ram_start
+00040810 g       *ABS*	00000000 __global_pointer$
+00044000 g       *ABS*	00000000 __ram_end
+00040000 g     F .text	00000010 __reset
+00043000 g       .boot	00000000 __boot_start
+00040000 g       *ABS*	00000000 __boot_load
+
+
+
+Disassembly of section .text:
+
+00040000 <__reset>:
+   40000:	002007b7          	lui	a5,0x200
+   40004:	0ff00713          	li	a4,255
+   40008:	00e79023          	sh	a4,0(a5) # 200000 <__ram_end+0x1bc000>
+   4000c:	0000006f          	j	4000c <__reset+0xc>
+```
+
+
+
 # TODO
 
 
