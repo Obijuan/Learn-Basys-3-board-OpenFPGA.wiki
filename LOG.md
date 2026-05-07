@@ -10074,7 +10074,7 @@ Antes de poner el bootloader en marcha hay que hacer programas en c, y comprobar
 Empezamos por el programa más simple posible: el `ledon.s`. Enciende el LED0 y se para:
 
 ```asm
-li s0, 0x00200000
+    li s0, 0x00200000
     li t0, 1
     sw t0, (s0)
     j .
