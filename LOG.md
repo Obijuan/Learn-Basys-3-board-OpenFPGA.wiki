@@ -10295,7 +10295,7 @@ Disassembly of section .text:
 
 Lo sintetizamos y lo cargamos en la FPGA como siempre... El LED se enciende. Pero ahora estamos sobre el COMPILADOR DE C!!!!
 
-## 02-ledon.c
+## Test 02-ledon.c
 
 ```c
 //-- Acceso a los tipos estandares: uint8_t, uint16_t...
