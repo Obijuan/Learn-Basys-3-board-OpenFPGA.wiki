@@ -10059,6 +10059,8 @@ Vamos a poner en marcha la UART
 * ✅test-21-uart-tx.s --> Transmisión del carácter 'A'
 * ✅test-22-uart-putchar.s --> Envío de dos caracteres seguidos "AB"
 * ✅test-23-uart-putchar.s --> Envío de "HOLA", carácter a carácter
+* ✅test-27-rx-char.s --> Mostrar el carácter recibido en los LEDs
+
 
 # TODO
 
