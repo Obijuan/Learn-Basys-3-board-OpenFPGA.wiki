@@ -10104,6 +10104,41 @@ El fichero `init.mem` es el mínimo posible:
 00200437 00100293 00542023 0000006F 
 ```
 
+El fichero desensamblado es:
+
+```asm
+SYMBOL TABLE:
+00043000 l    d  .boot	00000000 .boot
+00040010 l    d  .rodata	00000000 .rodata
+00040010 l    d  .sbss	00000000 .sbss
+00040000 l    d  .reset	00000000 .reset
+00040000 l    d  .text	00000000 .text
+00040010 l    d  .data	00000000 .data
+00040010 l    d  .sdata	00000000 .sdata
+00040010 l    d  .bss	00000000 .bss
+00043000 l    d  .reserved	00000000 .reserved
+00000000 l    d  .riscv.attributes	00000000 .riscv.attributes
+00000000 l    df *ABS*	00000000 ccDLOjnN.o
+00043000 g       .boot	00000000 __boot_end
+00040000 g       *ABS*	00000000 __ram_start
+00040810 g       *ABS*	00000000 __global_pointer$
+00044000 g       *ABS*	00000000 __ram_end
+00000000         *UND*	00000000 __reset
+00043000 g       .boot	00000000 __boot_start
+00040000 g       *ABS*	00000000 __boot_load
+
+Disassembly of section .text:
+
+00040000 <.text>:
+   40000:	00200437          	lui	s0,0x200
+   40004:	00100293          	li	t0,1
+   40008:	00542023          	sw	t0,0(s0) # 200000 <__ram_end+0x1bc000>
+   4000c:	0000006f          	j	4000c <__boot_load+0xc>
+```
+
+Lo sintetizamos y funciona perfecta. Se enciende el LED0. Esto lo hemos hecho muchas veces
+
+
 
 
 # TODO
