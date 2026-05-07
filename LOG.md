@@ -10042,7 +10042,7 @@ All tests passed! (# Errors: 1 = initial test)
 
 Sólo se han hecho los cambios necesarios para mostrar en los leds el error y la secuencia de éxito. Funciona tanto en síntesis como en simulación. Esto es ¡Un gran avance!!  Ya tengo la seguridad de que todas las instrucciones funcionan, así como las interrupciones mínimas...
 
-
+* ✅forwarding.s --> Programa de prueba original del HADES-V
 
 
 # TODO
