@@ -10140,7 +10140,160 @@ Lo sintetizamos y funciona perfecta. Se enciende el LED0. Esto lo hemos hecho mu
 
 El siguiente paso es hacer esto mismo pero desde un fichero en .c. Primero incluyendo **DIRECTAMENTE** el ensamblador, y comprobando si todo funciona
 
-El C nos obliga a meter el código en una función. Normalmente se mete en la función `main()`. Sin embargo nosotros lo queremos meter en el **punto de entrada** `__reset`
+El C nos obliga a meter el código en una función. Normalmente se mete en la función `main()`. Sin embargo nosotros lo queremos meter en el **punto de entrada** `__reset`, que esta definido en el script del linker (precisamente como punto de entrada)
+
+Por ello, creamos la función C `void __reset()`. Ahí es donde metemos todo el código. Pero hay otro problema. El compilador de C, al crear una función, mete código al principio, y código al final (para gestionar la pila, acceder a parámetros, retornar de la función, etc... En nuestro caso NO queremos que eso ocurra. Queremos poner **ensamblador crudo**, sin más...
+
+Esto se soluciona poniendo este prefijo a la función: `__attribute__((naked))`. Creamos una función **desnuda**. Es decir, sólo tiene la etiqueta de su punto de entrada, y nada más...
+
+Desde C podemos escribir instrucciones en ensamblador usando la instrucción especial **asm()**. El compilador lee lo que se le pasa a esa función, y lo mete directamente al ensamblador, sin modificar nada
+
+Así, la función para encender un LED desde C, usando ensamblador es:
+
+* **Fichero**: 01-ledon.c
+
+```c
+__attribute__((naked))
+void __reset() {
+    
+    //-- Encender un led en ensamblador
+    asm("li s0, 0x00200000");
+    asm("li t0, 1");
+    asm("sw t0, (s0)");
+    asm("j .");
+}
+``` 
+
+Lo compilamos igual que los ficheros en ensamblador. He creado el scritp `c.sh`:
+
+```bash
+#!/usr/bin/env bash
+
+#-- Colores
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+BLUE='\033[0;34m'
+RESET='\033[0m'  #-- Color por defecto
+
+#-- Herramientas
+BIN="/opt/riscv32i/bin"
+GCC=$BIN"/riscv32-unknown-elf-gcc"
+OBJDUMP=$BIN"/riscv32-unknown-elf-objdump"
+OBJCOPY=$BIN"/riscv32-unknown-elf-objcopy"
+
+#-- Directorio de construccion
+BUILD="./_build"
+
+#-- Directorio fuente asm
+ASM="asm"
+
+#-- Directorio fuente en c
+C="c"
+
+#-- Crear directorio de construccion, si no lo está ya
+mkdir -p $BUILD
+
+#-- Crear directorio de construccion, si no lo está ya
+mkdir -p $BUILD/$ASM
+mkdir -p $BUILD/$C
+
+if [ -z "$1" ]; then
+    echo "Uso: $0 fichero"
+    echo "Ejemplo: $0 test-synth-01-decode"
+    echo ""
+    exit 1
+fi
+
+#-- Nombre del fichero a ensamblar, sin extension
+NAME=$1
+NAME="${NAME%.*}" #-- Quitar extension
+
+#-- Ensamblado
+echo -e $BLUE"\n• Ensamblando:"$RESET
+$GCC -nostdlib -nostartfiles -mno-relax \
+     -T $ASM/hades-v.ld \
+     -I$ASM \
+     -o $BUILD/$NAME.elf $NAME.c
+
+if [ $? -ne 0 ]; then
+    echo -e $RED"> Abortando...\n"$RESET
+    exit 1
+fi
+
+#-- Desensamblado
+echo ""
+echo -e $BLUE"• Desensamblado: ${RESET}"$BUILD/$NAME.dis
+$OBJDUMP -d -r -t -S $BUILD/$NAME.elf > $BUILD/$NAME.dis
+
+#-- Fichero ejecutable en binario
+echo -e $BLUE"• Ejecutable binario: ${RESET}"$BUILD/$NAME.bin
+$OBJCOPY -O binary $BUILD/$NAME.elf $BUILD/$NAME.bin
+
+#-- Fichero ejecutable para integrar en la memoria
+#-- del diseño en verilog
+echo -e $BLUE"• Ejecutable verilog: ${RESET}"$BUILD/$NAME.mem
+$OBJCOPY -I binary -O verilog --verilog-data-width 4 \
+  --reverse-bytes=4 $BUILD/$NAME.bin $BUILD/$NAME.mem
+
+#-- Es el nuevo init.mem
+mv $BUILD/$NAME.mem init.mem
+echo -e $BLUE"• Generado: ${RESET}init.mem"
+echo ""
+```
+
+Lo compilamos así:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/69-ledon.c$ ./c.sh c/01-ledon.c 
+
+• Ensamblando:
+/opt/riscv32i/lib/gcc/riscv32-unknown-elf/12.2.0/../../../../riscv32-unknown-elf/bin/ld: warning: ./_build/c/01-ledon.elf has a LOAD segment with RWX permissions
+
+• Desensamblado: ./_build/c/01-ledon.dis
+• Ejecutable binario: ./_build/c/01-ledon.bin
+• Ejecutable verilog: ./_build/c/01-ledon.mem
+• Generado: init.mem
+
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/69-ledon.c$
+```
+
+Este es el fichero desensamblado que genera:
+
+```asm
+./_build/c/01-ledon.elf:     file format elf32-littleriscv
+
+SYMBOL TABLE:
+00043000 l    d  .boot	00000000 .boot
+00040014 l    d  .rodata	00000000 .rodata
+00040014 l    d  .sbss	00000000 .sbss
+00040000 l    d  .reset	00000000 .reset
+00040000 l    d  .text	00000000 .text
+00040014 l    d  .data	00000000 .data
+00040014 l    d  .sdata	00000000 .sdata
+00040014 l    d  .bss	00000000 .bss
+00043000 l    d  .reserved	00000000 .reserved
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .riscv.attributes	00000000 .riscv.attributes
+00000000 l    df *ABS*	00000000 01-ledon.c
+00043000 g       .boot	00000000 __boot_end
+00040000 g       *ABS*	00000000 __ram_start
+00040814 g       *ABS*	00000000 __global_pointer$
+00044000 g       *ABS*	00000000 __ram_end
+00040000 g     F .text	00000014 __reset
+00043000 g       .boot	00000000 __boot_start
+00040000 g       *ABS*	00000000 __boot_load
+
+Disassembly of section .text:
+
+00040000 <__reset>:
+   40000:	00200437          	lui	s0,0x200
+   40004:	00100293          	li	t0,1
+   40008:	00542023          	sw	t0,0(s0) # 200000 <__ram_end+0x1bc000>
+   4000c:	0000006f          	j	4000c <__reset+0xc>
+   40010:	00000013          	nop
+```
+
+Lo sintetizamos y lo cargamos en la FPGA como siempre... El LED se enciende. Pero ahora estamos sobre el COMPILADOR DE C!!!!
 
 
 
