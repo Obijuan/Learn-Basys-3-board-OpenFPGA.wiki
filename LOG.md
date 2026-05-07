@@ -10071,6 +10071,39 @@ Es el momento de poner en marcha el Bootloader. La diferencia con el HADES-V ori
 
 Antes de poner el bootloader en marcha hay que hacer programas en c, y comprobar que funcionan bien... También hay que comprender bien qué flags de compilacion se están usando
 
+Empezamos por el programa más simple posible: el `ledon.s`. Enciende el LED0 y se para:
+
+```asm
+li s0, 0x00200000
+    li t0, 1
+    sw t0, (s0)
+    j .
+```
+
+Lo ensamblamos como ya sabemos. Aparecen warnings. Uno es porque no se ha definido el símbolo de entrada __reset, y por tanto se asume que el punto de entrada es la primera dirección
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/69-ledon.c$ ./asm.sh asm/ledon.s 
+
+• Ensamblando:
+/opt/riscv32i/lib/gcc/riscv32-unknown-elf/12.2.0/../../../../riscv32-unknown-elf/bin/ld: warning: cannot find entry symbol __reset; defaulting to 0000000000040000
+/opt/riscv32i/lib/gcc/riscv32-unknown-elf/12.2.0/../../../../riscv32-unknown-elf/bin/ld: warning: ./_build/asm/ledon.elf has a LOAD segment with RWX permissions
+
+• Desensamblado: ./_build/asm/ledon.dis
+• Ejecutable binario: ./_build/asm/ledon.bin
+• Ejecutable verilog: ./_build/asm/ledon.mem
+• Generado: init.mem
+
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/69-ledon.c$ 
+```
+
+El fichero `init.mem` es el mínimo posible:
+
+```
+@00000000
+00200437 00100293 00542023 0000006F 
+```
+
 
 
 # TODO
