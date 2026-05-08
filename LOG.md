@@ -11087,6 +11087,8 @@ Y el LED0 estará encendido. El proceso es muy muy rápido!!!
 
 Ahora que ya tengo el bootloader al 100%, voy a hacer ejemplos de programación, tanto en ensamblador como en C para poner en marcha todos los recursos. Aprovecharé para hacer bibliotecas para todos ellos, que se linkarán para generar el ejecutable
 
+* ✅01-ledon.s: Encender el LED0
+* ✅02-led-value16.s: Enviar un valor de 16 bits a los LEDs, para verlo en binario
 
 # TODO
 
