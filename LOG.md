@@ -11083,6 +11083,9 @@ INFO: Programmed device successfully!
 
 Y el LED0 estará encendido. El proceso es muy muy rápido!!!
 
+## 70-Bootloader
+
+Ahora que ya tengo el bootloader al 100%, voy a hacer ejemplos de programación, tanto en ensamblador como en C para poner en marcha todos los recursos. Aprovecharé para hacer bibliotecas para todos ellos, que se linkarán para generar el ejecutable
 
 
 # TODO
