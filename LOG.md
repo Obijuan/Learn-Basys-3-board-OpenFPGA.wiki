@@ -10968,6 +10968,10 @@ void __copy_bootloader() {
 }
 ```
 
+La función **__booloader()**, que ya se encuentra en la zona alta de la RAM, está en el fichero `boot_internals.c`. En este fichero es donde se encuentra el bootloader propiamente dicho, junto con todas sus funciones auxiliares (acceso a la uart, etc...). Este código el linker script lo sitúa en el segmento `.boot`. Pero OJO! en el fichero `init.mem` su código máquina está en las posiciones del principio, PERO el linker sabe que luego estará en la parte alta de la RAM, por lo que TODOS SUS SIMBOLOS se han calculado con esa dirección
+
+
+
 # TODO
 
 
