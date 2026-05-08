@@ -10884,7 +10884,29 @@ void __reset() {
 
 Voy a ir poco a poco entendiendo el bootloader. Las rutinas ya más o menos las entiendo. Ahora quiero comprender bien cómo funciona el script de linkado, y cómo los diferentes ficheros se combinan para generar el bootloader
 
+El fichero donde está la función principal **main** es `bootloader.c`:
 
+```c
+/* Copyright (c) 2024 Tobias Scheipel, David Beikircher, Florian Riedl
+ * Embedded Architectures & Systems Group, Graz University of Technology
+ * SPDX-License-Identifier: MIT
+ * ---------------------------------------------------------------------
+ * File: bootloader.c
+ */
+
+// ------------------------------------------------------------------------------------------------
+// |                                                                                              |
+// | Bootloader wrapper function.                                                                 |
+// |                                                                                              |
+// ------------------------------------------------------------------------------------------------
+#include <boot.h>
+
+void main() {
+    run_bootloader();
+}
+```
+
+Lo único que hace es llamar a la función `run_bootloader()`
 
 # TODO
 
