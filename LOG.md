@@ -11090,6 +11090,8 @@ Ahora que ya tengo el bootloader al 100%, voy a hacer ejemplos de programación,
 * ✅01-ledon.s: Encender el LED0
 * ✅02-led-value16.s: Enviar un valor de 16 bits a los LEDs, para verlo en binario
 * ✅03-led-delay.s: Rutina de delay. Mostrar un valor, hacer pausa, mostrar otro y terminar
+* ✅04-blinky.s: LED parpadeante
+
 
 # TODO
 
