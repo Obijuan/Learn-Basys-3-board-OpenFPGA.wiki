@@ -11098,7 +11098,19 @@ Ahora que ya tengo el bootloader al 100%, voy a hacer ejemplos de programación,
 
 * Tiny asm/disasm: https://ret.futo.org/riscv/
 
-
+* Meter antirrebotes a todos los pulsadores
+* Programa: Estado de un pulsador en LED
+* Programa: Mostrar todos los pulsadores en LEDs
+* Toggle buttons en leds
+* Desplazamiento de la particula a izquierda y derecha con los pulsadores
+* Test de los displays de 7 segmentos
+* Switches
+* UART
+* stdio
+* Timer
+* Interrupciones
+* Traps
+* VGA!!
 
 
 
