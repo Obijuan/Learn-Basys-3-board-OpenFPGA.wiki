@@ -11096,7 +11096,6 @@ Ahora que ya tengo el bootloader al 100%, voy a hacer ejemplos de programación,
 # TODO
 
 * Tiny asm/disasm: https://ret.futo.org/riscv/
-* Blinky
 * seq1
 * seq2
 
