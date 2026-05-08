@@ -10878,6 +10878,13 @@ void __reset() {
 #include <uart.c>
 ```
 
+# Viernes, 9-Mayo-2026
+
+## Test: 12-bootloader.c
+
+Voy a ir poco a poco entendiendo el bootloader. Las rutinas ya más o menos las entiendo. Ahora quiero comprender bien cómo funciona el script de linkado, y cómo los diferentes ficheros se combinan para generar el bootloader
+
+
 
 # TODO
 
