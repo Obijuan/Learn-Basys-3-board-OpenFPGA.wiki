@@ -11033,6 +11033,57 @@ El proceso de arranque es el siguiente. El linke script sitúa en la dirección 
 
 Todo esto se puede simplificar, sin duda, pero de momento lo dejamos así
 
+¡¡YA ESTÁ EL BOOTLOADER FUNCIONANDO!!!
+
+Resumo el proceso para ponerlo en marcha:
+
+1. Compilamos el bootloader con el script `./boot.sh`. Esto genera el fichero init.mem
+2. Sintetizamos el micro con el bootloader: `./build.sh`
+3. Lo cargamos en la FPGA: `./upload.sh`
+4. Lo dejamos permanente en la flash: `./upload-flash.sh`
+
+Una vez que arranca el bootloader, aparece el siguiente mensaje en la consola:
+
+```
+INFO: Bootloader started! 
+INFO: Ready to receive .hex file...
+```
+
+Vamos a probar a cargar el primer ejemplo: 01-ledon.c. Primero lo compilamos con: `./c.sh c/01-ledon.c`
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/69-ledon.c$ ./c.sh c/01-ledon.c 
+
+• Ensamblando:
+/opt/riscv32i/lib/gcc/riscv32-unknown-elf/12.2.0/../../../../riscv32-unknown-elf/bin/ld: warning: ./_build/c/01-ledon.elf has a LOAD segment with RWX permissions
+
+• Desensamblado: ./_build/c/01-ledon.dis
+• Ejecutable binario: ./_build/c/01-ledon.bin
+• Ejecutable HEX: ./_build/c/01-ledon.hex
+• Ejecutable verilog: ./_build/c/01-ledon.mem
+• Generado: init.mem
+
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/69-ledon.c$
+``` 
+
+Lo podemos cargar en la memoria redireccionándolo directamente hacia el puerto serie:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/69-ledon.c$ cat _build/c/01-ledon.hex > /dev/ttyUSB1
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/69-ledon.c$ 
+```
+
+En la consola veremos este mensaje:
+
+```
+INFO: Bootloader started! 
+INFO: Ready to receive .hex file...
+INFO: Programmed device successfully!
+```
+
+Y el LED0 estará encendido. El proceso es muy muy rápido!!!
+
+
 
 # TODO
 
