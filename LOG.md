@@ -10970,6 +10970,68 @@ void __copy_bootloader() {
 
 La función **__booloader()**, que ya se encuentra en la zona alta de la RAM, está en el fichero `boot_internals.c`. En este fichero es donde se encuentra el bootloader propiamente dicho, junto con todas sus funciones auxiliares (acceso a la uart, etc...). Este código el linker script lo sitúa en el segmento `.boot`. Pero OJO! en el fichero `init.mem` su código máquina está en las posiciones del principio, PERO el linker sabe que luego estará en la parte alta de la RAM, por lo que TODOS SUS SIMBOLOS se han calculado con esa dirección
 
+Otro fichero importante es el `start.c`
+
+```c
+/* Copyright (c) 2024 Tobias Scheipel, David Beikircher, Florian Riedl
+ * Embedded Architectures & Systems Group, Graz University of Technology
+ * SPDX-License-Identifier: MIT
+ * ---------------------------------------------------------------------
+ * File: start.c
+ */
+
+
+
+#include "peripherals.h"
+
+// ------------------------------------------------------------------------------------------------
+// | Forward declaration of the main fucntion.                                                    |
+// | The user program will define this.                                                           |
+// ------------------------------------------------------------------------------------------------
+int main();
+
+// ------------------------------------------------------------------------------------------------
+// | The actual reset vector and the first code that is executed.                                 |
+// | This function must be raw assembly.                                                          |
+// ------------------------------------------------------------------------------------------------
+__attribute__((naked))
+void __reset() {
+    // Disable pointer relaxation since the global pointer isn't set up
+    asm(".option push");
+    asm(".option norelax");
+
+    // Initialize the global pointer and re-enable pointer relaxation
+    asm("la gp, __global_pointer$");
+    asm(".option pop");
+
+    // Initialize stack pointer
+    asm("la sp, __ram_end");
+
+    // Jump to c code
+    asm("j __start");
+}
+
+// ------------------------------------------------------------------------------------------------
+// |                                             Start                                            |
+// ------------------------------------------------------------------------------------------------
+void __start() {
+    // TODO: Initialize everything, e.g. clear data/bss
+    main();
+
+    // Signal halt via test register
+    *TEST_ADDRESS = 2;
+
+    // Loop forever
+    while (1);
+}
+```
+Este es común para cualquier programa en C. Lo que hace es inicializar el puntero de pila (sp) y el global pointer (gp). Luego salta a la función `_start`. Esta es la que llama a `main` y luego se mete en un bucle infinito (por si main() retornase)
+
+El proceso de arranque es el siguiente. El linke script sitúa en la dirección inicial de la RAM la función `__reset` (y se especifica que esta es el punto de entrada). Configura pila y gp, y salta a `_start`, que se encarga de llamar a main. Esto es así para cualquier programa c que hagamos
+
+* Arranque --> __reset() --->  _start()  ---> main() ---> run_bootloader() --> __copy_bootloader() --> __bootloader()
+
+Todo esto se puede simplificar, sin duda, pero de momento lo dejamos así
 
 
 # TODO
