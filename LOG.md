@@ -11092,11 +11092,12 @@ Ahora que ya tengo el bootloader al 100%, voy a hacer ejemplos de programación,
 * ✅03-led-delay.s: Rutina de delay. Mostrar un valor, hacer pausa, mostrar otro y terminar
 * ✅04-blinky.s: LED parpadeante
 * ✅05-seq1.s: Secuencia de dos estados
+* ✅06-seq2.s: Secuencia formada mediante desplazamiento a la izquierda de un valor
 
 # TODO
 
 * Tiny asm/disasm: https://ret.futo.org/riscv/
-* seq2
+
 
 
 
