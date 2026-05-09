@@ -11094,9 +11094,11 @@ Ahora que ya tengo el bootloader al 100%, voy a hacer ejemplos de programación,
 * ✅05-seq1.s: Secuencia de dos estados
 * ✅06-seq2.s: Secuencia formada mediante desplazamiento a la izquierda de un valor
 
-# TODO
+# Sábado, 9-Mayo-2026
 
-* Tiny asm/disasm: https://ret.futo.org/riscv/
+
+
+# TODO
 
 * Meter antirrebotes a todos los pulsadores
 * Programa: Estado de un pulsador en LED
@@ -11112,6 +11114,8 @@ Ahora que ya tengo el bootloader al 100%, voy a hacer ejemplos de programación,
 * Traps
 * VGA!!
 
+Otros:
+* Tiny asm/disasm: https://ret.futo.org/riscv/
 
 
 
