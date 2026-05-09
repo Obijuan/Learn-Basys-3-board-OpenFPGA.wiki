@@ -11096,13 +11096,13 @@ Ahora que ya tengo el bootloader al 100%, voy a hacer ejemplos de programación,
 
 # Sábado, 9-Mayo-2026
 
+Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootloader
+
+* ✅07-buttons-leds.s: Mostrar el estado de los pulsadores en los LEDs
 
 
 # TODO
 
-* Meter antirrebotes a todos los pulsadores
-* Programa: Estado de un pulsador en LED
-* Programa: Mostrar todos los pulsadores en LEDs
 * Toggle buttons en leds
 * Desplazamiento de la particula a izquierda y derecha con los pulsadores
 * Test de los displays de 7 segmentos
