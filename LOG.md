@@ -11099,11 +11099,10 @@ Ahora que ya tengo el bootloader al 100%, voy a hacer ejemplos de programación,
 Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootloader
 
 * ✅07-buttons-leds.s: Mostrar el estado de los pulsadores en los LEDs
-
+* ✅08-toggle-buttons-leds.s: Mostrar los pulsadores de cambio en los LEDs
 
 # TODO
 
-* Toggle buttons en leds
 * Desplazamiento de la particula a izquierda y derecha con los pulsadores
 * Test de los displays de 7 segmentos
 * Switches
