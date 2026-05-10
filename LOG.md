@@ -11101,6 +11101,10 @@ Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootlo
 * ✅07-buttons-leds.s: Mostrar el estado de los pulsadores en los LEDs
 * ✅08-toggle-buttons-leds.s: Mostrar los pulsadores de cambio en los LEDs
 
+# Domingo, 10-Mayo-2026
+
+TODO
+
 # TODO
 
 * Desplazamiento de la particula a izquierda y derecha con los pulsadores
