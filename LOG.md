@@ -11103,6 +11103,8 @@ Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootlo
 
 # Domingo, 10-Mayo-2026
 
+* ✅09-led-left-right-btn.s: Mover el led a izquierda y derecha con los pulsadores LEFT y RIGHT
+
 TODO
 
 # TODO
