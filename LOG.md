@@ -11109,7 +11109,6 @@ TODO
 
 # TODO
 
-* Desplazamiento de la particula a izquierda y derecha con los pulsadores
 * Test de los displays de 7 segmentos
 * Switches
 * UART
