@@ -11113,7 +11113,6 @@ TODO
 
 # TODO
 
-* memory-navigation -> Mostrar en los 7 seg. la posicion de memoria actual
 * Switches
 * UART
 * stdio
