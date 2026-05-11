@@ -11114,10 +11114,10 @@ Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootlo
 
 # TODO
 
+* Mandelbrot en ensamblador!!!!!
 * Timer
 * Interrupciones
 * Traps
-* Mandelbrot en ensamblador!!!!!
 * Ejemplos en C!
 * VGA!!
 
