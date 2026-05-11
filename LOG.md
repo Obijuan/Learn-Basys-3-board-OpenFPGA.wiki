@@ -11114,10 +11114,9 @@ Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootlo
 * ✅15-mandelbrot.s: Dibujar el conjunto de mandelbrot en la consola
 
 # TODO
-
+* Traps
 * Timer
 * Interrupciones
-* Traps
 * Ejemplos en C!
 * VGA!!
 
