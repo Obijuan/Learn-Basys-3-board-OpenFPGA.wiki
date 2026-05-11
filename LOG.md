@@ -11105,11 +11105,13 @@ Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootlo
 
 * ✅09-led-left-right-btn.s: Mover el led a izquierda y derecha con los pulsadores LEFT y RIGHT
 
+# Lunes, 11-Mayo-2026
+
 TODO
 
 # TODO
 
-* Test de los displays de 7 segmentos
+* memory-navigation -> Mostrar en los 7 seg. la posicion de memoria actual
 * Switches
 * UART
 * stdio
