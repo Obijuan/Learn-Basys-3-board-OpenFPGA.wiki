@@ -11113,12 +11113,14 @@ TODO
 
 # TODO
 
-* Switches
-* UART
-* stdio
+* switches-leds-7seg: Mostrar los switches en los leds y el display 7 segm
+* UART: putchar, getchar ---> Programa del eco
+* stdio: puts()
 * Timer
 * Interrupciones
 * Traps
+* Mandelbrot en ensamblador!!!!!
+* Ejemplos en C!
 * VGA!!
 
 Otros:
