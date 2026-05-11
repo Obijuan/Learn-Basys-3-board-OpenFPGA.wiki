@@ -11107,6 +11107,8 @@ Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootlo
 
 # Lunes, 11-Mayo-2026
 
+* ✅11-memory-navigator.s: Mostrar el contenido de la memoria en el display de 7 segmentos
+
 TODO
 
 # TODO
