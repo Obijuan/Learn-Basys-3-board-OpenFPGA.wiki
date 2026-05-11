@@ -11110,10 +11110,10 @@ Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootlo
 * ✅11-memory-navigator.s: Mostrar el contenido de la memoria en el display de 7 segmentos
 * ✅12-switches-leds-disp7.s: Mostrar los switches en los leds y en el display de 7 segmentos
 * ✅13-serial-eco.s: Hacer eco de todo lo recibido por el puerto serie
+* ✅14-ansi.s: Borrar la pantalla e imprimir mensajes en diferentes colores
 
 # TODO
 
-* ANSI
 * Timer
 * Interrupciones
 * Traps
