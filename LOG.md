@@ -11112,8 +11112,11 @@ Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootlo
 * ✅13-serial-eco.s: Hacer eco de todo lo recibido por el puerto serie
 * ✅14-ansi.s: Borrar la pantalla e imprimir mensajes en diferentes colores
 * ✅15-mandelbrot.s: Dibujar el conjunto de mandelbrot en la consola
+* ✅16-timer-chrono.s: Cronómetro usando el timer: decimas, segundos y minutos
+
 
 # TODO
+
 * Traps
 * Timer
 * Interrupciones
