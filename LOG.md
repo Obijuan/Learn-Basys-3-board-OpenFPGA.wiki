@@ -11118,7 +11118,6 @@ Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootlo
 # TODO
 
 * Traps
-* Timer
 * Interrupciones
 * Ejemplos en C!
 * VGA!!
