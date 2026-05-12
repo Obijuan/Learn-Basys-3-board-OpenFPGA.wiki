@@ -11138,8 +11138,6 @@ Empezamos a preparar los programa definitivos en C:
 * 14-ansi.c: Borrar la pantalla e imprimir mensajes en diferentes colores
 * 15-mandelbrot.c: Dibujar el conjunto de mandelbrot en la consola
 * 16-timer-chrono.c: Cronómetro usando el timer: decimas, segundos y minutos
-
-
 * VGA!!
 
 Otros:
