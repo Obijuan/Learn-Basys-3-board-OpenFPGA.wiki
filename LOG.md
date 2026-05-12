@@ -11114,10 +11114,12 @@ Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootlo
 * ✅15-mandelbrot.s: Dibujar el conjunto de mandelbrot en la consola
 * ✅16-timer-chrono.s: Cronómetro usando el timer: decimas, segundos y minutos
 
+# Martes, 12-Mayo-2026
+
+* ✅17-traps_monitor.s: Monitorizar TODAS las traps: excepciones e interrupciones
 
 # TODO
 
-* Traps
 * Interrupciones
 * Ejemplos en C!
 * VGA!!
