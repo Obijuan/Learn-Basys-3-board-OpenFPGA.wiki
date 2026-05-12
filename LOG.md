@@ -11121,11 +11121,11 @@ Sigo con los ejemplos de prueba en ensamblador, que se cargan mediante el Bootlo
 Empezamos a preparar los programa definitivos en C:
 
 * ✅01-ledon.c: Encender un LED
+* ✅02-led-value16.c: Enviar un valor de 16 bits a los LEDs, para verlo en binario
+* ✅03-led-delay.c: Rutina de delay. Mostrar un valor, hacer pausa, mostrar otro y terminar
 
 # TODO
 
-* 02-led-value16.c: Enviar un valor de 16 bits a los LEDs, para verlo en binario
-* 03-led-delay.c: Rutina de delay. Mostrar un valor, hacer pausa, mostrar otro y terminar
 * 04-blinky.c: LED parpadeante
 * 05-seq1.c: Secuencia de dos estados
 * 06-seq2.c: Secuencia formada mediante desplazamiento a la izquierda de un valor
