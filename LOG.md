@@ -11124,10 +11124,10 @@ Empezamos a preparar los programa definitivos en C:
 * ✅02-led-value16.c: Enviar un valor de 16 bits a los LEDs, para verlo en binario
 * ✅03-led-delay.c: Rutina de delay. Mostrar un valor, hacer pausa, mostrar otro y terminar
 * ✅04-blinky.c: LED parpadeante
+* ✅05-seq1.c: Secuencia de dos estados
 
 # TODO
 
-* 05-seq1.c: Secuencia de dos estados
 * 06-seq2.c: Secuencia formada mediante desplazamiento a la izquierda de un valor
 * 07-buttons-leds.c: Mostrar el estado de los pulsadores en los LEDs
 * 08-toggle-buttons-leds.c: Mostrar los pulsadores de cambio en los LEDs
