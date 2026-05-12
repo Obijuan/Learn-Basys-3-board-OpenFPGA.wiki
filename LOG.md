@@ -11132,10 +11132,10 @@ Empezamos a preparar los programa definitivos en C:
 * ✅10-disp7-hex-value.c: Mostrar un numero de 4 digitos hexa en el display de 7 segmentos
 * ✅11-memory-navigator.c: Mostrar el contenido de la memoria en el display de 7 segmentos
 * ✅12-switches-leds-disp7.c: Mostrar los switches en los leds y en el display de 7 segmentos
+* ✅13-serial-eco.c: Hacer eco de todo lo recibido por el puerto serie
 
 # TODO
 
-* 13-serial-eco.c: Hacer eco de todo lo recibido por el puerto serie
 * 14-ansi.c: Borrar la pantalla e imprimir mensajes en diferentes colores
 * 15-mandelbrot.c: Dibujar el conjunto de mandelbrot en la consola
 * 16-timer-chrono.c: Cronómetro usando el timer: decimas, segundos y minutos
