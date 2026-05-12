@@ -11126,10 +11126,10 @@ Empezamos a preparar los programa definitivos en C:
 * ✅04-blinky.c: LED parpadeante
 * ✅05-seq1.c: Secuencia de dos estados
 * ✅06-seq2.c: Secuencia formada mediante desplazamiento a la izquierda de un valor
+* ✅07-buttons-leds.c: Mostrar el estado de los pulsadores en los LEDs
 
 # TODO
 
-* 07-buttons-leds.c: Mostrar el estado de los pulsadores en los LEDs
 * 08-toggle-buttons-leds.c: Mostrar los pulsadores de cambio en los LEDs
 * 09-led-left-right-btn.c: Mover el led a izquierda y derecha con los pulsadores LEFT y RIGHT
 * 11-memory-navigator.c: Mostrar el contenido de la memoria en el display de 7 segmentos
