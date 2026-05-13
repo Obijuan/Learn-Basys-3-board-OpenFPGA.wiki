@@ -11134,9 +11134,12 @@ Empezamos a preparar los programa definitivos en C:
 * ✅12-switches-leds-disp7.c: Mostrar los switches en los leds y en el display de 7 segmentos
 * ✅13-serial-eco.c: Hacer eco de todo lo recibido por el puerto serie
 
+# Miércoles, 13-Mayo-2026
+
+* ✅14-ansi.c: Borrar la pantalla e imprimir mensajes en diferentes colores
+
 # TODO
 
-* 14-ansi.c: Borrar la pantalla e imprimir mensajes en diferentes colores
 * 15-mandelbrot.c: Dibujar el conjunto de mandelbrot en la consola
 * 16-timer-chrono.c: Cronómetro usando el timer: decimas, segundos y minutos
 * 17-traps_monitor.s: Monitorizar TODAS las traps: excepciones e interrupciones
