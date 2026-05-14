@@ -11150,6 +11150,7 @@ Empezamos a preparar los programa definitivos en C:
 * c: Impresion numeros binarios
 * c: Impresion numeros hexa
 * Programas c del renderizado
+* Poner en marcha el basys3-demo
 * Poner en marcha el entorno NIX: con las herramientas para sintesis...
 * VGA!!
 
