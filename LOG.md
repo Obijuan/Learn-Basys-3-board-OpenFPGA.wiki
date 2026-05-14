@@ -11143,7 +11143,14 @@ Empezamos a preparar los programa definitivos en C:
 
 # TODO
 
+* asm: Impresion de numeros enteros
+* asm: Impresion de numeros hexa
+* asm: Impresion de numeros binarios
+* c: Impresion numeros enteros
+* c: Impresion numeros binarios
+* c: Impresion numeros hexa
 * Programas c del renderizado
+* Poner en marcha el entorno NIX: con las herramientas para sintesis...
 * VGA!!
 
 Otros:
