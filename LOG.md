@@ -11149,9 +11149,7 @@ Empezamos a preparar los programa definitivos en C:
 
 # TODO
 
-* asm: Impresion de numeros enteros
-* asm: Impresion de numeros hexa
-* asm: Impresion de numeros binarios
+* asm: Libreria ansi de renderizado
 * c: Impresion numeros enteros
 * c: Impresion numeros binarios
 * c: Impresion numeros hexa
