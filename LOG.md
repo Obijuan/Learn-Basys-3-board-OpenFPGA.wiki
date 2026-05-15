@@ -11141,6 +11141,12 @@ Empezamos a preparar los programa definitivos en C:
 * ✅16-timer-chrono.c: Cronómetro usando el timer: decimas, segundos y minutos
 * ✅17-traps_monitor.s: Monitorizar TODAS las traps: excepciones e interrupciones
 
+# viernes, 15-Mayo-2026
+
+* ✅18-strings.s: Impresion de numeros: binario, hexa y decimal
+
+
+
 # TODO
 
 * asm: Impresion de numeros enteros
