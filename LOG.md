@@ -11149,12 +11149,11 @@ Empezamos a preparar los programa definitivos en C:
 
 * ✅19-GL_tty.s. Prueba de la biblioteca GL_tty. Se ha portado el programa hello_graphics.c a ensamblador
 
-
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-17-img01-GL_tty.png)  
 
 
 # TODO
 
-* asm: Libreria ansi de renderizado
 * c: Impresion numeros enteros
 * c: Impresion numeros binarios
 * c: Impresion numeros hexa
