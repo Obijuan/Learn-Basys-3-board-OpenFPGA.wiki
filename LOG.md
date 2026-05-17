@@ -11145,6 +11145,11 @@ Empezamos a preparar los programa definitivos en C:
 
 * ✅18-strings.s: Impresion de numeros: binario, hexa y decimal
 
+# Domingo, 17-Mayo-2026
+
+* ✅19-GL_tty.s. Prueba de la biblioteca GL_tty. Se ha portado el programa hello_graphics.c a ensamblador
+
+
 
 
 # TODO
