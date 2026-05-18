@@ -11153,10 +11153,26 @@ Empezamos a preparar los programa definitivos en C:
 
 # Lunes, 18-Mayo-2026
 
-* ✅wiki/log/examples/70-Bootloader/c/20-GL_breakout.c
+* ✅20-GL_breakout.c: Juego del pong entre dos universos: el rojo y el amarillo... (pongwars)
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-18-img01-GL_breakout.png)  
 
+* ✅21-GL_donut.c
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-18-img02-GL_donut.png)
+
+* ✅22-GL_fire.c: Simulación de un fuego en la consola
+
+
+
+
+
+* ✅23-GL_humanshader.c
+* ✅24-GL_lotus.c
+* ✅25-GL_mandelbrot.c
+* ✅26-GL_rotozoom.c
+* ✅27-GL_spirograph.c
+* ✅28-GL1-turtle_tree.c
 
 
 # TODO
