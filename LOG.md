@@ -11182,12 +11182,15 @@ Empezamos a preparar los programa definitivos en C:
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-19-img07-GL_rotozoom.png)  
 
 * ✅27-GL_spirograph.c
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-19-img08-GL_spirograph.png)  
+
 * ✅28-GL1-turtle_tree.c
 
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-19-img09-GL_turtle_tree.png)  
 
 # TODO
 
-* Programas c del renderizado
 * Poner en marcha el basys3-demo
 * Poner en marcha el entorno NIX: con las herramientas para sintesis...
 * VGA!!
