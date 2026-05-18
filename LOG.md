@@ -11163,9 +11163,7 @@ Empezamos a preparar los programa definitivos en C:
 
 * ✅22-GL_fire.c: Simulación de un fuego en la consola
 
-
-
-
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-18-img03-GL_fire.png)  
 
 * ✅23-GL_humanshader.c
 * ✅24-GL_lotus.c
