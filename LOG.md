@@ -11151,12 +11151,16 @@ Empezamos a preparar los programa definitivos en C:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-17-img01-GL_tty.png)  
 
+# Lunes, 18-Mayo-2026
+
+* ✅wiki/log/examples/70-Bootloader/c/20-GL_breakout.c
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-18-img01-GL_breakout.png)  
+
+
 
 # TODO
 
-* c: Impresion numeros enteros
-* c: Impresion numeros binarios
-* c: Impresion numeros hexa
 * Programas c del renderizado
 * Poner en marcha el basys3-demo
 * Poner en marcha el entorno NIX: con las herramientas para sintesis...
