@@ -11166,6 +11166,9 @@ Empezamos a preparar los programa definitivos en C:
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-18-img03-GL_fire.png)  
 
 * ✅23-GL_humanshader.c
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-19-img04-GL_humanshader.png)  
+
 * ✅24-GL_lotus.c
 * ✅25-GL_mandelbrot.c
 * ✅26-GL_rotozoom.c
