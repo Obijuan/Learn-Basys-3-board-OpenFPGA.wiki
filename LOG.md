@@ -11178,6 +11178,9 @@ Empezamos a preparar los programa definitivos en C:
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-19-img06-GL_mandelbrot.png)  
 
 * ✅26-GL_rotozoom.c
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-19-img07-GL_rotozoom.png)  
+
 * ✅27-GL_spirograph.c
 * ✅28-GL1-turtle_tree.c
 
