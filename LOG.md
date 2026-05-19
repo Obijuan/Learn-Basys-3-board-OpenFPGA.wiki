@@ -11241,7 +11241,7 @@ Yosys 0.62 (git sha1 v0.62, g++ 15.2.0 -fPIC -O3)
 ```
 Del entorno se sale con `exit`. Para volver a entrar (desde cualquier directorio) hay que volver a escribir `nix-shell -p yosys`. Pero la segunda vez ya no se baja los paquetes
 
-
+Para tener un entorno con las herramientas necesarias hay que crear el script `shell.nix`
 
 
 
