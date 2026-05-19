@@ -11201,6 +11201,50 @@ Para que la síntesis sea reproducible es importante que las herramientas se pue
 
 https://nixos.org/
 
+En mi sistema NO tengo instalado yosys (ya que uso el de apio). Por ello si lo intento llamar no se puede:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/70-Bootloader$ yosys --version
+Command 'yosys' not found, but can be installed with:
+sudo apt install yosys
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/70-Bootloader$
+```
+
+Esta es la versión que tengo con apio:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/70-Bootloader$ apio raw -- yosys --version
+Yosys 0.61+112 (git sha1 ac427a79b, clang++ 18.1.8 -fPIC -O3)
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/wiki/log/examples/70-Bootloader$
+```
+
+Ahora voy a probar la versión con nix. Ejecuto esto:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/nix$ nix-shell -p yosys
+these 76 paths will be fetched (204.4 MiB download, 933.3 MiB unpacked):
+  /nix/store/bifwnk7bvspj2mqc1w7dcydz8lkvfy1q-acl-2.3.2
+  /nix/store/sl325r3s6d4gl9lmr2hwg2wgp2m0qs7c-attr-2.5.2
+[...]
+copying path '/nix/store/qd70v8g0561vm8m33kmnp79z00cgyi5n-gcc-wrapper-15.2.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/w708nqm6lvvikrq8d3x45g96hzfij0r8-stdenv-linux' from 'https://cache.nixos.org'...
+
+[nix-shell:~/Develop/Learn-Basys-3-board-OpenFPGA/nix]$
+```
+
+Se instala yosys en el entorno de nix. En ese entorno SÍ tengo acceso a yosys:
+
+```bash
+[nix-shell:~/Develop/Learn-Basys-3-board-OpenFPGA/nix]$ yosys --version
+Yosys 0.62 (git sha1 v0.62, g++ 15.2.0 -fPIC -O3)
+[nix-shell:~/Develop/Learn-Basys-3-board-OpenFPGA/nix]$ 
+```
+Del entorno se sale con `exit`. Para volver a entrar (desde cualquier directorio) hay que volver a escribir `nix-shell -p yosys`. Pero la segunda vez ya no se baja los paquetes
+
+
+
+
+
 
 
 # TODO
