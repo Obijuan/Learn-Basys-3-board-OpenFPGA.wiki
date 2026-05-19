@@ -11189,9 +11189,20 @@ Empezamos a preparar los programa definitivos en C:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-19-img09-GL_turtle_tree.png)  
 
+# Martes, 19-Mayo-2026
+
+* ✅39-basys3_demo.c: Programa de prueba de la basys3... del curso del HADES-V
+
+El programa no funciona del todo bien. No tengo claro el motivo. Se producen excepciones de error en load/store. Creo que es algo relacionado con la memoria, que no hay suficiente, pero no lo tengo claro. El problema aparece en la rutina de atención a las interrupciones de la uart. Si añado el receptor aparece el error. Lo tengo que mirar más adelante
+
+## Instalación de herramientas de síntesis con NIX
+
+Para que la síntesis sea reproducible es importante que las herramientas se puedan instalar en cualquier ordenador, en cualquier momento... Una solución podría ser NIX. Voy a profundizar sobre ello...
+
+
+
 # TODO
 
-* Poner en marcha el basys3-demo
 * Poner en marcha el entorno NIX: con las herramientas para sintesis...
 * VGA!!
 
