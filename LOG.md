@@ -11241,10 +11241,39 @@ Yosys 0.62 (git sha1 v0.62, g++ 15.2.0 -fPIC -O3)
 ```
 Del entorno se sale con `exit`. Para volver a entrar (desde cualquier directorio) hay que volver a escribir `nix-shell -p yosys`. Pero la segunda vez ya no se baja los paquetes
 
-Para tener un entorno con las herramientas necesarias hay que crear el script `shell.nix`
+Para tener un entorno con las herramientas necesarias hay que crear el script `shell.nix`. De momento solo he metido yosys. Este es el script:
 
+```nix
+{
+    #-- Importar paquetes de nix
+    pkgs ? import <nixpkgs> { }, 
+}:
 
+# mkShell is a helper function                                              
+pkgs.mkShell {                                                              
+    name = "dev-environment"; # that requires a name                          
+    buildInputs = [                                                           
+        # -- Lista de paquetes en el entorno                                               
+        pkgs.yosys                                                             
+    ];                                                                        
+    shellHook = ''                                                            
+    # bash to run when you enter the shell                                  
+    echo "Start developing..."                                              
+    '';                                                                       
+}
+```
 
+Ahora sólo hay que ejecutar `nix-shell` desde el directorio donde está el script, y aparece nuestro entorno con yosys!
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/nix$ nix-shell 
+Start developing...
+
+[nix-shell:~/Develop/Learn-Basys-3-board-OpenFPGA/nix]$ yosys --version
+Yosys 0.62 (git sha1 v0.62, g++ 15.2.0 -fPIC -O3)
+
+[nix-shell:~/Develop/Learn-Basys-3-board-OpenFPGA/nix]$
+```
 
 
 # TODO
