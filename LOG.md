@@ -11199,6 +11199,8 @@ El programa no funciona del todo bien. No tengo claro el motivo. Se producen exc
 
 Para que la síntesis sea reproducible es importante que las herramientas se puedan instalar en cualquier ordenador, en cualquier momento... Una solución podría ser NIX. Voy a profundizar sobre ello...
 
+https://nixos.org/
+
 
 
 # TODO
