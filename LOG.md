@@ -11275,6 +11275,9 @@ Yosys 0.62 (git sha1 v0.62, g++ 15.2.0 -fPIC -O3)
 [nix-shell:~/Develop/Learn-Basys-3-board-OpenFPGA/nix]$
 ```
 
+Los paquetes para Nix se pueden buscar en este repositorio: https://search.nixos.org/packages
+
+
 
 # TODO
 
