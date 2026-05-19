@@ -11201,6 +11201,12 @@ Para que la síntesis sea reproducible es importante que las herramientas se pue
 
 https://nixos.org/
 
+Lo he instalado en mi ubuntu 24.04 con:
+
+```bash
+curl -L https://nixos.org/nix/install | sh
+```
+
 En mi sistema NO tengo instalado yosys (ya que uso el de apio). Por ello si lo intento llamar no se puede:
 
 ```bash
