@@ -11302,6 +11302,9 @@ Este comando me abre una shell con el paquete fasm instalado, y ha funcionado:
 obijuan@JANEL:~/Develop/toolchain-nix/nix/fasm$ nix-shell -E 'with import <nixpkgs> {}; python3Packages.callPackage ./default.nix {}'
 ```
 
+Lo he insertado en el fichero shell.nix, y también ha funcionado
+
+Sin embargo, lo estoy intentando con el fichero prjxray.nix pero me sale un error de dependencias al compilar... no lo consigo solucionar
 
 # TODO
 
