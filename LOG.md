@@ -11294,7 +11294,13 @@ Se encuentra en este repo: https://github.com/f4pga/prjxray
 
 En la carpeta utils: https://github.com/f4pga/prjxray/tree/master/utils  se encuentran herramientas relacionadas con el bitstream... y son scripts python!
 
+Investigando el paquete openxc7/toolchain-nix, veo que tiene creados los paquetes .nix de las utilidades que necesito. Pero esos paquetes NO están subidos al archivo de nixos. Voy a intentar compilarlos a mano
 
+Este comando me abre una shell con el paquete fasm instalado, y ha funcionado:
+
+```bash
+obijuan@JANEL:~/Develop/toolchain-nix/nix/fasm$ nix-shell -E 'with import <nixpkgs> {}; python3Packages.callPackage ./default.nix {}'
+```
 
 
 # TODO
