@@ -11306,6 +11306,8 @@ Lo he insertado en el fichero shell.nix, y también ha funcionado
 
 Sin embargo, lo estoy intentando con el fichero prjxray.nix pero me sale un error de dependencias al compilar... no lo consigo solucionar
 
+Creo que la solución es aprender nix más a fondo. Creo que es una buenísima herramienta, pero hay que entenderla bien
+
 # TODO
 
 * Poner en marcha el entorno NIX: con las herramientas para sintesis...
