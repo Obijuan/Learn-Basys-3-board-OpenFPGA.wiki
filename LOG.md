@@ -11283,6 +11283,18 @@ Yosys 0.62 (git sha1 v0.62, g++ 15.2.0 -fPIC -O3)
 
 Los paquetes para Nix se pueden buscar en este repositorio: https://search.nixos.org/packages
 
+# Miércoles, 20-Mayo-2026
+
+Ya tengo yosys, next-xilinx y los scripts para generar la base de datos desde Nix. Los pasos los estoy poniendo en el README principal
+
+Lo siguiente es generar el bitstream a cargar. Hay que hacerlo con la herramienta fasm2frames, pero NO he encontrado paquete Nix que permita su instalación rápida... Voy a buscar el repo donde está la herramienta original, para ver si lo puedo compilar/probar directamente
+
+Se encuentra en este repo: https://github.com/f4pga/prjxray
+¡OJO! No confundir con prjxray-db!!
+
+En la carpeta utils: https://github.com/f4pga/prjxray/tree/master/utils  se encuentran herramientas relacionadas con el bitstream... y son scripts python!
+
+
 
 
 # TODO
