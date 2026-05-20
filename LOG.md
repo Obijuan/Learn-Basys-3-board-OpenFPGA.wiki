@@ -11308,6 +11308,8 @@ Sin embargo, lo estoy intentando con el fichero prjxray.nix pero me sale un erro
 
 Creo que la solución es aprender nix más a fondo. Creo que es una buenísima herramienta, pero hay que entenderla bien
 
+Una futura solución es compilarlo todo usando el flake de nix, que he comprobado que funciona (lo que ocurre es que tarda toda una vida en compilar...) y luego subir los ejecutables al sistema de chache cachix: https://www.cachix.org/
+
 # TODO
 
 * Poner en marcha el entorno NIX: con las herramientas para sintesis...
