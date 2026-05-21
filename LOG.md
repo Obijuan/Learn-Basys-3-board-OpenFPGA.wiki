@@ -11310,6 +11310,10 @@ Creo que la solución es aprender nix más a fondo. Creo que es una buenísima h
 
 Una futura solución es compilarlo todo usando el flake de nix, que he comprobado que funciona (lo que ocurre es que tarda toda una vida en compilar...) y luego subir los ejecutables al sistema de chache cachix: https://www.cachix.org/
 
+Empiezo por aprender un poco más de nix. Aquí está el log de aprendizaje y pruebas:
+
+https://github.com/Obijuan/Learn-nix/wiki/LOG
+
 # TODO
 
 * Poner en marcha el entorno NIX: con las herramientas para sintesis...
