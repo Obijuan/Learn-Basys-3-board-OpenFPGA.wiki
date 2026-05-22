@@ -11332,6 +11332,15 @@ Si cambio al directorio Develop/demo-projects donde están los ejemplos original
 
 Repito los mismo: ejecutar "nix develop" desde mi proyecto Learn-Basys-3-board-OpenFPGA y falla!!! Hay algo que no comprendo...
 
+OK. He borrado todo con `nix-collect-garbage` y he vuelto a ejecutar `nix develop` desde el directorio `Learn-Basys-3-board-OpenFPGA`:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA$ nix develop
+[nix(openXC7)] 
+```
+
+
+
 # TODO
 
 * Poner en marcha el entorno NIX: con las herramientas para sintesis...
