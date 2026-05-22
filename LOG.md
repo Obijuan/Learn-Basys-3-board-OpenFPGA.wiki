@@ -11328,6 +11328,9 @@ obijuan@JANEL:~/Develop/toolchain-nix$ nix develop
 [nix(openXC7)] 
 ```
 y estamos listos para trabajar...
+Si cambio al directorio Develop/demo-projects donde están los ejemplos originales para la basys3, se ejecuta make y se genera el bitstream sin problemas
+
+Repito los mismo: ejecutar "nix develop" desde mi proyecto Learn-Basys-3-board-OpenFPGA y falla!!! Hay algo que no comprendo...
 
 # TODO
 
