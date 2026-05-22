@@ -11314,6 +11314,21 @@ Empiezo por aprender un poco más de nix. Aquí está el log de aprendizaje y pr
 
 https://github.com/Obijuan/Learn-nix/wiki/LOG
 
+# Viernes, 22-Mayo-2026
+
+No consigo solucionarlo... así que voy a ir al principio: Voy a utilizar el entorno nix de toolchain-nix. Voy a dejar documentado lo que voy consiguiendo.
+
+Lo primero es clonarse este repositorio: https://github.com/openXC7/toolchain-nix
+Después ejecutamos este comando: `nix-develop`. Es el comando clave que compila y monta todo el entorno... pero ES UN INFIERNO. Tarda muchísimo: Unos 20 minutos. PERO con la cpu al 100% y por tanto todo deja de funcionar...
+
+Esto la primera vez, luego ya arranca muy rápido:
+
+```
+obijuan@JANEL:~/Develop/toolchain-nix$ nix develop
+[nix(openXC7)] 
+```
+y estamos listos para trabajar...
+
 # TODO
 
 * Poner en marcha el entorno NIX: con las herramientas para sintesis...
