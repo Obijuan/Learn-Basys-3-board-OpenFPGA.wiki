@@ -11343,8 +11343,6 @@ Listo! Ya lo tengo funcionando. Para construir se utiliza `make`. He cambiado de
 
 
 # TODO
-
-* Poner en marcha el entorno NIX: con las herramientas para sintesis...
 * VGA!!
 
 Otros:
