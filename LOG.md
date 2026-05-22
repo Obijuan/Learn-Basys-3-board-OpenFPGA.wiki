@@ -11338,6 +11338,7 @@ OK. He borrado todo con `nix-collect-garbage` y he vuelto a ejecutar `nix develo
 obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA$ nix develop
 [nix(openXC7)] 
 ```
+Listo! Ya lo tengo funcionando. Para construir se utiliza `make`. He cambiado de los scripts a make porque ahora con nix ya se puede tener en cualquier ordenador la herramienta make
 
 
 
