@@ -11340,6 +11340,11 @@ obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA$ nix develop
 ```
 Listo! Ya lo tengo funcionando. Para construir se utiliza `make`. He cambiado de los scripts a make porque ahora con nix ya se puede tener en cualquier ordenador la herramienta make
 
+# Sábado, 23-Mayo-2026
+
+Es el momento de empezar el soporte de la basys3 en apio (para linux de momento). Estoy creando el script openxc7-fetch.py que se encarga de copiar los ficheros ejecutables y sus bibliotecas dentro de la carpeta dist, con la idea de crear un ejecutable con todos los binarios necesarios para realizar la síntesis
+
+Aunque yosys sí está en las oss-cad-suite, lo voy a regenerar con mis scripts para validarlos
 
 
 # TODO
