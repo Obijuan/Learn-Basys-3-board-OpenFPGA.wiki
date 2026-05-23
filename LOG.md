@@ -11346,6 +11346,387 @@ Es el momento de empezar el soporte de la basys3 en apio (para linux de momento)
 
 Aunque yosys sí está en las oss-cad-suite, lo voy a regenerar con mis scripts para validarlos
 
+Esta es la estructura completa de lo que se instala en nix:
+
+```
+[nix(openXC7)] which yosys
+/nix/store/b18d9kxyhsjbi3bh99jcshpqx9gyzwpg-yosys-0.44/bin/yosys
+[nix(openXC7)] cd /nix/store/b18d9kxyhsjbi3bh99jcshpqx9gyzwpg-yosys-0.44/         
+[nix(openXC7)] ls
+bin  lib  nix-support  share
+[nix(openXC7)] tree
+.
+├── bin
+│   ├── yosys
+│   ├── yosys-abc
+│   ├── yosys-config
+│   ├── yosys-filterlib
+│   ├── yosys-smtbmc
+│   └── yosys-witness
+├── lib
+│   ├── python3.12
+│   │   └── site-packages
+│   │       └── pyosys
+│   │           ├── __init__.py
+│   │           └── libyosys.so
+│   └── yosys
+│       └── libyosys.so
+├── nix-support
+│   ├── propagated-build-inputs
+│   └── setup-hook
+└── share
+    └── yosys
+        ├── abc9_map.v
+        ├── abc9_model.v
+        ├── abc9_unmap.v
+        ├── achronix
+        │   └── speedster22i
+        │       ├── cells_map.v
+        │       └── cells_sim.v
+        ├── adff2dff.v
+        ├── anlogic
+        │   ├── arith_map.v
+        │   ├── brams_map.v
+        │   ├── brams.txt
+        │   ├── cells_map.v
+        │   ├── cells_sim.v
+        │   ├── eagle_bb.v
+        │   ├── lutrams_map.v
+        │   └── lutrams.txt
+        ├── cells.lib
+        ├── choices
+        │   └── kogge-stone.v
+        ├── cmp2lcu.v
+        ├── cmp2lut.v
+        ├── cmp2softlogic.v
+        ├── coolrunner2
+        │   ├── cells_counter_map.v
+        │   ├── cells_latch.v
+        │   ├── cells_sim.v
+        │   ├── tff_extract.v
+        │   └── xc2_dff.lib
+        ├── dff2ff.v
+        ├── ecp5
+        │   ├── arith_map.v
+        │   ├── brams_map.v
+        │   ├── brams.txt
+        │   ├── cells_bb.v
+        │   ├── cells_ff.vh
+        │   ├── cells_io.vh
+        │   ├── cells_map.v
+        │   ├── cells_sim.v
+        │   ├── dsp_map.v
+        │   ├── latches_map.v
+        │   ├── lutrams_map.v
+        │   └── lutrams.txt
+        ├── efinix
+        │   ├── arith_map.v
+        │   ├── brams_map.v
+        │   ├── brams.txt
+        │   ├── cells_map.v
+        │   ├── cells_sim.v
+        │   └── gbuf_map.v
+        ├── fabulous
+        │   ├── arith_map.v
+        │   ├── cells_map.v
+        │   ├── ff_map.v
+        │   ├── io_map.v
+        │   ├── latches_map.v
+        │   ├── prims.v
+        │   ├── ram_regfile.txt
+        │   └── regfile_map.v
+        ├── gate2lut.v
+        ├── gatemate
+        │   ├── arith_map.v
+        │   ├── brams_init_20.vh
+        │   ├── brams_init_40.vh
+        │   ├── brams_map.v
+        │   ├── brams.txt
+        │   ├── cells_bb.v
+        │   ├── cells_sim.v
+        │   ├── inv_map.v
+        │   ├── lut_map.v
+        │   ├── lut_tree_cells.genlib
+        │   ├── lut_tree_map.v
+        │   ├── mul_map.v
+        │   ├── mux_map.v
+        │   └── reg_map.v
+        ├── gowin
+        │   ├── arith_map.v
+        │   ├── brams_map.v
+        │   ├── brams.txt
+        │   ├── cells_map.v
+        │   ├── cells_sim.v
+        │   ├── cells_xtra.v
+        │   ├── lutrams_map.v
+        │   └── lutrams.txt
+        ├── greenpak4
+        │   ├── cells_blackbox.v
+        │   ├── cells_latch.v
+        │   ├── cells_map.v
+        │   ├── cells_sim_ams.v
+        │   ├── cells_sim_digital.v
+        │   ├── cells_sim.v
+        │   ├── cells_sim_wip.v
+        │   └── gp_dff.lib
+        ├── ice40
+        │   ├── abc9_model.v
+        │   ├── arith_map.v
+        │   ├── brams_map.v
+        │   ├── brams.txt
+        │   ├── cells_map.v
+        │   ├── cells_sim.v
+        │   ├── dsp_map.v
+        │   ├── ff_map.v
+        │   ├── latches_map.v
+        │   ├── spram_map.v
+        │   └── spram.txt
+        ├── include
+        │   ├── backends
+        │   │   ├── cxxrtl
+        │   │   │   └── runtime
+        │   │   │       └── cxxrtl
+        │   │   │           ├── capi
+        │   │   │           │   ├── cxxrtl_capi.cc
+        │   │   │           │   ├── cxxrtl_capi.h
+        │   │   │           │   ├── cxxrtl_capi_vcd.cc
+        │   │   │           │   └── cxxrtl_capi_vcd.h
+        │   │   │           ├── cxxrtl.h
+        │   │   │           ├── cxxrtl_replay.h
+        │   │   │           ├── cxxrtl_time.h
+        │   │   │           └── cxxrtl_vcd.h
+        │   │   └── rtlil
+        │   │       └── rtlil_backend.h
+        │   ├── frontends
+        │   │   ├── ast
+        │   │   │   ├── ast_binding.h
+        │   │   │   └── ast.h
+        │   │   └── blif
+        │   │       └── blifparse.h
+        │   ├── kernel
+        │   │   ├── binding.h
+        │   │   ├── bitpattern.h
+        │   │   ├── cellaigs.h
+        │   │   ├── celledges.h
+        │   │   ├── celltypes.h
+        │   │   ├── consteval.h
+        │   │   ├── constids.inc
+        │   │   ├── cost.h
+        │   │   ├── ff.h
+        │   │   ├── ffinit.h
+        │   │   ├── ffmerge.h
+        │   │   ├── fmt.h
+        │   │   ├── fstdata.h
+        │   │   ├── hashlib.h
+        │   │   ├── json.h
+        │   │   ├── log.h
+        │   │   ├── macc.h
+        │   │   ├── mem.h
+        │   │   ├── modtools.h
+        │   │   ├── qcsat.h
+        │   │   ├── register.h
+        │   │   ├── rtlil.h
+        │   │   ├── satgen.h
+        │   │   ├── scopeinfo.h
+        │   │   ├── sigtools.h
+        │   │   ├── timinginfo.h
+        │   │   ├── utils.h
+        │   │   ├── yosys_common.h
+        │   │   ├── yosys.h
+        │   │   └── yw.h
+        │   ├── libs
+        │   │   ├── ezsat
+        │   │   │   ├── ezminisat.h
+        │   │   │   └── ezsat.h
+        │   │   ├── fst
+        │   │   │   └── fstapi.h
+        │   │   ├── json11
+        │   │   │   └── json11.hpp
+        │   │   └── sha1
+        │   │       └── sha1.h
+        │   └── passes
+        │       └── fsm
+        │           └── fsmdata.h
+        ├── intel
+        │   ├── common
+        │   │   ├── altpll_bb.v
+        │   │   ├── brams_m9k.txt
+        │   │   ├── brams_map_m9k.v
+        │   │   ├── ff_map.v
+        │   │   └── m9k_bb.v
+        │   ├── cyclone10lp
+        │   │   ├── cells_map.v
+        │   │   └── cells_sim.v
+        │   ├── cycloneiv
+        │   │   ├── cells_map.v
+        │   │   └── cells_sim.v
+        │   ├── cycloneive
+        │   │   ├── cells_map.v
+        │   │   └── cells_sim.v
+        │   └── max10
+        │       ├── cells_map.v
+        │       └── cells_sim.v
+        ├── intel_alm
+        │   ├── common
+        │   │   ├── abc9_map.v
+        │   │   ├── abc9_model.v
+        │   │   ├── abc9_unmap.v
+        │   │   ├── alm_map.v
+        │   │   ├── alm_sim.v
+        │   │   ├── arith_alm_map.v
+        │   │   ├── bram_m10k_map.v
+        │   │   ├── bram_m10k.txt
+        │   │   ├── dff_map.v
+        │   │   ├── dff_sim.v
+        │   │   ├── dsp_map.v
+        │   │   ├── dsp_sim.v
+        │   │   ├── lutram_mlab.txt
+        │   │   ├── megafunction_bb.v
+        │   │   ├── mem_sim.v
+        │   │   └── misc_sim.v
+        │   └── cyclonev
+        │       └── cells_sim.v
+        ├── lattice
+        │   ├── arith_map_ccu2c.v
+        │   ├── arith_map_ccu2d.v
+        │   ├── brams_16kd.txt
+        │   ├── brams_8kc.txt
+        │   ├── brams_map_16kd.v
+        │   ├── brams_map_8kc.v
+        │   ├── ccu2c_sim.vh
+        │   ├── ccu2d_sim.vh
+        │   ├── cells_bb_ecp5.v
+        │   ├── cells_bb_xo2.v
+        │   ├── cells_bb_xo3d.v
+        │   ├── cells_bb_xo3.v
+        │   ├── cells_ff.vh
+        │   ├── cells_io.vh
+        │   ├── cells_map.v
+        │   ├── cells_sim_ecp5.v
+        │   ├── cells_sim_xo2.v
+        │   ├── cells_sim_xo3d.v
+        │   ├── cells_sim_xo3.v
+        │   ├── common_sim.vh
+        │   ├── dsp_map_18x18.v
+        │   ├── latches_map.v
+        │   ├── lutrams_map.v
+        │   └── lutrams.txt
+        ├── microchip
+        │   ├── arith_map.v
+        │   ├── brams_defs.vh
+        │   ├── cells_map.v
+        │   ├── cells_sim.v
+        │   ├── LSRAM_map.v
+        │   ├── LSRAM.txt
+        │   ├── polarfire_dsp_map.v
+        │   ├── uSRAM_map.v
+        │   └── uSRAM.txt
+        ├── mul2dsp.v
+        ├── nexus
+        │   ├── arith_map.v
+        │   ├── brams_map.v
+        │   ├── brams.txt
+        │   ├── cells_map.v
+        │   ├── cells_sim.v
+        │   ├── cells_xtra.v
+        │   ├── dsp_map.v
+        │   ├── latches_map.v
+        │   ├── lrams_map.v
+        │   ├── lrams.txt
+        │   ├── lutrams_map.v
+        │   ├── lutrams.txt
+        │   └── parse_init.vh
+        ├── pmux2mux.v
+        ├── python3
+        │   ├── smtio.py
+        │   └── ywio.py
+        ├── quicklogic
+        │   ├── common
+        │   │   └── cells_sim.v
+        │   ├── pp3
+        │   │   ├── abc9_map.v
+        │   │   ├── abc9_model.v
+        │   │   ├── abc9_unmap.v
+        │   │   ├── cells_map.v
+        │   │   ├── cells_sim.v
+        │   │   ├── ffs_map.v
+        │   │   ├── latches_map.v
+        │   │   └── lut_map.v
+        │   └── qlf_k6n10f
+        │       ├── arith_map.v
+        │       ├── brams_map.v
+        │       ├── brams_sim.v
+        │       ├── bram_types_sim.v
+        │       ├── cells_sim.v
+        │       ├── dsp_final_map.v
+        │       ├── dsp_map.v
+        │       ├── dsp_sim.v
+        │       ├── ffs_map.v
+        │       ├── libmap_brams_map.v
+        │       ├── libmap_brams.txt
+        │       ├── sram1024x18_mem.v
+        │       ├── TDP18K_FIFO.v
+        │       └── ufifo_ctl.v
+        ├── sf2
+        │   ├── arith_map.v
+        │   ├── cells_map.v
+        │   └── cells_sim.v
+        ├── simcells.v
+        ├── simlib.v
+        ├── smtmap.v
+        ├── techmap.v
+        └── xilinx
+            ├── abc9_model.v
+            ├── arith_map.v
+            ├── brams_defs.vh
+            ├── brams_xc2v_map.v
+            ├── brams_xc2v.txt
+            ├── brams_xc3sda_map.v
+            ├── brams_xc3sda.txt
+            ├── brams_xc4v_map.v
+            ├── brams_xc4v.txt
+            ├── brams_xc5v_map.v
+            ├── brams_xc6v_map.v
+            ├── brams_xcu_map.v
+            ├── brams_xcv_map.v
+            ├── brams_xcv.txt
+            ├── cells_map.v
+            ├── cells_sim.v
+            ├── cells_xtra.v
+            ├── ff_map.v
+            ├── lut_map.v
+            ├── lutrams_xc5v_map.v
+            ├── lutrams_xc5v.txt
+            ├── lutrams_xcu.txt
+            ├── lutrams_xcv_map.v
+            ├── lutrams_xcv.txt
+            ├── mux_map.v
+            ├── urams_map.v
+            ├── urams.txt
+            ├── xc3sda_dsp_map.v
+            ├── xc3s_mult_map.v
+            ├── xc4v_dsp_map.v
+            ├── xc5v_dsp_map.v
+            ├── xc6s_dsp_map.v
+            ├── xc7_dsp_map.v
+            └── xcu_dsp_map.v
+
+59 directories, 296 files
+[nix(openXC7)] 
+```
+La idea es copiar todo eso a dist/, pero añadiendo las dependencias. Lo primero es copiar todos los ejecutables y sus librerías:
+
+```
+yosys  yosys-abc  yosys-config  yosys-filterlib  yosys-smtbmc  yosys-witness
+```
+
+* ✅yosys
+* yosys-abc
+* yosys-config
+* yosys-filterlib
+* yosys-smtbmc
+* yosys-witness
+
 
 # TODO
 * VGA!!
