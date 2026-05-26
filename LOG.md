@@ -11735,6 +11735,17 @@ He creado el fichero de arranque `start` que primero lanza las oss-cad-suite y l
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-26-img01-tools-openxc7.png)  
 
+Vamos al directorio con el hola mundo y sintetizamos:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-26-img02-tools-openxc7.png)  
+
+Al cabao de unos segundos hemos terminado:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-26-img03-tools-openxc7.png)  
+
+Y aparece nuestro flamante **bitstream**, que cargamos en la Basys 3 con `make prog`
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-26-img04-tools-openxc7.png)  
 
 
 ## Fase 0.1
