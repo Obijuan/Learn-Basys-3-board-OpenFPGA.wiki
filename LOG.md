@@ -11721,14 +11721,22 @@ yosys  yosys-abc  yosys-config  yosys-filterlib  yosys-smtbmc  yosys-witness
 ```
 
 * ✅yosys
-* yosys-abc
-* yosys-config
-* yosys-filterlib
-* yosys-smtbmc
-* yosys-witness
+* ✅yosys-abc
+* ✅yosys-config
+* ✅yosys-filterlib
+* ✅yosys-smtbmc
+* ✅yosys-witness
+
+# Martes, 26-Mayo-2026
+
+He avanzado mucho. Ya tengo el fichero `tools-openxc7-linux-x64-20260526.tgz` con la toolchain de Xilinx, para linux. Con ella ya consigo sintetizar el hola mundo, y cargarlo
+
+He creado el fichero de arranque `start` que primero lanza las oss-cad-suite y luego las tools-openxc7, de manera que desde el terminal se tiene acceso a todas las herramientas
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-05-26-img01-tools-openxc7.png)  
 
 
-# TODO
+
 ## Fase 0.1
 - [x] Añadir a makefile variable entorno con la localizacion de las tools-openxc7
 - [x] Hacer la variable PRJXRAY_DB_DIR dependiente de tools-openxc7
@@ -11737,11 +11745,13 @@ yosys  yosys-abc  yosys-config  yosys-filterlib  yosys-smtbmc  yosys-witness
 - [x] Meter xc7a35tcpg236-1.bin como parte de las tools-openxc7
 - [x] Modificar makefile para leer base de datos a partir del path de tools-openxc7
 - [x] Script de arranque environment
-- [ ] Generar fichero con la version
-* Crear un tar.gz con las tools-openxc7
-* Construir un instalador del tarball: Lo debe copiar a un directorio ($HOME/bin), descomprimirlo y cambiar el path
-* Instalar oss-cad-suite
-* Comprobar que se sintetiza correctamente el hola mundo
+- [x] Generar fichero con la version
+- [x] Crear un tar.gz con las tools-openxc7
+- [x] Instalar oss-cad-suite
+- [x] Comprobar que se sintetiza correctamente el hola mundo
+
+# TODO
+
 * Crear repositorio tools-openxc7 que tenga el tar.gz como release 0.1
 * Learn_Basys3: Instrucciones de como sintetizar el hola mundo: instalacion de herramientas
 * A partir de aquí la comunidad ya puede hacer pruebas...
