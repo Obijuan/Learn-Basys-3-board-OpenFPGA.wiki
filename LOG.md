@@ -11733,8 +11733,8 @@ yosys  yosys-abc  yosys-config  yosys-filterlib  yosys-smtbmc  yosys-witness
 - [x] Añadir a makefile variable entorno con la localizacion de las tools-openxc7
 - [x] Hacer la variable PRJXRAY_DB_DIR dependiente de tools-openxc7
 - [x] Hacer la variable NEXTPNR_XILINX_PYTHON_DIR dependiente de tools-openxc7
-* tools-openxc7: Generar la base de datos binaria para xc7a35tcpg236-1
-* Meter xc7a35tcpg236-1.bin como parte de las tools-openxc7
+- [x] tools-openxc7: Generar la base de datos binaria para xc7a35tcpg236-1
+- [x] Meter xc7a35tcpg236-1.bin como parte de las tools-openxc7
 * Modificar makefile para leer base de datos a partir del path de tools-openxc7
 * Crear un tar.gz con las tools-openxc7
 * Construir un instalador del tarball: Lo debe copiar a un directorio ($HOME/bin), descomprimirlo y cambiar el path
