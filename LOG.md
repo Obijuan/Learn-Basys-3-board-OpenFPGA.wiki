@@ -11772,9 +11772,9 @@ Y aparece nuestro flamante **bitstream**, que cargamos en la Basys 3 con `make p
 - [x] Quitar yosys de la distribucion
 - [x] Cambiar nombre de paquete: apio-openxc7-blah.tgz
 - [x] Escribir instrucciones de generacion del paquete
-- [ ] Eliminar nix de Learn-basys3
-- [ ] Eliminar script python de Learn-basys3
-- [ ] Lear-basys3: Escribir instrucciones de instalacion
+- [x] Eliminar nix de Learn-basys3
+- [x] Eliminar script python de Learn-basys3
+- [ ] Learn-basys3: Escribir instrucciones de instalacion
 - [ ] Release del .tgz!
 - [ ] Learn-basys: Instalador de oss-cad-suite y openxc7!
 - [ ] Anunciarlo en FPGAwars
