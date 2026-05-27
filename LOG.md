@@ -11761,6 +11761,25 @@ Y aparece nuestro flamante **bitstream**, que cargamos en la Basys 3 con `make p
 - [x] Instalar oss-cad-suite
 - [x] Comprobar que se sintetiza correctamente el hola mundo
 
+# Miércoles, 27-Mayo-2026
+
+## Fase 0.2
+- [ ] Crear repo en fpgawars: tools-openxc7
+- [ ] Meter el nix flake
+- [ ] Limpiar mi nix
+- [ ] Crear nix flake desde 0 desde el nuevo repo
+- [ ] Integrar el script python para crear el tgz
+- [ ] Quitar yosys de la distribucion
+- [ ] Cambiar nombre de paquete: apio-openxc7-blah.tgz
+- [ ] Escribir instrucciones de generacion del paquete
+- [ ] Eliminar nix de Learn-basys3
+- [ ] Eliminar script python de Learn-basys3
+- [ ] Lear-basys3: Escribir instrucciones de instalacion
+- [ ] Release del .tgz!
+- [ ] Learn-basys: Instalador de oss-cad-suite y openxc7!
+- [ ] Anunciarlo en FPGAwars
+- [ ] Anunciarlo en github (issue)
+
 # TODO
 
 * Crear repositorio tools-openxc7 que tenga el tar.gz como release 0.1
