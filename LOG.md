@@ -11771,7 +11771,7 @@ Y aparece nuestro flamante **bitstream**, que cargamos en la Basys 3 con `make p
 - [x] Integrar el script python para crear el tgz
 - [x] Quitar yosys de la distribucion
 - [x] Cambiar nombre de paquete: apio-openxc7-blah.tgz
-- [ ] Escribir instrucciones de generacion del paquete
+- [x] Escribir instrucciones de generacion del paquete
 - [ ] Eliminar nix de Learn-basys3
 - [ ] Eliminar script python de Learn-basys3
 - [ ] Lear-basys3: Escribir instrucciones de instalacion
