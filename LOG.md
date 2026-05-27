@@ -11765,11 +11765,11 @@ Y aparece nuestro flamante **bitstream**, que cargamos en la Basys 3 con `make p
 
 ## Fase 0.2
 - [x] Crear repo en fpgawars: tools-openxc7
-- [ ] Meter el nix flake
-- [ ] Limpiar mi nix
-- [ ] Crear nix flake desde 0 desde el nuevo repo
-- [ ] Integrar el script python para crear el tgz
-- [ ] Quitar yosys de la distribucion
+- [x] Meter el nix flake
+- [x] Limpiar mi nix
+- [x] Crear nix flake desde 0 desde el nuevo repo
+- [x] Integrar el script python para crear el tgz
+- [x] Quitar yosys de la distribucion
 - [ ] Cambiar nombre de paquete: apio-openxc7-blah.tgz
 - [ ] Escribir instrucciones de generacion del paquete
 - [ ] Eliminar nix de Learn-basys3
