@@ -11764,7 +11764,7 @@ Y aparece nuestro flamante **bitstream**, que cargamos en la Basys 3 con `make p
 # Miércoles, 27-Mayo-2026
 
 ## Fase 0.2
-- [ ] Crear repo en fpgawars: tools-openxc7
+- [x] Crear repo en fpgawars: tools-openxc7
 - [ ] Meter el nix flake
 - [ ] Limpiar mi nix
 - [ ] Crear nix flake desde 0 desde el nuevo repo
