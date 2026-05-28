@@ -11783,7 +11783,7 @@ Sigo avanzando con la fase 0.2. ¡Ya tengo un paquete con los binarios en github
 
 
 ## Fase 0.2
-- [ ] Tools-openxc7: Crear un instalador
+- [x] Tools-openxc7: Crear un instalador
 - [ ] Tools-openxc7: Crear un instalador para oss-cad-suite
 - [ ] Tools-openxc7: Escribir instrucciones (uso de openxc7 sin apio)
 - [ ] Learn-basys3: Escribir instrucciones de instalacion
