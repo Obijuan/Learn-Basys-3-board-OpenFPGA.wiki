@@ -11763,6 +11763,8 @@ Y aparece nuestro flamante **bitstream**, que cargamos en la Basys 3 con `make p
 
 # Miércoles, 27-Mayo-2026
 
+Sigo avanzando con la fase 0.2. ¡Ya tengo un paquete con los binarios en github!: apio-openxc7-linux-x86-20260527.tgz
+
 ## Fase 0.2
 - [x] Crear repo en fpgawars: tools-openxc7
 - [x] Meter el nix flake
@@ -11774,15 +11776,23 @@ Y aparece nuestro flamante **bitstream**, que cargamos en la Basys 3 con `make p
 - [x] Escribir instrucciones de generacion del paquete
 - [x] Eliminar nix de Learn-basys3
 - [x] Eliminar script python de Learn-basys3
+- [x] Release del .tgz! apio-openxc7-linux-x86-20260527.tgz
+
+# Jueves, 28-Mayo-2026
+
+
+
+## Fase 0.2
+- [ ] Tools-openxc7: Crear un instalador
+- [ ] Tools-openxc7: Crear un instalador para oss-cad-suite
+- [ ] Tools-openxc7: Escribir instrucciones (uso de openxc7 sin apio)
 - [ ] Learn-basys3: Escribir instrucciones de instalacion
-- [ ] Release del .tgz!
 - [ ] Learn-basys: Instalador de oss-cad-suite y openxc7!
 - [ ] Anunciarlo en FPGAwars
 - [ ] Anunciarlo en github (issue)
 
 # TODO
 
-* Crear repositorio tools-openxc7 que tenga el tar.gz como release 0.1
 * Learn_Basys3: Instrucciones de como sintetizar el hola mundo: instalacion de herramientas
 * A partir de aquí la comunidad ya puede hacer pruebas...
 * Comenzar la integración con apio
