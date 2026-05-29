@@ -11788,7 +11788,7 @@ Sigo avanzando con la fase 0.2. ¡Ya tengo un paquete con los binarios en github
 ## Fase 0.2
 - [x] Tools-openxc7: Crear un instalador para oss-cad-suite
 - [x] Tools-openxc7: Escribir instrucciones (uso de openxc7 sin apio)
-- [x] Learn-basys3: Escribir instrucciones de instalacion
+- [ ] Learn-basys3: Escribir instrucciones de instalacion
 - [ ] Anunciarlo en FPGAwars
 - [ ] Anunciarlo en github (issue)
 
