@@ -11801,6 +11801,16 @@ Ya está anunciado en FPGAwars, por si alguien lo quiere probar. Es el momento d
 - [x] Anunciarlo en github (issue)
 - [x] Anunciarlo en FPGAwars
 
+Pasamos a la fase 0.3: Instalar el paquete desde apio
+
+Lo primero es poner en marcha el apio actual y comprobar la versión:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/verilog/01-ledon$ . $HOME/venv/apio/bin/activate
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/verilog/01-ledon$ apio --version
+Apio CLI version 1.3.0 (generic-pypi-2026-02-25)
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/verilog/01-ledon$
+```
 
 # TODO
 
