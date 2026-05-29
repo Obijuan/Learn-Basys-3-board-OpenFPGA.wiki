@@ -11815,8 +11815,10 @@ Apio CLI version 1.3.0 (generic-pypi-2026-02-25)
 # TODO
 
 ## Fase 0.3: Instalacion del paquete desde apio
-- [ ] Poner en marcha apio
-- [ ] Apuntar la versión
+- [x] Poner en marcha apio
+- [x] Apuntar la versión
+- [ ] Comprobar si es la última versión
+- [ ] Instalar la última version
 - [ ] Instalar paquetes, para familiarizarme con el sistema
 - [ ] Sacar una release de apio
 - [ ] Release en pypi!!
