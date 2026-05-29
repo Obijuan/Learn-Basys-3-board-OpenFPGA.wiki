@@ -11785,6 +11785,10 @@ Sigo avanzando con la fase 0.2. ¡Ya tengo un paquete con los binarios en github
 
 # Viernes, 29-Mayo-2026
 
+La fase 0.2 ya está terminada!!! A partir de ahora, para sintetizar para la Basys3, basta con instalar la toolchain que está en este repositorio: https://github.com/FPGAwars/tools-openxc7
+
+Se instala en Linux fácilmente ejecutando el script `install.sh`
+
 ## Fase 0.2
 - [x] Tools-openxc7: Crear un instalador para oss-cad-suite
 - [x] Tools-openxc7: Escribir instrucciones (uso de openxc7 sin apio)
