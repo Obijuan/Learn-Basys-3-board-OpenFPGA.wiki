@@ -11788,13 +11788,12 @@ Sigo avanzando con la fase 0.2. ¡Ya tengo un paquete con los binarios en github
 ## Fase 0.2
 - [x] Tools-openxc7: Crear un instalador para oss-cad-suite
 - [x] Tools-openxc7: Escribir instrucciones (uso de openxc7 sin apio)
-- [ ] Learn-basys3: Escribir instrucciones de instalacion
 - [ ] Anunciarlo en FPGAwars
 - [ ] Anunciarlo en github (issue)
 
 # TODO
 
-* Learn_Basys3: Instrucciones de como sintetizar el hola mundo: instalacion de herramientas
+- [ ] Learn-basys3: Escribir instrucciones de instalacion
 * A partir de aquí la comunidad ya puede hacer pruebas...
 * Comenzar la integración con apio
 * Que se pueda instalar: apio install tools-openxc7
