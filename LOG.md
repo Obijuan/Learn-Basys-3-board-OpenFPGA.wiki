@@ -11792,29 +11792,32 @@ Se instala en Linux fácilmente ejecutando el script `install.sh`
 En el README de este repositorio (Learn-Basys-3-board) están las instrucciones para instalar la toolchain y realizar las pruebas
 A partir de ahora la comunidad ya puede hacer pruebas, aunque sea sin apio
 
+Ya está anunciado en FPGAwars, por si alguien lo quiere probar. Es el momento de pasar a  la fase 0.3!!
+
 ## Fase 0.2
 - [x] Tools-openxc7: Crear un instalador para oss-cad-suite
 - [x] Tools-openxc7: Escribir instrucciones (uso de openxc7 sin apio)
 - [x] Learn-basys3: Escribir instrucciones de instalacion
 - [x] Anunciarlo en github (issue)
-- [ ] Anunciarlo en FPGAwars
+- [x] Anunciarlo en FPGAwars
 
 
 # TODO
 
-* Comenzar la integración con apio
-* Que se pueda instalar: apio install tools-openxc7
+## Fase 0.3: Instalacion del paquete desde apio
+- [ ] Sacar una release de apio
+- [ ] Release en pypi!!
+- [ ] Crear el fichero remoto
+- [ ] Seguir las instrucciones de Zapta
+- [ ] Objetivo: Que se instale el paquete con `apio packages install openxc7`
+- [ ] Comprobar que se tiene acceso a todas las herramientas con `apio raw`
+
+# TODO
 * Sintetizar usando apio raw
-
-
-# TODO
 * VGA!!
 
 Otros:
 * Tiny asm/disasm: https://ret.futo.org/riscv/
 * https://github.com/BrunoLevy/TinyPrograms/blob/main/hello_graphics.c
-
-
-
 
 
