@@ -11805,6 +11805,9 @@ Ya está anunciado en FPGAwars, por si alguien lo quiere probar. Es el momento d
 # TODO
 
 ## Fase 0.3: Instalacion del paquete desde apio
+- [ ] Poner en marcha apio
+- [ ] Apuntar la versión
+- [ ] Instalar paquetes, para familiarizarme con el sistema
 - [ ] Sacar una release de apio
 - [ ] Release en pypi!!
 - [ ] Crear el fichero remoto
