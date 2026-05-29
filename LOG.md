@@ -11789,16 +11789,19 @@ La fase 0.2 ya está terminada!!! A partir de ahora, para sintetizar para la Bas
 
 Se instala en Linux fácilmente ejecutando el script `install.sh`
 
+En el README de este repositorio (Learn-Basys-3-board) están las instrucciones para instalar la toolchain y realizar las pruebas
+A partir de ahora la comunidad ya puede hacer pruebas, aunque sea sin apio
+
 ## Fase 0.2
 - [x] Tools-openxc7: Crear un instalador para oss-cad-suite
 - [x] Tools-openxc7: Escribir instrucciones (uso de openxc7 sin apio)
-- [ ] Anunciarlo en FPGAwars
+- [x] Learn-basys3: Escribir instrucciones de instalacion
 - [ ] Anunciarlo en github (issue)
+- [ ] Anunciarlo en FPGAwars
+
 
 # TODO
 
-- [ ] Learn-basys3: Escribir instrucciones de instalacion
-* A partir de aquí la comunidad ya puede hacer pruebas...
 * Comenzar la integración con apio
 * Que se pueda instalar: apio install tools-openxc7
 * Sintetizar usando apio raw
