@@ -11812,12 +11812,14 @@ Apio CLI version 1.3.0 (generic-pypi-2026-02-25)
 (apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA/verilog/01-ledon$
 ```
 
+La última versión estable de apio es la **2026-04-03**, que se corresponde con la **version 1.4.2**
+
 # TODO
 
 ## Fase 0.3: Instalacion del paquete desde apio
 - [x] Poner en marcha apio
 - [x] Apuntar la versión
-- [ ] Comprobar si es la última versión
+- [x] Comprobar si es la última versión
 - [ ] Instalar la última version
 - [ ] Instalar paquetes, para familiarizarme con el sistema
 - [ ] Sacar una release de apio
