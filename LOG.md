@@ -11796,7 +11796,7 @@ A partir de ahora la comunidad ya puede hacer pruebas, aunque sea sin apio
 - [x] Tools-openxc7: Crear un instalador para oss-cad-suite
 - [x] Tools-openxc7: Escribir instrucciones (uso de openxc7 sin apio)
 - [x] Learn-basys3: Escribir instrucciones de instalacion
-- [ ] Anunciarlo en github (issue)
+- [x] Anunciarlo en github (issue)
 - [ ] Anunciarlo en FPGAwars
 
 
