@@ -11814,13 +11814,18 @@ Apio CLI version 1.3.0 (generic-pypi-2026-02-25)
 
 La última versión estable de apio es la **2026-04-03**, que se corresponde con la **version 1.4.2**
 
-# TODO
-
 ## Fase 0.3: Instalacion del paquete desde apio
 - [x] Poner en marcha apio
 - [x] Apuntar la versión
 - [x] Comprobar si es la última versión
-- [ ] Instalar la última version
+
+# Sábado, 30-Mayo-2026
+
+
+# TODO
+
+## Fase 0.3: Instalacion del paquete desde apio
+- [ ] Instalar la última version de apio
 - [ ] Instalar paquetes, para familiarizarme con el sistema
 - [ ] Sacar una release de apio
 - [ ] Release en pypi!!
