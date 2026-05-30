@@ -11889,6 +11889,28 @@ Instalamos la herramienta invoke
 ```
 pip install invoke
 ```
+Para ver todas las tareas disponibles hay que ejecutar: `inv --list`
+
+```bash
+(.venv) obijuan@JANEL:~/Develop/FPGAwars/apio$ inv --list
+Available tasks:
+
+  clean (c)             Clean caches, artifacts, and temporary files.
+  docs-viewer (dv)      Run a local http server to view the Apio docs.
+  install-apio (ia)     Install apio package from source code.
+  install-deps (id)     Install development tools. Since we do at at the top
+                        of this file
+  lint (l)              Lint only.
+  test (t)              Lint and run all tests using the latest Python.
+  test-all (ta)         Lint and run all tests using all Python versions.
+  test-coverage (tc)    Generate test coverage report. Use --no-viewer or -n
+                        to suppress
+  uninstall-apio (ua)   Uninstall the apio package.
+  view-coverage (vc)    View test coverage from a previous run of 'test-
+                        coverage'.
+
+(.venv) obijuan@JANEL:~/Develop/FPGAwars/apio$
+```
 
 # TODO
 
@@ -11896,7 +11918,7 @@ pip install invoke
 - [x] Instalar la última version de apio
 - [x] Instalar paquetes, para familiarizarme con el sistema
 - [x] Clonar el repositorio de apio desde cero
-- [ ] Establecer el entorno virtual para pruebas
+- [x] Establecer el entorno virtual para pruebas
 - [ ] familiarizarme con invoke
 - [ ] Probar los tests en local
 - [ ] Crear el fichero remoto
