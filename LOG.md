@@ -11872,7 +11872,23 @@ All Apio packages are installed OK.
 (apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA$ 
 ```
 
+En el repo de desarollo de apio creamos el entorno virtual:
 
+```
+python3 -m venv .venv
+```
+
+y entramos:
+
+```
+. .venv/bin/activate
+```
+
+Instalamos la herramienta invoke
+
+```
+pip install invoke
+```
 
 # TODO
 
