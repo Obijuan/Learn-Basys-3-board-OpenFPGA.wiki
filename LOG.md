@@ -11879,7 +11879,7 @@ All Apio packages are installed OK.
 ## Fase 0.3: Instalacion del paquete desde apio
 - [x] Instalar la última version de apio
 - [x] Instalar paquetes, para familiarizarme con el sistema
-- [ ] Clonar el repositorio de apio desde cero
+- [x] Clonar el repositorio de apio desde cero
 - [ ] Crear el fichero remoto
 - [ ] Seguir las instrucciones de Zapta
 - [ ] Objetivo: Que se instale el paquete con `apio packages install openxc7`
