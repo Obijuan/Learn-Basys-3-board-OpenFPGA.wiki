@@ -11838,12 +11838,47 @@ Apio CLI version 1.4.2 (generic-pypi-2026-04-05)
   * Yosys 0.63+173
   * openFPGALoader v1.1.1
 
+En el nuevo apio no se pueden instalar paquetes por separado, sino que se instalan todos de golpe...
+
+Estos son los resultados:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA$ apio packages list
+Fetching 'https://github.com/fpgawars/apio/raw/main/remote-config/apio-1.4.x.jsonc'
+
+Apio Packages Status                                                                            
+┌─────────────────┬──────────────┬────────────────┬─────────────────────────────────┬──────────┐
+│  PACKAGE NAME   │  VERSION     │  PLATFORM      │  DESCRIPTION                    │  STATUS  │
+├─────────────────┼──────────────┼────────────────┼─────────────────────────────────┼──────────┤
+│  definitions    │  2026.04.27  │  linux-x86-64  │  Apio definitions               │  OK      │
+├─────────────────┼──────────────┼────────────────┼─────────────────────────────────┼──────────┤
+│  examples       │  2026.04.03  │  linux-x86-64  │  Apio project examples          │  OK      │
+├─────────────────┼──────────────┼────────────────┼─────────────────────────────────┼──────────┤
+│  oss-cad-suite  │  2026.03.24  │  linux-x86-64  │  Yosys HQ oss-cad-suite         │  OK      │
+├─────────────────┼──────────────┼────────────────┼─────────────────────────────────┼──────────┤
+│  verible        │  2025.12.26  │  linux-x86-64  │  Chips Aliance Verible toolset  │  OK      │
+└─────────────────┴──────────────┴────────────────┴─────────────────────────────────┴──────────┘
+
+All Apio packages are installed OK.
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA$
+```
+
+Esto es lo que ocurre al instalar los paquetes:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA$ apio packages install
+Fetching 'https://github.com/fpgawars/apio/raw/main/remote-config/apio-1.4.x.jsonc'
+All Apio packages are installed OK.
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA$ 
+```
+
+
 
 # TODO
 
 ## Fase 0.3: Instalacion del paquete desde apio
 - [x] Instalar la última version de apio
-- [ ] Instalar paquetes, para familiarizarme con el sistema
+- [x] Instalar paquetes, para familiarizarme con el sistema
 - [ ] Sacar una release de apio
 - [ ] Release en pypi!!
 - [ ] Crear el fichero remoto
