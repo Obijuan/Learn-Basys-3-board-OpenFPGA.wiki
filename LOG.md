@@ -11880,6 +11880,9 @@ All Apio packages are installed OK.
 - [x] Instalar la última version de apio
 - [x] Instalar paquetes, para familiarizarme con el sistema
 - [x] Clonar el repositorio de apio desde cero
+- [ ] Establecer el entorno virtual para pruebas
+- [ ] familiarizarme con invoke
+- [ ] Probar los tests en local
 - [ ] Crear el fichero remoto
 - [ ] Seguir las instrucciones de Zapta
 - [ ] Objetivo: Que se instale el paquete con `apio packages install openxc7`
