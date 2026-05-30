@@ -11826,12 +11826,23 @@ La última versión estable de apio es la **2026-04-03**, que se corresponde con
   * Yosys 0.61+112
   * openFPGALoader v1.0.0
 
+Ya he actualizado a la última versión:
+
+```bash
+(apio) obijuan@JANEL:~/Develop/Learn-Basys-3-board-OpenFPGA$ apio --version
+Apio CLI version 1.4.2 (generic-pypi-2026-04-05)
+```
+
+* Apio version 1.4.2
+  * oss-cad-suite: 2026.03.24
+  * Yosys 0.63+173
+  * openFPGALoader v1.1.1
 
 
 # TODO
 
 ## Fase 0.3: Instalacion del paquete desde apio
-- [ ] Instalar la última version de apio
+- [x] Instalar la última version de apio
 - [ ] Instalar paquetes, para familiarizarme con el sistema
 - [ ] Sacar una release de apio
 - [ ] Release en pypi!!
