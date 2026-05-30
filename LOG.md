@@ -11821,6 +11821,12 @@ La última versión estable de apio es la **2026-04-03**, que se corresponde con
 
 # Sábado, 30-Mayo-2026
 
+* Apio version 1.3.0
+  * oss-cad-suite: 2026-02-04
+  * Yosys 0.61+112
+  * openFPGALoader v1.0.0
+
+
 
 # TODO
 
