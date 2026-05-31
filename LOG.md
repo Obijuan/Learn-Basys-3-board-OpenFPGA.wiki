@@ -11927,6 +11927,7 @@ Available tasks:
 ## Fase 0.3: Instalacion del paquete desde apio
 - [x] familiarizarme con invoke
 - [x] Probar los tests en local
+- [ ] Cambiar a version 1.5.0
 - [ ] Crear el fichero remoto
 - [ ] Seguir las instrucciones de Zapta
 - [ ] Objetivo: Que se instale el paquete con `apio packages install openxc7`
