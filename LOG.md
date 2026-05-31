@@ -11912,13 +11912,19 @@ Available tasks:
 (.venv) obijuan@JANEL:~/Develop/FPGAwars/apio$
 ```
 
-# TODO
-
 ## Fase 0.3: Instalacion del paquete desde apio
 - [x] Instalar la última version de apio
 - [x] Instalar paquetes, para familiarizarme con el sistema
 - [x] Clonar el repositorio de apio desde cero
 - [x] Establecer el entorno virtual para pruebas
+
+# Domingo, 31-Mayo-2026
+
+
+
+# TODO
+
+## Fase 0.3: Instalacion del paquete desde apio
 - [ ] familiarizarme con invoke
 - [ ] Probar los tests en local
 - [ ] Crear el fichero remoto
