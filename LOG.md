@@ -11936,6 +11936,13 @@ Available tasks:
 
 # TODO
 
+## Fase 0.4: Añadir la placa Basys3
+- [ ] Añadir la nueva arquitectura: xilinx. En fpgas.json
+- [ ] Añadir la nueva placa: Basys3
+- [ ] Implementar apio build
+- [ ] Implementar el nuevo fichero de SConst
+- [ ] Implementar apio upload
+
 # TODO
 * VGA!!
 
