@@ -11927,9 +11927,8 @@ Available tasks:
 ## Fase 0.3: Instalacion del paquete desde apio
 - [x] familiarizarme con invoke
 - [x] Probar los tests en local
-- [ ] Cambiar a version 1.5.0
-- [ ] Crear el fichero remoto: apio-1.5.x.jsonc
-- [ ] Seguir las instrucciones de Zapta
+- [x] Cambiar a version 1.5.0
+- [x] Crear el fichero remoto: apio-1.5.x.jsonc
 - [ ] Objetivo: Que se instale el paquete con `apio packages install openxc7`
 - [ ] Comprobar que se tiene acceso a todas las herramientas con `apio raw`
 
