@@ -11928,7 +11928,7 @@ Available tasks:
 - [x] familiarizarme con invoke
 - [x] Probar los tests en local
 - [ ] Cambiar a version 1.5.0
-- [ ] Crear el fichero remoto
+- [ ] Crear el fichero remoto: apio-1.5.x.jsonc
 - [ ] Seguir las instrucciones de Zapta
 - [ ] Objetivo: Que se instale el paquete con `apio packages install openxc7`
 - [ ] Comprobar que se tiene acceso a todas las herramientas con `apio raw`
