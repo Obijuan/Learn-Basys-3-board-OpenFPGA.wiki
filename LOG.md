@@ -11932,8 +11932,9 @@ Available tasks:
 - [x] tool-openxc7: Dar permiso de escritura a todos los ficheros: chmod -R +x folder
 - [x] Re-empaquetado de tool-openxc7
 - [x] Subir nuevo tgz al repo
-- [ ] Objetivo: Que se instale el paquete con `apio packages install`
+- [x] Objetivo: Que se instale el paquete con `apio packages install`
 - [ ] Comprobar que se tiene acceso a todas las herramientas con `apio raw`
+- [ ] Sintetizar el hola mundo con un makefile usando apio raw
 
 # TODO
 * Sintetizar usando apio raw
