@@ -11920,9 +11920,7 @@ Available tasks:
 
 # Domingo, 31-Mayo-2026
 
-
-
-# TODO
+¡Ya he podido sintetizar desde apio con apio raw!! La toolchain se instala automáticamente con apio 1.5.0, y el apio raw ha funciona perfecto!!! Vaaaamos!!!!!
 
 ## Fase 0.3: Instalacion del paquete desde apio
 - [x] familiarizarme con invoke
@@ -11933,11 +11931,12 @@ Available tasks:
 - [x] Re-empaquetado de tool-openxc7
 - [x] Subir nuevo tgz al repo
 - [x] Objetivo: Que se instale el paquete con `apio packages install`
-- [ ] Comprobar que se tiene acceso a todas las herramientas con `apio raw`
-- [ ] Sintetizar el hola mundo con un makefile usando apio raw
+- [x] Comprobar que se tiene acceso a todas las herramientas con `apio raw`
+- [x] Sintetizar el hola mundo con un makefile usando apio raw
 
 # TODO
-* Sintetizar usando apio raw
+
+# TODO
 * VGA!!
 
 Otros:
