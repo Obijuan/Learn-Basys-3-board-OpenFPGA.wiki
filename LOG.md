@@ -11929,7 +11929,10 @@ Available tasks:
 - [x] Probar los tests en local
 - [x] Cambiar a version 1.5.0
 - [x] Crear el fichero remoto: apio-1.5.x.jsonc
-- [ ] Objetivo: Que se instale el paquete con `apio packages install openxc7`
+- [ ] tool-openxc7: Dar permiso de escritura a todos los ficheros: chmod -R +x folder
+- [ ] Re-empaquetado de tool-openxc7
+- [ ] Subir nuevo tgz al repo
+- [ ] Objetivo: Que se instale el paquete con `apio packages install`
 - [ ] Comprobar que se tiene acceso a todas las herramientas con `apio raw`
 
 # TODO
