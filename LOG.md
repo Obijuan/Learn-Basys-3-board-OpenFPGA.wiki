@@ -11942,7 +11942,8 @@ Available tasks:
 
 ## Fase 0.4: Añadir la placa Basys3
 - [x] Añadir la nueva arquitectura: xilinx. En fpgas.json
-- [ ] Poner en marcha el hola mundo de ice40
+- [x] Poner en marcha el hola mundo de ice40
+- [ ] Meter la placa Basys3 en apio
 - [ ] Modificar el hola mundo para la fpga de xilinx
 - [ ] Añadir la nueva placa: Basys3
 - [ ] Implementar apio build
