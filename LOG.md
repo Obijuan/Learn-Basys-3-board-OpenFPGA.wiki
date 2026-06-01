@@ -11946,6 +11946,7 @@ Available tasks:
 - [x] Meter la placa Basys3 en apio
 - [x] Hacer que funcione apio boards
 - [x] Modificar el hola mundo para la fpga de xilinx
+- [x] Solucionar error: "Unexpected fpga_arch value xilinx"
 - [ ] Solucionar error: "Apio SConstruct dispatch error: unknown arch [4]"
 - [ ] Implementar apio build
 - [ ] Implementar el nuevo fichero de SConst
