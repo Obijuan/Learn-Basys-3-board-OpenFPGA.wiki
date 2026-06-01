@@ -11934,6 +11934,10 @@ Available tasks:
 - [x] Comprobar que se tiene acceso a todas las herramientas con `apio raw`
 - [x] Sintetizar el hola mundo con un makefile usando apio raw
 
+# Lunes, 1-Junio-2026
+
+
+
 # TODO
 
 ## Fase 0.4: Añadir la placa Basys3
