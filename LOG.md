@@ -11945,7 +11945,8 @@ Available tasks:
 - [x] Poner en marcha el hola mundo de ice40
 - [x] Meter la placa Basys3 en apio
 - [x] Hacer que funcione apio boards
-- [ ] Modificar el hola mundo para la fpga de xilinx
+- [x] Modificar el hola mundo para la fpga de xilinx
+- [ ] Solucionar error: "Apio SConstruct dispatch error: unknown arch [4]"
 - [ ] Implementar apio build
 - [ ] Implementar el nuevo fichero de SConst
 - [ ] Implementar apio upload
