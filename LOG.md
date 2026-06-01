@@ -11944,7 +11944,7 @@ Available tasks:
 - [x] Añadir la nueva arquitectura: xilinx. En fpgas.json
 - [x] Poner en marcha el hola mundo de ice40
 - [x] Meter la placa Basys3 en apio
-- [ ] Hacer que funcione apio boards
+- [x] Hacer que funcione apio boards
 - [ ] Modificar el hola mundo para la fpga de xilinx
 - [ ] Implementar apio build
 - [ ] Implementar el nuevo fichero de SConst
