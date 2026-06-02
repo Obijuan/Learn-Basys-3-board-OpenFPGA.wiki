@@ -11936,10 +11936,6 @@ Available tasks:
 
 # Lunes, 1-Junio-2026
 
-
-
-# TODO
-
 ## Fase 0.4: Añadir la placa Basys3
 - [x] Añadir la nueva arquitectura: xilinx. En fpgas.json
 - [x] Poner en marcha el hola mundo de ice40
@@ -11947,6 +11943,12 @@ Available tasks:
 - [x] Hacer que funcione apio boards
 - [x] Modificar el hola mundo para la fpga de xilinx
 - [x] Solucionar error: "Unexpected fpga_arch value xilinx"
+
+# Martes, 2-Junio-2026
+
+# TODO
+
+## Fase 0.4: Añadir la placa Basys3
 - [ ] Solucionar error: "Apio SConstruct dispatch error: unknown arch [4]"
 - [ ] Implementar apio build
 - [ ] Implementar el nuevo fichero de SConst
