@@ -11943,13 +11943,14 @@ Available tasks:
 - [x] Hacer que funcione apio boards
 - [x] Modificar el hola mundo para la fpga de xilinx
 - [x] Solucionar error: "Unexpected fpga_arch value xilinx"
+- [x] Solucionar error: "Apio SConstruct dispatch error: unknown arch [4]"
 
 # Martes, 2-Junio-2026
 
 # TODO
 
 ## Fase 0.4: Añadir la placa Basys3
-- [ ] Solucionar error: "Apio SConstruct dispatch error: unknown arch [4]"
+
 - [ ] Implementar apio build
 - [ ] Implementar el nuevo fichero de SConst
 - [ ] Implementar apio upload
