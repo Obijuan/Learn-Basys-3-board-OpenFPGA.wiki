@@ -11945,15 +11945,20 @@ Available tasks:
 - [x] Solucionar error: "Unexpected fpga_arch value xilinx"
 - [x] Solucionar error: "Apio SConstruct dispatch error: unknown arch [4]"
 
-# Martes, 2-Junio-2026
+# Sábado, 6-Junio-2026
 
-# TODO
+Ya tengo una primera versión que sintetiza y carga el ledon en la basys 3 usando apio!!! Esto es un gran avance!!!!
 
 ## Fase 0.4: Añadir la placa Basys3
+- [x] Implementar apio build
+- [x] Implementar el nuevo fichero de SConst
+- [x] Implementar apio upload
 
-- [ ] Implementar apio build
-- [ ] Implementar el nuevo fichero de SConst
-- [ ] Implementar apio upload
+
+# TODO
+## Fase 0.4: Añadir la placa Basys3
+- [ ] Localizar los parametros de la fpga a pasar
+- [ ] Implementacion de los parametros
 
 # TODO
 * VGA!!
