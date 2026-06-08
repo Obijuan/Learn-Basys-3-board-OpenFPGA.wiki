@@ -11954,11 +11954,19 @@ Ya tengo una primera versión que sintetiza y carga el ledon en la basys 3 usand
 - [x] Implementar el nuevo fichero de SConst
 - [x] Implementar apio upload
 
+# Domingo, 7-Junio-2026
+
+Fase 0.4 completada!!! Ya está la placa Basys3 incluida!!! De momento está probado con el hola mundo (ledon). El ejemplo NO está incluido todavía en apio-examples...
+
+## Fase 0.4: Añadir la placa Basys3
+- [x] Localizar los parametros de la fpga a pasar
+- [x] Implementacion de los parametros
+
+
 
 # TODO
-## Fase 0.4: Añadir la placa Basys3
-- [ ] Localizar los parametros de la fpga a pasar
-- [ ] Implementacion de los parametros
+
+
 
 # TODO
 * VGA!!
