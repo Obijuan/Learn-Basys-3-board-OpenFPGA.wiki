@@ -11966,7 +11966,7 @@ Fase 0.4 completada!!! Ya está la placa Basys3 incluida!!! De momento está pro
 
 # TODO
 
-
+## Fase 0.5: Add the hello world verilog project in apio-examples
 
 # TODO
 * VGA!!
