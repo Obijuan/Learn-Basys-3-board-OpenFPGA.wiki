@@ -11965,10 +11965,16 @@ Fase 0.4 completada!!! Ya está la placa Basys3 incluida!!! De momento está pro
 
 # Lunes, 8-Junio-2026
 
+Ya tengo la fase 0.5 terminada. Hay que esperar a que se genere el paquete para probarlo más a fondo, y que la gente lo pueda usar
+
+## Fase 0.5: Add the hello world verilog project in apio-examples
+- [x] Subir el ejemplo al repositorio
 
 # TODO
 
 ## Fase 0.5: Add the hello world verilog project in apio-examples
+- [ ] Anunciar en la issue
+- [ ] Anunciar en FPGAwars en cuanto esté disponible el paquete
 
 # TODO
 * VGA!!
