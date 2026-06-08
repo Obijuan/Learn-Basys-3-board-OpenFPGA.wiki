@@ -11962,13 +11962,12 @@ Fase 0.4 completada!!! Ya está la placa Basys3 incluida!!! De momento está pro
 - [x] Localizar los parametros de la fpga a pasar
 - [x] Implementacion de los parametros
 
-
-
-# TODO
+# Lunes, 8-Junio-2026
 
 ## Fase 0.4: Añadir la placa Basys3
-* Indicar en issue que fase finalizada
-* Mensaje a FPGAwars: Fase 0.4 finalizada! (no estoy seguro... igual en la próxima)
+- [x] Indicar en issue que fase finalizada
+
+# TODO
 
 ## Fase 0.5: Add the hello world verilog project in apio-examples
 
