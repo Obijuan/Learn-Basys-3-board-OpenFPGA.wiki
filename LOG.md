@@ -11969,11 +11969,11 @@ Ya tengo la fase 0.5 terminada. Hay que esperar a que se genere el paquete para 
 
 ## Fase 0.5: Add the hello world verilog project in apio-examples
 - [x] Subir el ejemplo al repositorio
+- [x] Anunciar en la issue
 
 # TODO
 
 ## Fase 0.5: Add the hello world verilog project in apio-examples
-- [ ] Anunciar en la issue
 - [ ] Anunciar en FPGAwars en cuanto esté disponible el paquete
 
 # TODO
