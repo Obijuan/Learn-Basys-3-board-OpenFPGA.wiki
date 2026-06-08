@@ -11961,11 +11961,10 @@ Fase 0.4 completada!!! Ya está la placa Basys3 incluida!!! De momento está pro
 ## Fase 0.4: Añadir la placa Basys3
 - [x] Localizar los parametros de la fpga a pasar
 - [x] Implementacion de los parametros
+- [x] Indicar en issue que fase finalizada
 
 # Lunes, 8-Junio-2026
 
-## Fase 0.4: Añadir la placa Basys3
-- [x] Indicar en issue que fase finalizada
 
 # TODO
 
