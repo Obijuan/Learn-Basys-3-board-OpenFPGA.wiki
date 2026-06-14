@@ -12038,6 +12038,84 @@ Este es el fichero que se obtiene:
 Sin embargo, en el caso de `nextpnr-xilinx` NO existe el flag `--report`
 He visto que hay una forma alternativa: ejecutando scripts en python
 
+El fichero de report se genera así:
+
+```bash
+(.venv) obijuan@JANEL:~/Develop/FPGAwars/apio/ledon$ apio raw -- nextpnr-xilinx --chipdb /home/obijuan/.apio/packages/openxc7/chipdb/xc7a35tcpg236.bin --xdc basys3.xdc --json _build/default/hardware.json --fasm _build/default/hardware.fasm --post-route report.py -q
+```
+
+Se le pasa el parámetro `--post-route` que ejecuta el script `report.py`, que es el que genera el fichero de report
+
+Este es el **report.py**. La variable `ctx` la establece el `nextpnr-xilinx`, y llama al script:
+
+```python
+import json
+
+
+print()
+
+# -- Collect total FPGA resources
+resources_total = {}
+for bel in ctx.getBels():
+    bel_type = ctx.getBelType(bel)
+    resources_total[bel_type] = resources_total.get(bel_type, 0) + 1
+
+# -- Actual resources used by the current design
+resources_used = {}
+for cell_name, cell_info in ctx.cells:
+    cell_type = str(cell_info.type)
+    resources_used[cell_type] = resources_used.get(cell_type, 0) + 1
+
+# -- Build the final blank report json file
+report = {
+    "critical_paths": [],
+    "fmax": {},
+    "utilization": {
+    }
+}
+
+# --- Fill in the report json
+for res, amount in resources_used.items():
+    cell = {
+        "available": resources_total[res],
+        "used": amount
+    }
+    report["utilization"][res] = cell
+    # print(f"* {res}: {amount} / {resources_total[res]}")
+
+# -- Generate the report file
+with open("_build/default/hardware.pnr", "w") as f:
+    json.dump(report, f, indent=4)
+```
+
+Este es el fichero `_build/default/hardware.pnr` que se genera:
+
+```json
+{
+    "critical_paths": [],
+    "fmax": {},
+    "utilization": {
+        "IOB33_OUTBUF": {
+            "available": 250,
+            "used": 16
+        },
+        "PAD": {
+            "available": 512,
+            "used": 16
+        },
+        "PSEUDO_GND": {
+            "available": 18055,
+            "used": 1
+        },
+        "PSEUDO_VCC": {
+            "available": 18055,
+            "used": 1
+        }
+    }
+}
+```
+
+
 # TODO
 
 ## Fase 0.5: Add the hello world verilog project in apio-examples
