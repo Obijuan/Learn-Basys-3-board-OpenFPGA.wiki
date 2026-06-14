@@ -12114,6 +12114,12 @@ Este es el fichero `_build/default/hardware.pnr` que se genera:
     }
 }
 ```
+El script lo renombrado a "report-xilinx.py" y está metido en un directorio de apio. Así es como hay que invocarlo para hacer las pruebas:
+
+```bash
+(.venv) obijuan@JANEL:~/Develop/FPGAwars/apio/ledon$ apio raw -- nextpnr-xilinx --chipdb /home/obijuan/.apio/packages/openxc7/chipdb/xc7a35tcpg236.bin --xdc basys3.xdc --json _build/default/hardware.json --fasm _build/default/hardware.fasm --post-route ../apio/scons/report-xilinx.py -q
+```
+
 
 
 # TODO
