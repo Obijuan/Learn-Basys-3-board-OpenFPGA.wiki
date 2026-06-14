@@ -12119,8 +12119,8 @@ El script lo renombrado a "report-xilinx.py" y está metido en un directorio de 
 ```bash
 (.venv) obijuan@JANEL:~/Develop/FPGAwars/apio/ledon$ apio raw -- nextpnr-xilinx --chipdb /home/obijuan/.apio/packages/openxc7/chipdb/xc7a35tcpg236.bin --xdc basys3.xdc --json _build/default/hardware.json --fasm _build/default/hardware.fasm --post-route ../apio/scons/report-xilinx.py -q
 ```
-
-
+## Fase 0.5: Add the hello world verilog project in apio-examples
+- [x] Almacenar report.py en la estructura de apio
 
 # TODO
 
@@ -12128,7 +12128,7 @@ El script lo renombrado a "report-xilinx.py" y está metido en un directorio de 
 - [ ] Anunciar en FPGAwars en cuanto esté disponible el paquete
 
 # TODO
-* Almacenar report.py en la estructura de apio
+* Pasar el apio_home a scons (para localizar el archivo report-xilinx.py)
 * scons-xilinx: Hacer en el build que se genere el report!
 * Bug: comprobar que `apio report` funciona aunque NO esté construido el hardware.pnr (se debería construir automaticamente)
 * Comprobar que apio report funciona ok en todos los casos
