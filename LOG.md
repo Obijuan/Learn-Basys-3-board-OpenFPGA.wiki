@@ -12122,6 +12122,10 @@ Este es el fichero `_build/default/hardware.pnr` que se genera:
 - [ ] Anunciar en FPGAwars en cuanto esté disponible el paquete
 
 # TODO
+* Almacenar report.py en la estructura de apio
+* scons-xilinx: Hacer en el build que se genere el report!
+* Bug: comprobar que `apio report` funciona aunque NO esté construido el hardware.pnr (se debería construir automaticamente)
+* Comprobar que apio report funciona ok en todos los casos
 * Apio examples: pasar los test
   - [ ] apio report -e default
 * Hacer tests para nueva arquitectura Xilinx (test-projects.py)
