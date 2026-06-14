@@ -11971,6 +11971,73 @@ Ya tengo la fase 0.5 terminada. Hay que esperar a que se genere el paquete para 
 - [x] Subir el ejemplo al repositorio
 - [x] Anunciar en la issue
 
+# Domingo, 14-Junio-2026
+
+La fase 0.5 en realidad no está terminada. He encontrado varios problemas. Uno es que la rama se ha pasado de master a main, y yo los commits los hacía a master. Ahora ya los he hecho en main
+
+Pero para generar la distribución diaria (pre-release) de los ejemplos, se llama a un test... que falla con xilinx
+
+Lo que está fallando es el comando `apio report`:
+
+```bash
+(.venv) obijuan@JANEL:~/Develop/FPGAwars/apio/ledon$ apio report
+Using env default (basys3)
+Setting shell vars.
+-----------------------------------------------------------------------
+scons: *** [report] Source `_build/default/hardware.pnr' not found, needed by target `report'.
+====================== [ERROR] Took 0.14 seconds ======================
+```
+
+En el caso de la ice-40, siempre que se llama a `build` se genera un report en el fichero `_build/default/hardware.pnr`. Para el caso del ledon para la alhambra-ii, para generar este report se usa el siguiente comando:
+
+```bash
+nextpnr-ice40 --hx8k --package tq144:4k 
+    --json _build/default/hardware.json 
+    --asc _build/default/hardware.asc 
+    --report _build/default/hardware.pnr 
+    --pcf pinout.pcf -q
+```
+
+El parámetro clave para generar el informe es `--report _build/default/hardware.pnr`
+
+Este es el fichero que se obtiene:
+
+```json
+{
+  "critical_paths": [], 
+  "fmax": {}, 
+  "utilization": {
+    "ICESTORM_LC": {
+      "available": 7680,
+      "used": 2
+     }, 
+    "ICESTORM_PLL": {
+      "available": 2, 
+      "used": 0
+    }, 
+    "ICESTORM_RAM": {
+      "available": 32, 
+      "used": 0
+     }, 
+     "SB_GB": {
+       "available": 8,
+       "used": 0
+     }, 
+     "SB_IO": {
+       "available": 256, 
+       "used": 8
+     }, 
+     "SB_WARMBOOT": {
+       "available": 1, 
+       "used": 0
+     }
+  }
+}
+```
+
+Sin embargo, en el caso de `nextpnr-xilinx` NO existe el flag `--report`
+He visto que hay una forma alternativa: ejecutando scripts en python
+
 # TODO
 
 ## Fase 0.5: Add the hello world verilog project in apio-examples
