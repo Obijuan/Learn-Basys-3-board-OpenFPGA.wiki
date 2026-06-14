@@ -11977,6 +11977,8 @@ Ya tengo la fase 0.5 terminada. Hay que esperar a que se genere el paquete para 
 - [ ] Anunciar en FPGAwars en cuanto esté disponible el paquete
 
 # TODO
+* Apio examples: pasar los test
+  - [ ] apio report -e default
 * Hacer tests para nueva arquitectura Xilinx (test-projects.py)
 * Hacer release de apio-definitions
 * Hacer release de apio-examples
