@@ -12122,16 +12122,20 @@ El script lo renombrado a "report-xilinx.py" y está metido en un directorio de 
 ## Fase 0.5: Add the hello world verilog project in apio-examples
 - [x] Almacenar report.py en la estructura de apio
 
+# Monday, 15-Junio-2026
+
+## Fase 0.5: Add the hello world verilog project in apio-examples
+- [x] scons-xilinx: Hacer en el build que se genere el report!
+- [x] Bug: comprobar que `apio report` funciona aunque NO esté construido el hardware.pnr (se debería construir automaticamente)
+- [x] Comprobar que apio report funciona ok en todos los casos
+
 # TODO
 
 ## Fase 0.5: Add the hello world verilog project in apio-examples
 - [ ] Anunciar en FPGAwars en cuanto esté disponible el paquete
 
 # TODO
-* Pasar el apio_home a scons (para localizar el archivo report-xilinx.py)
-* scons-xilinx: Hacer en el build que se genere el report!
-* Bug: comprobar que `apio report` funciona aunque NO esté construido el hardware.pnr (se debería construir automaticamente)
-* Comprobar que apio report funciona ok en todos los casos
+
 * Apio examples: pasar los test
   - [ ] apio report -e default
 * Hacer tests para nueva arquitectura Xilinx (test-projects.py)
