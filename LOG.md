@@ -12133,6 +12133,8 @@ El script lo renombrado a "report-xilinx.py" y está metido en un directorio de 
 
 ## Fase 0.5: Add the hello world verilog project in apio-examples
 - [x] Apio examples: pasar los test
+- [x] Probar apio examples desde cero con la basys3
+- [x] Hacer release de apio-examples
 
 # TODO
 
@@ -12140,8 +12142,6 @@ El script lo renombrado a "report-xilinx.py" y está metido en un directorio de 
 - [ ] Anunciar en FPGAwars en cuanto esté disponible el paquete
 
 # TODO
-* Probar apio examples desde cero con la basys3
-* Hacer release de apio-examples
 * Hacer release de apio-definitions
 * Hacer tests para nueva arquitectura Xilinx (test-projects.py)
 * VGA!!
