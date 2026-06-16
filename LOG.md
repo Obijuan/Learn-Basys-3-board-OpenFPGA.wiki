@@ -12139,13 +12139,16 @@ El script lo renombrado a "report-xilinx.py" y está metido en un directorio de 
 
 # TODO
 
-## Fase 0.5: Add the hello world verilog project in apio-examples
-- [ ] Anunciar en FPGAwars en cuanto esté disponible el paquete
+## Fase 0.6: Testing on different linux systems
+- [ ] Hacer tests para nueva arquitectura Xilinx (test-projects.py)
+- [ ] Hacer blinky, para probar el reloj
+- [ ] Nueva release de apio-examples con el blinky
+
+#  Fase 0.7: Initial release (only for linux, only the basys3 board)
+- [ ] Release de apio 1.5.0!
+- [ ] Anunciar en FPGAwars para que hagan pruebas de apio!
 
 # TODO
-* Hacer tests para nueva arquitectura Xilinx (test-projects.py)
-* Hacer blinky, para probar el reloj
-* Nueva release de apio-examples con el blinky
 * VGA!!
 
 Otros:
