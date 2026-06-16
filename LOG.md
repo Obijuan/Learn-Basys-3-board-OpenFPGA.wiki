@@ -12135,6 +12135,7 @@ El script lo renombrado a "report-xilinx.py" y está metido en un directorio de 
 - [x] Apio examples: pasar los test
 - [x] Probar apio examples desde cero con la basys3
 - [x] Hacer release de apio-examples
+- [x] Hacer release de apio-definitions
 
 # TODO
 
@@ -12142,7 +12143,6 @@ El script lo renombrado a "report-xilinx.py" y está metido en un directorio de 
 - [ ] Anunciar en FPGAwars en cuanto esté disponible el paquete
 
 # TODO
-* Hacer release de apio-definitions
 * Hacer tests para nueva arquitectura Xilinx (test-projects.py)
 * VGA!!
 
