@@ -12131,6 +12131,9 @@ El script lo renombrado a "report-xilinx.py" y está metido en un directorio de 
 
 # Monday, 15-Junio-2026
 
+El ejemplo del ledon ya está listo. He congelado también apio-definitios y apio-examples  
+Voy a consolidar este añadiendo test para xilinx
+
 ## Fase 0.5: Add the hello world verilog project in apio-examples
 - [x] Apio examples: pasar los test
 - [x] Probar apio examples desde cero con la basys3
@@ -12142,6 +12145,7 @@ El script lo renombrado a "report-xilinx.py" y está metido en un directorio de 
 ## Fase 0.6: Testing on different linux systems
 - [ ] Hacer tests para nueva arquitectura Xilinx (test-projects.py)
 - [ ] Hacer blinky, para probar el reloj
+- [ ] Añadir mensajes de usuario para windows y mac: Aquitectura Xilinx no soportada de momento
 - [ ] Nueva release de apio-examples con el blinky
 
 #  Fase 0.7: Initial release (only for linux, only the basys3 board)
