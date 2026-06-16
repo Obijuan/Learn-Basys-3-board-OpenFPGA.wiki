@@ -12144,6 +12144,8 @@ El script lo renombrado a "report-xilinx.py" y está metido en un directorio de 
 
 # TODO
 * Hacer tests para nueva arquitectura Xilinx (test-projects.py)
+* Hacer blinky, para probar el reloj
+* Nueva release de apio-examples con el blinky
 * VGA!!
 
 Otros:
