@@ -12142,10 +12142,12 @@ Voy a consolidar este añadiendo test para xilinx
 
 # Miércoles, 17-Jun-2026
 
+## Fase 0.6: Testing on different linux systems
+- [x] Hacer tests para nueva arquitectura Xilinx (test-projects.py)
+
 # TODO
 
 ## Fase 0.6: Testing on different linux systems
-- [ ] Hacer tests para nueva arquitectura Xilinx (test-projects.py)
 - [ ] Hacer blinky, para probar el reloj
 - [ ] Cambiar tests para que usen blinky en vez de ledon
 - [ ] Añadir mensajes de usuario para windows y mac: Aquitectura Xilinx no soportada de momento
