@@ -12145,6 +12145,7 @@ Voy a consolidar este añadiendo test para xilinx
 ## Fase 0.6: Testing on different linux systems
 - [ ] Hacer tests para nueva arquitectura Xilinx (test-projects.py)
 - [ ] Hacer blinky, para probar el reloj
+- [ ] Cambiar tests para que usen blinky en vez de ledon
 - [ ] Añadir mensajes de usuario para windows y mac: Aquitectura Xilinx no soportada de momento
 - [ ] Nueva release de apio-examples con el blinky
 
