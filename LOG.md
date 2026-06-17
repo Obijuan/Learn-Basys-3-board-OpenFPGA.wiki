@@ -12140,6 +12140,8 @@ Voy a consolidar este añadiendo test para xilinx
 - [x] Hacer release de apio-examples
 - [x] Hacer release de apio-definitions
 
+# Miércoles, 17-Jun-2026
+
 # TODO
 
 ## Fase 0.6: Testing on different linux systems
