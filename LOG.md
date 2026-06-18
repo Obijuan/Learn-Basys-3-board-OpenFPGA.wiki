@@ -12145,6 +12145,12 @@ Voy a consolidar este añadiendo test para xilinx
 ## Fase 0.6: Testing on different linux systems
 - [x] Hacer tests para nueva arquitectura Xilinx (test-projects.py)
 
+# Jueves, 18-Jun-2026
+
+Ya he metido en el directorio verilog los ejemplos del 01 al 49, adaptados para funcionar con apio. En esos ejemplos están las pruebas de leds, el blinky, pruebas de los 7 segmentos, vga, memoria, etc... Está probados TODOS con apio, y funcionan muy bien!!!
+
+El resto de ejemplos son de system verilog, que también los incluiré más adelante. Ahora me voy a centrar en seguir la ruta para liberar apio 1.5.0 lo antes posible
+
 # TODO
 
 ## Fase 0.6: Testing on different linux systems
@@ -12158,6 +12164,8 @@ Voy a consolidar este añadiendo test para xilinx
 - [ ] Anunciar en FPGAwars para que hagan pruebas de apio!
 
 # TODO
+* Adaptar los ejemplos de verilog a sistema de directorios de apio, para poder tener las funciones comunes en directorios separados
+* Migrar los ejemplos de system verilog (del 50 en adelante) a apio
 * VGA!!
 
 Otros:
