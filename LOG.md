@@ -12239,6 +12239,7 @@ Se sintetiza el diseño y se carga en la Basys3. El **LED 15** se encenderá �
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/images/Basys3-ledon-2.png)  
 
+Ahora el siguiente paso es ir a por **Icestudio**!!!
 
 ## Fase 0.6: Testing on different linux systems
 - [x] Hacer blinky, para probar el reloj
@@ -12256,9 +12257,9 @@ Se sintetiza el diseño y se carga en la Basys3. El **LED 15** se encenderá �
 ## TODO
 - [x] Anunciar en issues apio
 - [x] Publicar en FPGAwars
-- [ ] Publicar en Mastodon
-- [ ] Publicar en twitter
-
+- [x] Publicar en Mastodon
+- [x] Publicar en twitter
+- [x] Publicar en Linkedin
 
 # TODO
 * Adaptar los ejemplos de verilog a sistema de directorios de apio, para poder tener las funciones comunes en directorios separados
