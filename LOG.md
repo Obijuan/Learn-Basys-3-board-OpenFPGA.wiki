@@ -12250,12 +12250,12 @@ Se sintetiza el diseño y se carga en la Basys3. El **LED 15** se encenderá �
 - [x] Release de apio 1.5.0!
 - [x] Instalar apio desde 0 para probar
 - [x] Crear instrucciones para que la gente lo pueda probar
+- [x] Poner issue 1.5.0: Mensajes en plataformas no soportadas: mac/windows
 
 ## TODO
 - [ ] Anunciar en issues apio
 - [ ] Publicar en FPGAwars
 - [ ] Poner issue 1.5.0: Añadir documentacion
-- [ ] Poner issue 1.5.0: Mensajes en plataformas no soportadas: mac/windows
 
 
 # TODO
