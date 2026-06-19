@@ -12168,6 +12168,8 @@ Vamos a seguir avanzando con apio, que ya queda muy poco!!
 - [ ] Anunciar en FPGAwars para que hagan pruebas de apio!
 
 # TODO
+* Apio: Mensajes de error en mac/windows indicando que no está soportada xilinx de momento
+* Apio: Documentación: añadir doc
 * Adaptar los ejemplos de verilog a sistema de directorios de apio, para poder tener las funciones comunes en directorios separados
 * Migrar los ejemplos de system verilog (del 50 en adelante) a apio
 * VGA!!
