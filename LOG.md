@@ -12235,10 +12235,9 @@ ir: 1 isc_done 1 isc_ena 0 init 1 done 1
 (venv) obijuan@JANEL:~/test/ledon$ 
 ```
 
-Se sintetiza el diseño y se carga en la Basys3. El LED15 se encenderá
+Se sintetiza el diseño y se carga en la Basys3. El **LED 15** se encenderá 😃
 
-
-
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/images/Basys3-ledon-2.png)  
 
 
 ## Fase 0.6: Testing on different linux systems
