@@ -12151,6 +12151,12 @@ Ya he metido en el directorio verilog los ejemplos del 01 al 49, adaptados para 
 
 El resto de ejemplos son de system verilog, que también los incluiré más adelante. Ahora me voy a centrar en seguir la ruta para liberar apio 1.5.0 lo antes posible
 
+# Viernes, 19-Jun-2026
+
+Vamos a seguir avanzando con apio, que ya queda muy poco!!
+
+
+
 # TODO
 
 ## Fase 0.6: Testing on different linux systems
