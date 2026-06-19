@@ -12161,11 +12161,13 @@ Vamos a seguir avanzando con apio, que ya queda muy poco!!
 - [x] Probar pre-release apio-examples
 - [x] Release de apio-examples
 
-# TODO
-
 #  Fase 0.7: Initial release (only for linux, only the basys3 board)
-- [ ] Release de apio 1.5.0!
-- [ ] Anunciar en FPGAwars para que hagan pruebas de apio!
+- [x] Release de apio 1.5.0!
+- [ ] Instalar apio desde 0 para probar
+- [ ] Crear instrucciones para que la gente lo pueda probar
+- [ ] Publicar en FPGAwars
+- [ ] Anunciar en issues apio
+
 
 # TODO
 * Apio: Mensajes de error en mac/windows indicando que no está soportada xilinx de momento
