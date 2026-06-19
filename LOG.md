@@ -12247,7 +12247,7 @@ Se sintetiza el diseño y se carga en la Basys3. El LED15 se encenderá
 - [x] Probar pre-release apio-examples
 - [x] Release de apio-examples
 
-#  Fase 0.7: Initial release (only for linux, only the basys3 board)
+##  Fase 0.7: Initial release (only for linux, only the basys3 board)
 - [x] Release de apio 1.5.0!
 
 
