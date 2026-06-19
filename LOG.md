@@ -12158,11 +12158,11 @@ Vamos a seguir avanzando con apio, que ya queda muy poco!!
 ## Fase 0.6: Testing on different linux systems
 - [x] Hacer blinky, para probar el reloj
 - [x] Añadir blinky a apio-examples
+- [x] Probar pre-release apio-examples
 
 # TODO
 
 ## Fase 0.6: Testing on different linux systems
-- [ ] Probar pre-release apio-examples
 - [ ] Release de apio-examples
 - [ ] Cambiar tests para que usen blinky en vez de ledon
 - [ ] Añadir mensajes de usuario para windows y mac: Aquitectura Xilinx no soportada de momento
