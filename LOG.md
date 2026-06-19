@@ -12155,15 +12155,18 @@ El resto de ejemplos son de system verilog, que también los incluiré más adel
 
 Vamos a seguir avanzando con apio, que ya queda muy poco!!
 
+## Fase 0.6: Testing on different linux systems
+- [x] Hacer blinky, para probar el reloj
 
 
 # TODO
 
 ## Fase 0.6: Testing on different linux systems
-- [ ] Hacer blinky, para probar el reloj
+- [ ] Añadir blinky a apio-examples
+- [ ] Probar pre-release apio-examples
+- [ ] Release de apio-examples
 - [ ] Cambiar tests para que usen blinky en vez de ledon
 - [ ] Añadir mensajes de usuario para windows y mac: Aquitectura Xilinx no soportada de momento
-- [ ] Nueva release de apio-examples con el blinky
 
 #  Fase 0.7: Initial release (only for linux, only the basys3 board)
 - [ ] Release de apio 1.5.0!
