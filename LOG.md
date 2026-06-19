@@ -12157,6 +12157,89 @@ Vamos a seguir avanzando con apio, que ya queda muy poco!!
 
 Ya está liberado apio 1.5.0!!! Ahora hay que probarlo. Voy a instalarlo desde 0 para probar los ejemplos de la basys3
 
+1. Crear el entorno virtual
+
+```
+python -m venv venv
+```
+
+2. Activar el entorno virtual
+```
+. venv/bin/activate
+```
+3. Instalar apio
+```
+pip install apio
+```
+4. Comprobar la version de apio
+
+```
+apio --version
+Apio CLI version 1.5.0 (generic-pypi-v1.5.0)
+```
+5. Obtener el ejemplo hola mundo 'ledon':
+
+```
+apio examples fetch basys3/ledon -d ledon
+```
+6. Entrar en el directorio del ejemplo
+```
+cd ledon
+```
+7. Conectar la placa basys3 al USB
+8. Ejecutar `apio upload`
+
+```
+(venv) obijuan@JANEL:~/test/ledon$ apio upload
+Using env default (basys3)
+Setting shell vars.
+Warning: --serial-port ignored.
+Warning: --serial-num ignored.
+Checking device presence...
+- FILTER [VID=0403, PID=6010, REGEX="^Digilent USB Device*"]
+- DEVICE [0403:6010] [1:8] [Digilent] [Digilent USB Device] [210183BF7890]
+--------------------------------------------------------------------------------
+yosys -p "synth_xilinx -arch xc7 -top ledon; write_json _build/default/hardware.json " -q -DSYNTHESIZE ledon.v
+Warning: Wire ledon.\leds [14] is used but has no driver.
+Warning: Wire ledon.\leds [13] is used but has no driver.
+Warning: Wire ledon.\leds [12] is used but has no driver.
+Warning: Wire ledon.\leds [11] is used but has no driver.
+Warning: Wire ledon.\leds [10] is used but has no driver.
+Warning: Wire ledon.\leds [9] is used but has no driver.
+Warning: Wire ledon.\leds [8] is used but has no driver.
+Warning: Wire ledon.\leds [7] is used but has no driver.
+Warning: Wire ledon.\leds [6] is used but has no driver.
+Warning: Wire ledon.\leds [5] is used but has no driver.
+Warning: Wire ledon.\leds [4] is used but has no driver.
+Warning: Wire ledon.\leds [3] is used but has no driver.
+Warning: Wire ledon.\leds [2] is used but has no driver.
+Warning: Wire ledon.\leds [1] is used but has no driver.
+Warning: Wire ledon.\leds [0] is used but has no driver.
+nextpnr-xilinx --chipdb /home/obijuan/.apio/packages/openxc7/chipdb/xc7a35tcpg236.bin --xdc basys3.xdc --json _build/default/hardware.json --fasm _build/default/hardware.fasm --post-route /home/obijuan/test/venv/lib/python3.12/site-packages/apio/scons/report_xilinx.py -q
+Warning: No clocks found in design
+Warning: No clocks found in design
+2 warnings, 0 errors
+fasm2frames --part xc7a35tcpg236-1 --db-root /home/obijuan/.apio/packages/openxc7/share/nextpnr/external/prjxray-db/artix7 _build/default/hardware.fasm > _build/default/hardware.frames
+xc7frames2bit --part_file /home/obijuan/.apio/packages/openxc7/share/nextpnr/external/prjxray-db/artix7/xc7a35tcpg236-1/part.yaml --part_name xc7a35tcpg236-1 --frm_file _build/default/hardware.frames --output_file _build/default/hardware.bit
+openFPGALoader --force-terminal-mode --verify --board basys3 _build/default/hardware.bit
+empty
+Jtag frequency : requested 6.00MHz    -> real 6.00MHz   
+Open file DONE
+Parse file DONE
+load program
+Load SRAM: [==================================================] 100.00%
+Done
+Shift IR 35
+ir: 1 isc_done 1 isc_ena 0 init 1 done 1
+========================= [SUCCESS] Took 7.01 seconds ==========================
+(venv) obijuan@JANEL:~/test/ledon$ 
+```
+
+Se sintetiza el diseño y se carga en la Basys3. El LED15 se encenderá
+
+
+
+
 
 ## Fase 0.6: Testing on different linux systems
 - [x] Hacer blinky, para probar el reloj
