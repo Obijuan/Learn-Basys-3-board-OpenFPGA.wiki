@@ -12248,18 +12248,17 @@ Se sintetiza el diseño y se carga en la Basys3. El **LED 15** se encenderá �
 
 ##  Fase 0.7: Initial release (only for linux, only the basys3 board)
 - [x] Release de apio 1.5.0!
-
+- [x] Instalar apio desde 0 para probar
+- [x] Crear instrucciones para que la gente lo pueda probar
 
 ## TODO
-- [ ] Instalar apio desde 0 para probar
-- [ ] Crear instrucciones para que la gente lo pueda probar
-- [ ] Publicar en FPGAwars
 - [ ] Anunciar en issues apio
+- [ ] Publicar en FPGAwars
+- [ ] Poner issue 1.5.0: Añadir documentacion
+- [ ] Poner issue 1.5.0: Mensajes en plataformas no soportadas: mac/windows
 
 
 # TODO
-* Apio: Mensajes de error en mac/windows indicando que no está soportada xilinx de momento
-* Apio: Documentación: añadir doc
 * Adaptar los ejemplos de verilog a sistema de directorios de apio, para poder tener las funciones comunes en directorios separados
 * Migrar los ejemplos de system verilog (del 50 en adelante) a apio
 * VGA!!
