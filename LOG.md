@@ -12155,6 +12155,9 @@ El resto de ejemplos son de system verilog, que también los incluiré más adel
 
 Vamos a seguir avanzando con apio, que ya queda muy poco!!
 
+Ya está liberado apio 1.5.0!!! Ahora hay que probarlo. Voy a instalarlo desde 0 para probar los ejemplos de la basys3
+
+
 ## Fase 0.6: Testing on different linux systems
 - [x] Hacer blinky, para probar el reloj
 - [x] Añadir blinky a apio-examples
