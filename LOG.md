@@ -12166,6 +12166,9 @@ Ya está liberado apio 1.5.0!!! Ahora hay que probarlo. Voy a instalarlo desde 0
 
 #  Fase 0.7: Initial release (only for linux, only the basys3 board)
 - [x] Release de apio 1.5.0!
+
+
+## TODO
 - [ ] Instalar apio desde 0 para probar
 - [ ] Crear instrucciones para que la gente lo pueda probar
 - [ ] Publicar en FPGAwars
