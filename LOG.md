@@ -12254,7 +12254,7 @@ Se sintetiza el diseño y se carga en la Basys3. El **LED 15** se encenderá �
 - [x] Poner issue 1.5.0: Añadir documentacion
 
 ## TODO
-- [ ] Anunciar en issues apio
+- [x] Anunciar en issues apio
 - [ ] Publicar en FPGAwars
 - [ ] Publicar en Mastodon
 - [ ] Publicar en twitter
