@@ -12163,10 +12163,6 @@ Vamos a seguir avanzando con apio, que ya queda muy poco!!
 
 # TODO
 
-## Fase 0.6: Testing on different linux systems
-- [ ] Cambiar tests para que usen blinky en vez de ledon
-- [ ] Añadir mensajes de usuario para windows y mac: Aquitectura Xilinx no soportada de momento
-
 #  Fase 0.7: Initial release (only for linux, only the basys3 board)
 - [ ] Release de apio 1.5.0!
 - [ ] Anunciar en FPGAwars para que hagan pruebas de apio!
