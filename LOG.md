@@ -12319,7 +12319,9 @@ Versión Verilog. Se usa un contador de 25 bits. El bit de mayor peso (24) se us
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img11-Icestudio-blinky.png)
 
+Esta es la versión bloques Icestudio. El corazón es un prescaler de 25 bits. La salida es el bit de mayor peso (que tiene un ciclo de trabajo del 50%, es decir, que NO es un tic)
 
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img12-Icestudio-blinky.png)  
 
 
 # TODO
