@@ -12281,6 +12281,13 @@ Y esta es la versión simplificada, donde sólo se usa 1 bit
 
 ## 02-Ledon2
 
+Encendido de 2 LEDs. Utilizando verilog:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img04-Icestudio-ledon2.png)
+
+Usando bloques constantes:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img05-Icestudio-ledon2.png)  
 
 
 
