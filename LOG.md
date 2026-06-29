@@ -12253,8 +12253,6 @@ Ahora el siguiente paso es ir a por **Icestudio**!!!
 - [x] Crear instrucciones para que la gente lo pueda probar
 - [x] Poner issue 1.5.0: Mensajes en plataformas no soportadas: mac/windows
 - [x] Poner issue 1.5.0: Añadir documentacion
-
-## TODO
 - [x] Anunciar en issues apio
 - [x] Publicar en FPGAwars
 - [x] Publicar en Mastodon
