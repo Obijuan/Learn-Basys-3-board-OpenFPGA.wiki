@@ -12279,6 +12279,9 @@ Y esta es la versión simplificada, donde sólo se usa 1 bit
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img03-Icestudio-ledon-basic.png)  
 
+## 02-Ledon2
+
+
 
 
 # TODO
