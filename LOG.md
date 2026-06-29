@@ -12293,6 +12293,12 @@ Usando pines separados:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img06-Icestudio-ledon2.png)  
 
+## 03-Led8
+
+Mostrar un número binario de 8 bits en los LEDs. Versión en verilog:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img07-Icestudio-ledon8.png)  
+
 
 
 # TODO
