@@ -12261,6 +12261,14 @@ Ahora el siguiente paso es ir a por **Icestudio**!!!
 - [x] Publicar en twitter
 - [x] Publicar en Linkedin
 
+# Lunes, 29-Junio-2026
+
+Ya tengo una primera versión de Icetudio funcionando con la Basys!!! Ahora es el momento de hacer pruebas. Voy a ir poco a poco migrando todos los ejemplos que tengo en verilog a Icestudio. Pero lo voy a hacer de dos maneras: Añadiendo el código verilog en Icestudio por un lado, y haciendo la versión de bloques por otro
+
+## 01-Ledon
+
+
+
 # TODO
 * Adaptar los ejemplos de verilog a sistema de directorios de apio, para poder tener las funciones comunes en directorios separados
 * Migrar los ejemplos de system verilog (del 50 en adelante) a apio
