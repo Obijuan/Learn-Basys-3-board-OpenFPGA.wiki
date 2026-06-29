@@ -12289,6 +12289,10 @@ Usando bloques constantes:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img05-Icestudio-ledon2.png)  
 
+Usando pines separados:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img06-Icestudio-ledon2.png)  
+
 
 
 # TODO
