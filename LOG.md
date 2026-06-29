@@ -12299,6 +12299,9 @@ Mostrar un número binario de 8 bits en los LEDs. Versión en verilog:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img07-Icestudio-ledon8.png)  
 
+Versión con bloques:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img08-Icestudio-ledon8.png)  
 
 
 # TODO
