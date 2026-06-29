@@ -12267,6 +12267,18 @@ Ya tengo una primera versión de Icetudio funcionando con la Basys!!! Ahora es e
 
 ## 01-Ledon
 
+Esta es la versión usando un bloque de código. Lo interesante es que se ha importado directamente desde el fichero verilog
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Icestudio-ledon-verilog.png)  
+
+Esta es la misma versión pero utilizando bloques de Icestudio:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Icestudio-ledon.png)  
+
+Y esta es la versión simplificada, donde sólo se usa 1 bit
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img03-Icestudio-ledon-basic.png)  
+
 
 
 # TODO
