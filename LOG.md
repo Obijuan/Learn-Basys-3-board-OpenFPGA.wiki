@@ -12313,6 +12313,13 @@ Versión bloques:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img10-Icestudio-ledon16.png)  
 
+## 05-Blinky
+
+Versión Verilog. Se usa un contador de 25 bits. El bit de mayor peso (24) se usa para mostrar el estado en el LED. El resto de leds se dejan a 0
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img11-Icestudio-blinky.png)
+
+
 
 
 # TODO
