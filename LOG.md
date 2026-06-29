@@ -12263,6 +12263,8 @@ Ahora el siguiente paso es ir a por **Icestudio**!!!
 
 Ya tengo una primera versión de Icetudio funcionando con la Basys!!! Ahora es el momento de hacer pruebas. Voy a ir poco a poco migrando todos los ejemplos que tengo en verilog a Icestudio. Pero lo voy a hacer de dos maneras: Añadiendo el código verilog en Icestudio por un lado, y haciendo la versión de bloques por otro
 
+# ICESTUDIO
+
 ## 01-Ledon
 
 Esta es la versión usando un bloque de código. Lo interesante es que se ha importado directamente desde el fichero verilog
