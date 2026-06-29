@@ -12303,6 +12303,17 @@ Versión con bloques:
 
 ![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img08-Icestudio-ledon8.png)  
 
+## 04-Led16
+
+Mostrar un número binario de 16-bits en los LEDs. Versión en Verilog:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img09-Icestudio-ledon16.png)  
+
+Versión bloques:
+
+![](https://github.com/Obijuan/Learn-Basys-3-board-OpenFPGA/blob/main/wiki/log/images/2026-06-29-Img10-Icestudio-ledon16.png)  
+
+
 
 # TODO
 * Adaptar los ejemplos de verilog a sistema de directorios de apio, para poder tener las funciones comunes en directorios separados
